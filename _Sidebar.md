@@ -1,5 +1,5 @@
-# Team 24 
+# Team 24🫧
 * [Home](https://github.com/ISIS3510-202520-Team-24/Wiki/wiki)
 
-## Sprint 1
+## Sprint 1🌱
 * [MS2 Deliverable](https://github.com/ISIS3510-202520-Team-24/Wiki/wiki/S1_MS2)
