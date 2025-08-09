@@ -6,7 +6,7 @@ Welcome to the Team 24 Wiki! Here, you will find all the documentation related t
 ## Dart (Flutter)🌊
 * [NOMBRE] - [USUARIO GITHUB]
 * Laura Arias - Laudarias
-* [NOMBRE] - [USUARIO GITHUB]
+* Fabrizio Corzo - fabrizio111
 
 ## Swift (iOS)🔥
 * [NOMBRE] - [USUARIO GITHUB]
