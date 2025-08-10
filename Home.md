@@ -9,6 +9,6 @@ Welcome to the Team 24 Wiki! Here, you will find all the documentation related t
 * Fabrizio Corzo - fabrizio111
 
 ## Swift (iOS)🔥
-* [NOMBRE] - [USUARIO GITHUB]
+* [Ángel Farfán Arcila] - [agfarar]
 * [NOMBRE] - [USUARIO GITHUB]
 * [NOMBRE] - [USUARIO GITHUB]
