@@ -4,7 +4,7 @@ Welcome to the Team 24 Wiki! Here, you will find all the documentation related t
 ***Explore using the side menu***
 
 ## Dart (Flutter)🌊
-* [NOMBRE] - [USUARIO GITHUB]
+* Sebastian Contreras Salazar - s.contrerass
 * Laura Arias - Laudarias
 * Fabrizio Corzo - fabrizio111
 
