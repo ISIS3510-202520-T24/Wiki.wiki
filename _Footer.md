@@ -1,0 +1,1 @@
+<img width="1335" alt="banner completo" src="https://github.com/user-attachments/assets/c82ed1fc-2734-49dd-a412-1389fad15965" />
