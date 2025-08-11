@@ -17,6 +17,30 @@ This way, we can support each other as part of the same university community —
 ## Interview Structure
 
 * ***[PREGUNTA]***
+
+What is your name? 
+
+In which semester are you in? 
+
+What do you do in your free time at campus? 
+
+What do you think the small business around the campus do to get more recognition/clients? 
+
+What do you do when you don’t have enough time to buy a snack or lunch at campus?
+
+How much time do you have to buy lunch at college? 
+
+How much free time do you have at college?
+
+How do you think the small business around the campus can earn more recognition and clients?
+
+Why do you think some small business close near the University? 
+
+If you don't have time to buy lunch or a snack? Why don’t you have time to buy lunch or a snack at college? How do you think you can solve  that problem?
+
+Who do you think can help you if you keep having this problem? 
+
+Who do you think can help the  small business around campus get more recognition or clients?
   * <ins>Purpose:</ins> [PROPÓSITO]
 * ***[PREGUNTA]***
   * <ins>Purpose:</ins> [PROPÓSITO]
