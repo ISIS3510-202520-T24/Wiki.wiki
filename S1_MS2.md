@@ -1,10 +1,10 @@
 # Problems of Interest
 The following four topics piqued our interest.
 
-* [Horario][LINK] - Interviews by **Fabrizio** and **Laura**
-* [Restaurante][LINK] - Interviews by **Ana María** and **Julian**
-* [Parking][LINK] - Interview by **Angel**
-* [Brodelivery][LINK] - Interview by **Sebastian**
+* [Scheduling and Grades](https://github.com/ISIS3510-202520-T24/Wiki/wiki/Scheduling-and-Grades) - Interviews by **Fabrizio** and **Laura**
+* [Restaurant Offers](https://github.com/ISIS3510-202520-T24/Wiki/wiki/Restaurant-Offers) - Interviews by **Ana María** and **Julian**
+* [Parking Availability](https://github.com/ISIS3510-202520-T24/Wiki/wiki/Parking-Availability) - Interview by **Angel**
+* [Food Delivery](https://github.com/ISIS3510-202520-T24/Wiki/wiki/Food-Delivery) - Interview by **Sebastian**
 
 *Click on each problem to find details and interviews*
 
