@@ -52,7 +52,7 @@ Who do you think can help the  small business around campus get more recognition
   * <ins>Purpose:</ins> [PROPÓSITO]
 
 ## Full Interview
-[AUDIO O TRANSCRIPCIÓN]
+[[AUDIO O TRANSCRIPCIÓN]](https://github.com/user-attachments/assets/1eca83e8-3076-4177-b26a-4216c9742f64)
 
 ## Situations
 
@@ -62,3 +62,5 @@ Who do you think can help the  small business around campus get more recognition
 | 2 |  |  |  |  |
 | 3 |  |  |  |  |
 | 4 |  |  |  |  |
+
+
