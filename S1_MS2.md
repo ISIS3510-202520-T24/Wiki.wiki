@@ -1,10 +1,10 @@
 # Problems of Interest
 The following four topics piqued our interest.
 
-* [NOMBRE PROBLEMA][LINK] - Interviews by **[NOMBRE]** and **[NOMBRE]**
-* [NOMBRE PROBLEMA][LINK] - Interviews by **[NOMBRE]** and **[NOMBRE]**
-* [NOMBRE PROBLEMA][LINK] - Interview by **[NOMBRE]**
-* [NOMBRE PROBLEMA][LINK] - Interview by **[NOMBRE]**
+* [Horario][LINK] - Interviews by **Fabrizio** and **Laura**
+* [Restaurante][LINK] - Interviews by **Ana María** and **Julian**
+* [Parking][LINK] - Interview by **Angel**
+* [Brodelivery][LINK] - Interview by **Sebastian**
 
 *Click on each problem to find details and interviews*
 
