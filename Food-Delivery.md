@@ -32,13 +32,13 @@ What do you do when you don’t have enough time to buy a snack or lunch at camp
 
 How much time do you have to buy lunch at college? With this time can you buy the food you prefer?
 
-How much free time do you have at college?
+How much free time do you have at college? What do you do when you don't have homeworks, Works or someone to hang out with at campus if you have free time? Do you think people at college, if they have free time, should do something to help other colleague at University? And if so, in what and why?
 
 How do you think the small business around the campus can earn more recognition and clients?
 
 Why do you think some small business close near the University? 
 
-If you don't have time to buy lunch or a snack? Why don’t you have time to buy lunch or a snack at collegeY? Sometimes you don't have time so you buy it before? Don't you get your food cold?
+If you don't have time to buy lunch or a snack? Why don’t you have time to buy lunch or a snack at college? Sometimes you don't have time so you buy it before? Don't you get your food cold?
 
 How do you think you can solve  that problem?
 
@@ -60,6 +60,7 @@ How do you think the community at the Universidad de los Andes can help the smal
 ## Full Interview
 [[AUDIO O TRANSCRIPCIÓN]](https://github.com/user-attachments/assets/1eca83e8-3076-4177-b26a-4216c9742f64)
 
+https://github.com/user-attachments/assets/d6103e18-06b3-4f61-8557-242d43e9507e
 ## Situations
 
 | Situation | What? | How? | Why? | Who? |
@@ -68,5 +69,7 @@ How do you think the community at the Universidad de los Andes can help the smal
 | 2 |  |  |  |  |
 | 3 |  |  |  |  |
 | 4 |  |  |  |  |
+
+
 
 
