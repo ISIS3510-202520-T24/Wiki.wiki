@@ -2,7 +2,8 @@
 [EXPLICACIÓN DEL PROBLEMA]
 
 # Interview
-*Author: [NOMBRE]*
+*Author: Sebastián Contreras Salazar*
+*Interviewer: Juan Miguel Manrique*
 
 ## Interview Structure
 
