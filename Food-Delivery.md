@@ -18,6 +18,8 @@ This way, we can support each other as part of the same university community —
 
 * ***[PREGUNTA]***
 
+Can I record this interview? 
+
 What is your name? 
 
 In which semester are you in? 
@@ -28,7 +30,7 @@ What do you think the small business around the campus do to get more recognitio
 
 What do you do when you don’t have enough time to buy a snack or lunch at campus?
 
-How much time do you have to buy lunch at college? 
+How much time do you have to buy lunch at college? With this time can you buy the food you prefer?
 
 How much free time do you have at college?
 
@@ -36,11 +38,15 @@ How do you think the small business around the campus can earn more recognition 
 
 Why do you think some small business close near the University? 
 
-If you don't have time to buy lunch or a snack? Why don’t you have time to buy lunch or a snack at college? How do you think you can solve  that problem?
+If you don't have time to buy lunch or a snack? Why don’t you have time to buy lunch or a snack at collegeY? Sometimes you don't have time so you buy it before? Don't you get your food cold?
 
-Who do you think can help you if you keep having this problem? 
+How do you think you can solve  that problem?
 
-Who do you think can help the  small business around campus get more recognition or clients?
+Who do you think can help you if you keep having this problem? What should you do?
+
+Who do you see more busy at campus at the University?
+
+How do you think the community at the Universidad de los Andes can help the small business around campus get more recognition or clients?
   * <ins>Purpose:</ins> [PROPÓSITO]
 * ***[PREGUNTA]***
   * <ins>Purpose:</ins> [PROPÓSITO]
