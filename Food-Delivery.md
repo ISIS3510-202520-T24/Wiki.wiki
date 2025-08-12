@@ -18,44 +18,50 @@ This way, we can support each other as part of the same university community —
 
 * ***[PREGUNTA]***
 
-Can I record this interview? 
+1. Can I record this interview?
+Purpose: Ensure consent for recording to capture accurate responses and respect ethical guidelines.
 
-What is your name? 
+2. What is your name?
+Purpose: Identify the interviewee for contextual reference and potential follow-up.
 
-In which semester are you in? 
+3. In which semester are you in?
+Purpose: Understand the student’s stage in their academic journey, which can influence their habits, schedule, and needs.
 
-What do you do in your free time at campus? 
+4. What do you do in your free time at campus?
+Purpose: Discover leisure habits and spaces used on campus, identifying potential delivery locations and time-use patterns.
 
-What do you think the small business around the campus do to get more recognition/clients? 
+5. What do you think the small business around the campus do to get more recognition/clients?
+Purpose: Explore perceptions of local business marketing strategies to identify opportunities for collaboration with Brodelivery.
 
-What do you do when you don’t have enough time to buy a snack or lunch at campus?
+6. What do you do when you don’t have enough time to buy a snack or lunch at campus?
+Purpose: Learn about coping strategies when time is limited, revealing pain points that Brodelivery could solve.
 
-How much time do you have to buy lunch at college? With this time can you buy the food you prefer?
+7. How much time do you have to buy lunch at college? With this time can you buy the food you prefer?
+Purpose: Quantify the available time for food purchases and assess whether it aligns with students’ preferences, indicating service demand.
 
-How much free time do you have at college? What do you do when you don't have homeworks, Works or someone to hang out with at campus if you have free time? Do you think people at college, if they have free time, should do something to help other colleague at University? And if so, in what and why?
+8. How much free time do you have at college? What do you do when you don't have homeworks, works or someone to hang out with at campus if you have free time? Do you think people at college, if they have free time, should do something to help other colleagues at university? And if so, in what and why?
+Purpose: Understand downtime patterns, potential interest in becoming a campus courier, and community-minded attitudes.
 
-How do you think the small business around the campus can earn more recognition and clients?
+9. How do you think the small business around the campus can earn more recognition and clients?
+Purpose: Gather ideas for business growth strategies that could align with Brodelivery’s partnership model.
 
-Why do you think some small business close near the University? 
+10. Why do you think some small business close near the University?
+Purpose: Identify perceived challenges local businesses face, to see where Brodelivery could offer support.
 
-If you don't have time to buy lunch or a snack? Why don’t you have time to buy lunch or a snack at college? Sometimes you don't have time so you buy it before? Don't you get your food cold?
+11. If you don't have time to buy lunch or a snack? Why don’t you have time to buy lunch or a snack at college? Sometimes you don't have time so you buy it before? Don't you get your food cold?
+Purpose: Pinpoint specific reasons for time constraints and evaluate current food workaround solutions (and their drawbacks).
 
-How do you think you can solve  that problem?
+12. How do you think you can solve that problem?
+Purpose: Capture the student’s own proposed solutions, which might align with or inspire features for Brodelivery.
 
-Who do you think can help you if you keep having this problem? What should you do?
+13. Who do you think can help you if you keep having this problem? What should you do?
+Purpose: Learn who students see as potential helpers (friends, businesses, services), to position Brodelivery as a viable aid.
 
-Who do you see more busy at campus at the University?
+14. Who do you see more busy at campus at the University?
+Purpose: Identify target groups with the highest time constraints—key potential Brodelivery users or couriers.
 
-How do you think the community at the Universidad de los Andes can help the small business around campus get more recognition or clients?
-  * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
-  * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
-  * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
-  * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+15. How do you think the community at the Universidad de los Andes can help the small business around campus get more recognition or clients?
+Purpose: Assess willingness of the student body to support local business, which can strengthen Brodelivery’s community-based value proposition.
 
 ## Full Interview
 [[AUDIO O TRANSCRIPCIÓN]](https://github.com/user-attachments/assets/1eca83e8-3076-4177-b26a-4216c9742f64)
