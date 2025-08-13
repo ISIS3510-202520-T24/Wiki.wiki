@@ -71,10 +71,10 @@ https://github.com/user-attachments/assets/d6103e18-06b3-4f61-8557-242d43e9507e
 
 | Situation | What? | How? | Why? | Who? |
 |-----------|-------|------|------|------|
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
-| 4 |  |  |  |  |
+| 1 | A student arrives late to their morning class without having breakfast.  | They quickly drop their bag on a chair, looking hungry and distracted, having only water on his waterbottle.  | They arrived just in time for class after rushing from home because of the traffic, so there was no chance to buy food on campus.  | A male student in his 7th semester, wearing casual clothes and headphones, looking tired from the commute. |
+| 2 | A student with 40 minutes between classes is standing near the cafeteria, deciding whether to enter.  |She hesitates, checking the long line inside, watching her watch, and sighing before walking away.  |The cafeteria line is too long during peak lunch hours, and they fear being late to their next class.  |A young woman in her 5th semester, carrying a laptop and a thermos, clearly debating whether to skip lunch.  |
+| 3 |A student with three hours of free time is sitting on the campus lawn, scrolling on their phone.  |They look relaxed but slightly bored, occasionally stretching and looking around.  | They have no homework, no planned activities, and no one to hang out with at that moment. |A male freshman wearing sportswear, possibly available to take a BroDelivery order as a courier.  |
+| 4 |A small shop just outside the main campus gate is offering handmade arepas stuffed with unique homemade ingredients not sold in other nearby stores.  |The owner stands outside during lunch hours, handing out flyers and offering free mini-samples to students passing by.  |Despite having a distinctive product, many students still don’t know about the small shop because it’s on a side street with low foot traffic, so they rely heavily on word of mouth.  |A middle-aged woman wearing an apron with the shops logo, smiling warmly at students while balancing trays of samples.|
 
 
 
