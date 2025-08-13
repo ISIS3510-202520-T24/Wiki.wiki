@@ -1,5 +1,5 @@
 # Problem Overview
-ClassUp era una aplicación móvil que combinaba planificación académica (horarios personalizables, múltiples timetables), gestión de notas/tareas y una capa social (ver y contactar a compañeros con las mismas clases). La aplicación fue descontinuada, lo que dejó a estudiantes sin una herramienta integrada que uniera horario + gestión de tareas + conexión con pares en un mismo lugar.
+Muchos estudiantes usan aplicaciones de calendario o agendas digitales para gestionar sus clases, tareas y eventos. Sin embargo, la mayoría de estas herramientas están diseñadas para un uso general y no contemplan las necesidades específicas de la vida académica, como la personalización de horarios, la vinculación directa de notas y tareas a cada clase, o la coordinación con compañeros.
 
 # Interview 1
 *Author: [NOMBRE]*
