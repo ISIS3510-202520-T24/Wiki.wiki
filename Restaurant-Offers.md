@@ -96,10 +96,10 @@ Lina: Sure.
 
 | Situation | What? | How? | Why? | Who? |
 |-----------|-------|------|------|------|
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
-| 4 |  |  |  |  |
+| 1 | The students are waiting in a line before they get attended by the restaurant employe | They look to be stressed because they are conscius of the time limit that they have to the other class| Theres only one restaurant operator | Young people |
+| 2 | The students are discussing where they will lunch | They look to be distressed because they don´t know where they will eat | There's a lot of restaurants but they don't know which one is the best to eat that day | young people that are hungry |
+| 3 | The students are wondering where are new restaurants around the campus | They look to be boring becasue they are tired of eating in the same restaurants | There's no information of new restaurants near the campus| young people that are hungry and don't want to eat the same thing each day. |
+| 4 | The student asks about the nutritional information of the foods offered by restaurants  | The student looks to be doubtful and that makes that the group of friends are also in the same mood because he cares about the nutrition facts.| Theres a lot of restaurants that don't have the nutrition fact of the food  | a student athlete who cares about his diet |
 
 # Interview 2
 *Author: [NOMBRE]*
