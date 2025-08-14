@@ -18,7 +18,7 @@
   * <ins>Purpose:</ins> [PROPÓSITO]
 
 ## Full Interview
-[VIDEO] -> https://youtu.be/DNFW_cJsajI
+[VIDEO] -> https://youtu.be/DNFW_cJsajI <br>
 [TRANSCRIPTION](https://docs.google.com/document/d/1Kn6PD9Z97_5Iz_qEK5Uy-UKPNsPnlKbvUmZJ4mDYWHw/edit?usp=sharing)
 
 
