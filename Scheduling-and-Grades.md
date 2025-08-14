@@ -179,10 +179,10 @@ Daniela: You’re welcome.
 
 | Situation | What? | How? | Why? | Who? |
 |-----------|-------|------|------|------|
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
-| 4 |  |  |  |  |
+| 1 | Daniela is organizing her classes, tasks, and events in the calendar app on her iPhone, adding reminders and distributing activities throughout the week. | She does it frequently and with great familiarity, using the app smoothly and without hesitation. She seems comfortable and confident, showing no signs of frustration. Her tone of voice suggests that this activity feels natural and effortless. | Probably because this tool fully meets her current needs without overloading her with unnecessary features. She likely values simplicity and speed when logging commitments and has already established a stable routine with this app. | Daniela, a master’s degree student, with an organized, efficiency-oriented profile. She is a regular iPhone user and seems to prefer minimalist tools that require no learning curve. |
+| 2 | Daniela decides not to download the ClassUp app, despite knowing about it and being aware that it offers functions to share schedules with other students. | She states it directly, without hesitation, and with a clear justification: her current calendar already meets her needs. She shows no additional curiosity or desire to try other options. | She may dislike spending time learning new tools if she already has a solution that works. She might also doubt the real added value other apps provide. She prefers to keep things simple and avoid redundancies. | A postgraduate student with a likely busy lifestyle who prioritizes proven functionality over technological experimentation. |
+| 3 | Daniela coordinates tasks and schedule changes with her classmates using the WhatsApp application. | Her tone indicates it’s something habitual and effortless. She mentions it naturally, as if it’s a standard practice that goes unquestioned. | Probably because WhatsApp is widely used in her environment and allows instant, direct communication without the need to open new platforms. She may also like keeping everything in a channel she already uses for other aspects of her life. | Daniela and her master’s program classmates, likely young adults familiar with instant messaging. |
+| 4 | Daniela expresses that she would like to have a single tool combining schedules, tasks, and messaging. | She speaks with enthusiasm and uses positive expressions like “super cool” and “would make it much easier.” The idea seems to excite her and make her imagine a better way to stay organized. | She is probably looking to reduce the time spent switching between apps and to concentrate her entire workflow in one place. This could give her more control and fewer distractions. | Daniela as the main user, and potentially other students who also use multiple apps to coordinate. |
 
 # Interview 2
 *Author: [NOMBRE]*
