@@ -2,7 +2,7 @@
 Around the university, there is a wide variety of places to have a breakfast, lunch, snacks, desserts, or coffe. However, there is no single plataform or space that consolidates this diverse gastronomic offer. As a result, many people remain unaware of new establishments, limiting their ability to explore different options and preventing the diversification of the local food scene. This lack of visibility aso hinders the growth of promosing businesses. Currently, most establishments rely mainly on recommendations, limited advertising, or being located in hugh+traffic areas to attract customers.
 
 # Interview 1
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
 ## Interview Structure
 
