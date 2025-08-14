@@ -2,7 +2,9 @@
 Many students use calendar apps or digital planners to manage their classes, assignments, and events. However, most of these tools are designed for general use and don't address the specific needs of academic life, such as customizing schedules, directly linking grades and assignments to each class, or coordinating with classmates.
 
 # Interview 1
-*Author: Fabrizio Corzo*  *Interviewed: Daniela Arenas*
+*Author: Fabrizio Corzo*  
+
+*Interviewed: Daniela Arenas*
 
 ## Interview Structure
 
@@ -52,6 +54,7 @@ Many students use calendar apps or digital planners to manage their classes, ass
 
 ## Full Interview
 AUDIO: 
+[Audio-de-WhatsApp-2025-08-14-a-las-11.07.19_ccf11f25.dat.mp3](https://github.com/user-attachments/files/21779273/Audio-de-WhatsApp-2025-08-14-a-las-11.07.19_ccf11f25.dat.mp3)
 
 TRANSCRIPTION: 
 
