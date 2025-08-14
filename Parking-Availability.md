@@ -6,7 +6,7 @@
 
 ## Interview Structure
 
-\**[QUESTION]** How often do you come to campus, and what times do you typically arrive and leave?<br>
+- **[QUESTION]** How often do you come to campus, and what times do you typically arrive and leave?<br>
 **Purpose:** Capture the user’s routine (frequency and peak times). Helps identify demand patterns for parking and locate touchpoints on the Journey Map. (Who / What)
 
 \**[QUESTION]** Tell me about the last time you tried to park at the university: how did you arrive, what steps did you follow, and how long did it take from arrival to exiting the lot?<br>
