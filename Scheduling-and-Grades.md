@@ -2,58 +2,59 @@
 Many students use calendar apps or digital planners to manage their classes, assignments, and events. However, most of these tools are designed for general use and don't address the specific needs of academic life, such as customizing schedules, directly linking grades and assignments to each class, or coordinating with classmates.
 
 # Interview 1
-*Author: Fabrizio Corzo* 
+*Author: Fabrizio Corzo*  *Interviewed: Daniela Arenas*
 
 ## Interview Structure
 
-* ***[PREGUNTA]***
-1. What academic stage are you in now? Purpose: Identify the academic context to understand the complexity and type of organization it requires.
+1. What academic stage are you in now? **Purpose:** Identify the academic context to understand the complexity and type of organization it requires.
 
-2. What tools do you use to organize your classes, assignments, and events? Purpose: Understand the current tool ecosystem and identify any existing integration attempts.
+2. What tools do you use to organize your classes, assignments, and events? **Purpose:** Understand the current tool ecosystem and identify any existing integration attempts.
 
-3. How do you use Apple Calendar in your daily life? Purpose: Delve into the current use of a specific tool to assess its level of adaptation.
+3. How do you use Apple Calendar in your daily life? **Purpose:** Delve into the current use of a specific tool to assess its level of adaptation.
 
-4. What advantages do you see in the calendar you currently use? Purpose: Identify strengths that would be worth maintaining in a future solution.
+4. What advantages do you see in the calendar you currently use? **Purpose:** Identify strengths that would be worth maintaining in a future solution.
 
-5. What limitations or problems do you find in it for academic life? Purpose: Identify weaknesses that represent opportunities for improvement.
+5. What limitations or problems do you find in it for academic life? **Purpose:** Identify weaknesses that represent opportunities for improvement.
 
-6. How do you communicate with your colleagues to coordinate tasks or schedule changes? Purpose: Understand whether scholarly communication is integrated into your workflow or external.
+6. How do you communicate with your colleagues to coordinate tasks or schedule changes? **Purpose:** Understand whether scholarly communication is integrated into your workflow or external.
 
-7. I understand you're familiar with ClassUp. How did you find out about that app? Purpose: Knowing which channels the information circulates through and how well known it is.
+7. I understand you're familiar with ClassUp. How did you find out about that app? **Purpose:** Knowing which channels the information circulates through and how well known it is.
 
-8. What have you heard about how it works? Purpose: Identify the app's perceived image and reputation.
+8. What have you heard about how it works? **Purpose:** Identify the app's perceived image and reputation.
 
-9. Have you ever thought about downloading it? Why or why not? Purpose: Understand adoption barriers or motivators.
+9. Have you ever thought about downloading it? Why or why not? **Purpose:** Understand adoption barriers or motivators.
 
-10. From what you know, which features do you find most interesting or useful? Purpose: Recognize characteristics that generate value even without direct experience.
+10. From what you know, which features do you find most interesting or useful? **Purpose:** Recognize characteristics that generate value even without direct experience.
 
-11. Is there anything you've heard about that you think wouldn't work for you? Purpose: Detect potential friction or rejection of certain functions.
+11. Is there anything you've heard about that you think wouldn't work for you? **Purpose:** Detect potential friction or rejection of certain functions.
 
-12. How do you think an app that combines scheduling, tasks, and messaging could improve your organization? Purpose: Explore the perceived value of feature integration.
+12. How do you think an app that combines scheduling, tasks, and messaging could improve your organization? **Purpose:** Explore the perceived value of feature integration.
 
-13. If you could add features to your current calendar, what would they be? Purpose: Obtener ideas directas para una solución futura.
+13. If you could add features to your current calendar, what would they be? **Purpose:** Obtener ideas directas para una solución futura.
 
-14. Would you find it useful to see your friends' or colleagues' schedules within the same app? Why? Purpose: Validate interest in the social and collaborative dimension.
+14. Would you find it useful to see your friends' or colleagues' schedules within the same app? Why? **Purpose:** Validate interest in the social and collaborative dimension.
 
-15. So, based on what you're telling me, what you'd most like would be to have everything centralized in a single tool, is that correct? Purpose: Confirm whether integration is the main value sought.
+15. So, based on what you're telling me, what you'd most like would be to have everything centralized in a single tool, is that correct? **Purpose:** Confirm whether integration is the main value sought.
 
-16. Is it true that the social aspect (seeing and contacting colleagues) could improve your organization? Purpose: Validate whether student interaction is an important differentiator.
+16. Is it true that the social aspect (seeing and contacting colleagues) could improve your organization? **Purpose:** Validate whether student interaction is an important differentiator.
 
-17. If you could design an app for students, what couldn't be missing? Purpose: Identify essential requirements.
+17. If you could design an app for students, what couldn't be missing? **Purpose:** Identify essential requirements.
 
-18. Would you prefer it to be independent or integrated into your current calendar? Purpose: Know the preference between independence and compatibility.
+18. Would you prefer it to be independent or integrated into your current calendar? **Purpose:** Know the preference between independence and compatibility.
 
-19. How important is visual schedule customization to you? Purpose: Determine whether aesthetics and customization are motivators for use.
+19. How important is visual schedule customization to you? **Purpose:** Determine whether aesthetics and customization are motivators for use.
 
-20. Would you use it more if it were available on multiple devices (mobile, web, tablet)? Purpose: Evaluate the need for cross-platform.
+20. Would you use it more if it were available on multiple devices (mobile, web, tablet)? **Purpose:** Evaluate the need for cross-platform.
 
-21. Would you be willing to pay for an app like this if it offered all the features you need? Purpose: Measure willingness to pay and perceived value.
+21. Would you be willing to pay for an app like this if it offered all the features you need? **Purpose:** Measure willingness to pay and perceived value.
 
-22. Is there anything else you'd like to share about your organization or any apps you've explored? Purpose: Allow the interviewee to contribute additional ideas, anecdotes, or details that did not arise before.
+22. Is there anything else you'd like to share about your organization or any apps you've explored? **Purpose:** Allow the interviewee to contribute additional ideas, anecdotes, or details that did not arise before.
 
 ## Full Interview
 AUDIO: 
+
 TRANSCRIPTION: 
+
 Fabrizio: Hi, I’m Fabrizio Corzo, and I’m researching how students organize their schedules and tasks.
 The goal is to learn about your current experience and your opinion on tools that integrate schedules, grades, and communication with classmates.
 First, I’d like to ask if I can record this interview to make sure I don’t miss any details.
@@ -88,7 +89,7 @@ Daniela: Well, the advantage is that it’s very easy to enter anything you want
 
 Fabrizio: Okay.
 
-Daniela: It’s very easy to use; it’s quite intuitive.
+Daniela: It’s very easy to use, it’s quite intuitive.
 
 Fabrizio: And do you find any limitations or problems in the Apple app?
 
