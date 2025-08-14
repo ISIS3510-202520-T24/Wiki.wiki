@@ -2,7 +2,7 @@
 Many students use calendar apps or digital planners to manage their classes, assignments, and events. However, most of these tools are designed for general use and don't address the specific needs of academic life, such as customizing schedules, directly linking grades and assignments to each class, or coordinating with classmates.
 
 # Interview 1
-*Author: [NOMBRE]*
+*Author: Fabrizio Corzo* 
 
 ## Interview Structure
 
@@ -29,32 +29,147 @@ Many students use calendar apps or digital planners to manage their classes, ass
 
 11. Is there anything you've heard about that you think wouldn't work for you? Purpose: Detect potential friction or rejection of certain functions.
 
-12. If you compare what you've heard about ClassUp with Apple's calendar, what advantages would it have? Purpose: Evaluate perceived differences and possible improvements compared to the current system.
+12. How do you think an app that combines scheduling, tasks, and messaging could improve your organization? Purpose: Explore the perceived value of feature integration.
 
-13. How do you think an app that combines scheduling, tasks, and messaging could improve your organization? Purpose: Explore the perceived value of feature integration.
+13. If you could add features to your current calendar, what would they be? Purpose: Obtener ideas directas para una solución futura.
 
-14. If you could add features to your current calendar, what would they be? Purpose: Obtener ideas directas para una solución futura.
+14. Would you find it useful to see your friends' or colleagues' schedules within the same app? Why? Purpose: Validate interest in the social and collaborative dimension.
 
-15. Would you find it useful to see your friends' or colleagues' schedules within the same app? Why? Purpose: Validate interest in the social and collaborative dimension.
+15. So, based on what you're telling me, what you'd most like would be to have everything centralized in a single tool, is that correct? Purpose: Confirm whether integration is the main value sought.
 
-16. So, based on what you're telling me, what you'd most like would be to have everything centralized in a single tool, is that correct? Purpose: Confirm whether integration is the main value sought.
+16. Is it true that the social aspect (seeing and contacting colleagues) could improve your organization? Purpose: Validate whether student interaction is an important differentiator.
 
-17. Is it true that the social aspect (seeing and contacting colleagues) could improve your organization? Purpose: Validate whether student interaction is an important differentiator.
+17. If you could design an app for students, what couldn't be missing? Purpose: Identify essential requirements.
 
-18. If you could design an app for students, what couldn't be missing? Purpose: Identify essential requirements.
+18. Would you prefer it to be independent or integrated into your current calendar? Purpose: Know the preference between independence and compatibility.
 
-19. Would you prefer it to be independent or integrated into your current calendar? Purpose: Know the preference between independence and compatibility.
+19. How important is visual schedule customization to you? Purpose: Determine whether aesthetics and customization are motivators for use.
 
-20. How important is visual schedule customization to you? Purpose: Determine whether aesthetics and customization are motivators for use.
+20. Would you use it more if it were available on multiple devices (mobile, web, tablet)? Purpose: Evaluate the need for cross-platform.
 
-21. Would you use it more if it were available on multiple devices (mobile, web, tablet)? Purpose: Evaluate the need for cross-platform.
+21. Would you be willing to pay for an app like this if it offered all the features you need? Purpose: Measure willingness to pay and perceived value.
 
-22. Would you be willing to pay for an app like this if it offered all the features you need? Purpose: Measure willingness to pay and perceived value.
-
-23. Is there anything else you'd like to share about your organization or any apps you've explored? Purpose: Allow the interviewee to contribute additional ideas, anecdotes, or details that did not arise before.
+22. Is there anything else you'd like to share about your organization or any apps you've explored? Purpose: Allow the interviewee to contribute additional ideas, anecdotes, or details that did not arise before.
 
 ## Full Interview
-[AUDIO O TRANSCRIPCIÓN]
+AUDIO: 
+TRANSCRIPTION: 
+Fabrizio: Hi, I’m Fabrizio Corzo, and I’m researching how students organize their schedules and tasks.
+The goal is to learn about your current experience and your opinion on tools that integrate schedules, grades, and communication with classmates.
+First, I’d like to ask if I can record this interview to make sure I don’t miss any details.
+I will only use it for analysis purposes. Can I record it?
+
+Daniela: Yes, you can.
+
+Fabrizio: Great, then let’s begin. First, what’s your name?
+
+Daniela: My name is Daniela Arenas.
+
+Fabrizio: What academic stage are you currently in?
+
+Daniela: Postgraduate.
+
+Fabrizio: Okay.
+
+Daniela: I’m a master’s student.
+
+Fabrizio: What tools do you use to organize your classes, tasks, and events?
+
+Daniela: I organize all that from my phone using Apple’s calendar app.
+
+Fabrizio: And how do you use that Apple calendar in your daily life?
+
+Daniela: Actually, I use it quite often. What I do is organize all my events there, also all my reminders. In general, I plan my week there.
+I can do everything there. And also reminders.
+
+Fabrizio: And what advantages do you see in the Apple calendar you currently use?
+
+Daniela: Well, the advantage is that it’s very easy to enter anything you want to do.
+
+Fabrizio: Okay.
+
+Daniela: It’s very easy to use; it’s quite intuitive.
+
+Fabrizio: And do you find any limitations or problems in the Apple app?
+
+Daniela: No, it’s perfect. It’s perfect for me. Yes, for my needs right now, it’s perfect.
+
+Fabrizio: How do you communicate with your classmates to coordinate tasks or schedule changes?
+
+Daniela: Through an app called WhatsApp.
+
+Fabrizio: You mentioned that—well, before recording—you told me that you had heard of ClassUp. How did you learn about that app?
+
+Daniela: I found out because many university students were using it. Above all, the most interesting part was that you could share your schedule with other people. That was the most appealing thing.
+
+Fabrizio: Yes, that’s true.
+
+Fabrizio: What have you heard about how ClassUp works?
+
+Daniela: What I’ve heard is that it works like a calendar that’s quite similar to Google Calendar or the Apple calendar, and you put your courses in there.
+And it’s probably, I think, quite similar to everything else on the market.
+
+Fabrizio: Have you ever thought about downloading it? Why or why not?
+
+Daniela: No.
+
+Daniela: I never thought about downloading it because I think the calendar function I already have on my phone has everything I need.
+
+Fabrizio: Is there anything you’ve heard about ClassUp that you think wouldn’t work for you?
+
+Daniela: No, not really.
+
+Fabrizio: How do you think an app that combines schedules, tasks, and messaging could improve your organization?
+
+Daniela: It would be super cool because everything would be centralized. That is, the whole organization process would be much easier.
+
+Fabrizio: And if you could add features to your current Apple calendar, what would they be?
+
+Daniela: I would probably add messaging. Yes, I think that would be the main one.
+
+Fabrizio: Would it be useful for you to see your friends’ or classmates’ schedules within the same app?
+
+Daniela: Of course, so I could see when we could meet or when we could work on something together.
+
+Fabrizio: Okay, let’s continue. So, from what you’re telling me, what you’d like most is to have everything centralized in one tool. Is that right?
+
+Daniela: Yes, that’s correct.
+
+Fabrizio: And would you say that the social aspect—like seeing and contacting classmates—could improve your organization?
+
+Daniela: Definitely yes.
+
+Fabrizio: Okay. Now, another question. If you could design an app for students, what would be a must-have feature?
+
+Daniela: The ability to contact my classmates and send messages.
+
+Fabrizio: Okay, okay.
+
+Fabrizio: Would you prefer it to be independent or integrated into your current calendar?
+
+Daniela: I’d prefer it to be integrated into what I’m already used to.
+
+Daniela: Okay, okay.
+
+Fabrizio: How important is visual customization of the schedule for you?
+
+Daniela: I don’t think it’s that important. In fact, I think it makes the app or tool more complicated. Because if you can customize it, it’s an additional burden when using it.
+
+Fabrizio: Okay, okay. Would you use it more if it were available on multiple devices, like mobile, web, or tablet?
+
+Daniela: Yes.
+
+Fabrizio: Would you be willing to pay for an app if it offered all the features you need?
+
+Daniela: No, I wouldn’t be willing to.
+
+Fabrizio: Okay, and just to wrap up, is there anything else you’d like to share about how you organize yourself or about apps you’ve seen?
+
+Daniela: No, I think that’s all.
+
+Fabrizio: Great, thank you very much for your time, Daniela.
+
+Daniela: You’re welcome.
 
 ## Situations
 
