@@ -31,7 +31,66 @@ Around the university, there is a wide variety of places to have a breakfast, lu
 
 
 ## Full Interview
-[AUDIO O TRANSCRIPCIÓN]
+
+https://github.com/user-attachments/assets/c6f47ebd-9b08-40df-8942-355cfb5dd6d6
+
+***Transript:***
+Julian: Hi, do you agree if I take notes or record the conversation so I don’t miss any details?
+Lina: Yes, that’s fine.
+Julian: What’s your name?
+Lina: Lina Muñoz.
+Julian: Which semester are you in?
+Lina: Sixth.
+
+Julian: Okay, so let’s start the interview with the following question: Can you describe your eating habits during the day at university?
+Lina: I usually have breakfast at home, so only if I have classes all day and have to stay for lunch—depending on how I feel that day—I might go to different places. Or, when I meet up with my friends, we can go to various spots, such as the City U food court, the Vox plaza, or sometimes we go for bowls.
+
+Julian: What kinds of food or drinks do you usually look for near campus?
+Lina: I don’t usually buy drinks, but sometimes, if I do, I end up buying Powerade because I really like the blue Powerade. As for food, it depends on lunch. Sometimes I have sandwiches; sometimes I have pasta.
+
+Julian: Okay, so you told me that you go with your friends to eat. How do you decide, or how do you personally decide, where to eat?
+Lina: I think it often depends on the time we have and the hour of the day because some places tend to be very crowded. For that reason, we sometimes choose less busy spots, or if we’re craving something specific, like a burger or sushi, then we go to places that serve that. So I think it depends on the day, what we want, how late it is, and how crowded the available places are.
+
+Julian: I imagine it also depends on your break time and things like that, so you choose where to have lunch accordingly.
+Lina: Exactly.
+
+Julian: What do you usually eat on campus?
+Lina: As I mentioned, it depends on the day and what I feel like eating—sometimes pasta, sometimes sandwiches.
+Julian: Right, you said you usually have lunch at the university because you have breakfast at home.
+Lina: Correct.
+
+Julian: What difficulties have you had in finding food options on or near campus?
+Lina: I think mainly the schedule. Usually, when I have a break at 12:30, it’s the time when everyone else is also having lunch. Sometimes it’s frustrating to arrive at a place and find it completely full, so you go somewhere else, but that’s also full, and you end up spending your entire break looking for a place with tables instead of eating. That’s one of the biggest problems.
+
+Julian: And about new restaurants—have you discovered any new places recently?
+Lina: This semester I went to a new Asian food place in the Japan Plaza, which I thought was really good.
+
+Julian: How did you find out about that place?
+Lina: A friend recommended it.
+Julian: So, word of mouth.
+Lina: Yes.
+
+Julian: What information would you like to know easily before choosing where to eat—like price, menu, waiting time, nutritional info?
+Lina: Mainly, because of the short time we have for lunch, I’d like to know the waiting time and the type of food. There’s no point in going somewhere just to find out they only have pizza when I don’t feel like eating pizza. So, waiting time and the food being served are the main things.
+
+Julian: If there was one single place to see all the options, what features would you like it to have?
+Lina: Variety—not only in food but also in prices. Some days you can’t spend 30,000 pesos; other days you can. Also, good quality, so it’s worth going and coming back.
+
+Julian: How important are promotions or student discounts when choosing where to eat at the university?
+Lina: It’s nice to arrive somewhere and find out there’s a promotion, but I don’t choose places only because they have promotions. I prefer to spend money on eating well. But if there is a promotion, that’s nice—it helps save a bit.
+
+Julian: I imagine you also go for what you feel like eating right away. How do you think ratings and reviews from your classmates affect your decision to go to a restaurant?
+Lina: A lot. If people tell me a place is bad or that they got food poisoning there, I prefer to listen and not learn the hard way. So yes, I take that into account.
+
+Julian: So, the most difficult thing for you is finding updated information about menus, prices, and waiting times?
+Lina: Yes, basically. Especially having an updated menu, waiting times, and prices all in one place would be great.
+
+Julian: Is there anything else about the food options here that you think is important for us to know?
+Lina: The location, and maybe knowing how long it takes to walk there since we’re always walking around campus. Also, the opening hours, so we don’t go somewhere and find it closed.
+
+Julian: That’s all, Lina, thank you.
+Lina: Sure.
+
 
 ## Situations
 
