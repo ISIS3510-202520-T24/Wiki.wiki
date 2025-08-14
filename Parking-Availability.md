@@ -2,7 +2,7 @@
 [EXPLICACIÓN DEL PROBLEMA]
 
 # Interview
-*Author: [NOMBRE]*
+*Author: Ángel Farfán Arcila*
 
 ## Interview Structure
 
@@ -18,7 +18,9 @@
   * <ins>Purpose:</ins> [PROPÓSITO]
 
 ## Full Interview
-[AUDIO O TRANSCRIPCIÓN]
+[VIDEO] -> https://youtu.be/DNFW_cJsajI
+[TRANSCRIPTION](https://docs.google.com/document/d/1Kn6PD9Z97_5Iz_qEK5Uy-UKPNsPnlKbvUmZJ4mDYWHw/edit?usp=sharing)
+
 
 ## Situations
 
