@@ -9,9 +9,9 @@ The following four topics piqued our interest.
 *Click on each problem to find details and interviews*
 
 ## Interviews Summary
-[VIDEO]
+* [VIDEO]
 [Food Delivery] https://youtu.be/G9k1SoZQ3Fo 
-[VIDEO] []
+* [VIDEO] [Parking Availability] https://youtu.be/DNFW_cJsajI
 
 # Journey Maps
 ## Journey Map 1
