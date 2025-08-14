@@ -6,8 +6,8 @@ Around the university, there is a wide variety of places to have a breakfast, lu
 
 ## Interview Structure
 
-* ***[PREGUNTA]***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+* ***It is fine i take notes or record the conversation so i don't miss any details?***
+  * <ins>Purpose:</ins> Build trust an get consent for accurate data collection.
 * ***[PREGUNTA]***
   * <ins>Purpose:</ins> [PROPÓSITO]
 * ***[PREGUNTA]***
