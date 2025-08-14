@@ -4,8 +4,8 @@
 
 
 # Interview
-*Author: Ángel Farfán Arcila*
-
+- *Author: Ángel Farfán Arcila*
+- *Interviewee: Juan David Acevedo*
 ## Interview Structure
 
 - **[QUESTION]** How often do you come to campus, and what times do you typically arrive and leave?<br>
