@@ -54,7 +54,8 @@ Many students use calendar apps or digital planners to manage their classes, ass
 
 ## Full Interview
 AUDIO: 
-https://github.com/user-attachments/files/21779273/Audio-de-WhatsApp-2025-08-14-a-las-11.07.19_ccf11f25.dat.mp3
+
+https://github.com/user-attachments/assets/e471f900-d0d2-4eed-85b7-ba8259c1c3b6
 
 TRANSCRIPT: 
 
