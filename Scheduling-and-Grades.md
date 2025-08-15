@@ -56,7 +56,7 @@ Many students use calendar apps or digital planners to manage their classes, ass
 AUDIO: 
 https://github.com/user-attachments/files/21779273/Audio-de-WhatsApp-2025-08-14-a-las-11.07.19_ccf11f25.dat.mp3
 
-TRANSCRIPTION: 
+TRANSCRIPT: 
 
 Fabrizio: Hi, I’m Fabrizio Corzo, and I’m researching how students organize their schedules and tasks.
 The goal is to learn about your current experience and your opinion on tools that integrate schedules, grades, and communication with classmates.
@@ -175,6 +175,9 @@ Fabrizio: Great, thank you very much for your time, Daniela.
 
 Daniela: You’re welcome.
 
+## Interview Summary
+[nombre que aparece](url)
+
 ## Situations
 
 | Situation | What? | How? | Why? | Who? |
@@ -202,6 +205,9 @@ Daniela: You’re welcome.
 
 ## Full Interview
 [AUDIO O TRANSCRIPCIÓN]
+
+## Interview Summary
+[nombre que aparece](url)
 
 ## Situations
 
