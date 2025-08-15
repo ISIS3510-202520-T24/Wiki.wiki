@@ -27,7 +27,7 @@ Los Andes University has a single, undersized parking facility that routinely fo
 ## Full Interview
 [YouTube Link](https://youtu.be/DNFW_cJsajI)
 
-* [TRANSCRIPT](https://docs.google.com/document/d/1Kn6PD9Z97_5Iz_qEK5Uy-UKPNsPnlKbvUmZJ4mDYWHw/edit?tab=t.0)<br>
+[[TRANSCRIPT]](https://docs.google.com/document/d/1Kn6PD9Z97_5Iz_qEK5Uy-UKPNsPnlKbvUmZJ4mDYWHw/edit?tab=t.0)<br>
 Hello — how are you? I’m glad to be here. I have a few questions and I want you to answer them as honestly and transparently as possible.
 
 1.  How often do you come to campus each week? I come only on even-numbered days. 
