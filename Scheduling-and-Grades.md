@@ -202,13 +202,17 @@ https://github.com/user-attachments/assets/fbcb5765-3178-4f67-85f6-a4575cbfe766
   * <ins>Purpose:</ins> [PROPÓSITO]
 * ***As a college student, you must take several classes per semester. How do you currently organise your schedule and time when it comes to keeping track of class hours and assignments?***
   * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
+* ***Whenever you wish to find time slots in which you could get together with friends or project teammates, how hard is it to determine what those time slots are? How do you usually handle it?***
   * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
+* ***Changing topics a bit: Do you know what your current GPA is? Both your overall GPA and your semester GPA. How do you usually check it?***
   * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
+* ***When it comes to keeping track of your grades yourself, do you do so? If so, how do you do it or what tools do you use?***
   * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
+* ***I know the university provides a grading platform and a 30% report to help students assess their performance and make informed decisions. How do you feel about these tools? Are they enough for you? Why?***
+  * <ins>Purpose:</ins> [PROPÓSITO]
+* ***Do you feel like you require a new tool that could assist you with all of these things you’ve mentioned? Why?***
+  * <ins>Purpose:</ins> [PROPÓSITO]
+* ***Is there anything else you’d like to share about your experience with handling your schedule as a student and keeping track of your grades? Something you wish for on the matter, or that could be relevant when trying to come up with a solution that focuses on helping students track their classes, assignments, and grades?***
   * <ins>Purpose:</ins> [PROPÓSITO]
 
 ## Full Interview
