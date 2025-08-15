@@ -188,11 +188,17 @@ Daniela: You’re welcome.
 | 4 | Daniela expresses that she would like to have a single tool combining schedules, tasks, and messaging. | She speaks with enthusiasm and uses positive expressions like “super cool” and “would make it much easier.” The idea seems to excite her and make her imagine a better way to stay organized. | She is probably looking to reduce the time spent switching between apps and to concentrate her entire workflow in one place. This could give her more control and fewer distractions. | Daniela as the main user, and potentially other students who also use multiple apps to coordinate. |
 
 # Interview 2
-*Author: [NOMBRE]*
+*Author: Laura Arias*
 
 ## Interview Structure
 
-* ***[PREGUNTA]***
+* ***Before we begin, do you consent to your voice being recorded for this interview? It would be used solely for academic purposes related to the Mobile App Development class.***
+  * <ins>Purpose:</ins> [PROPÓSITO]
+* ***Can you confirm your answers will be truthful to your thoughts and in no way have they been influenced by me or established beforehand?***
+  * <ins>Purpose:</ins> [PROPÓSITO]
+* ***Can you please tell me your name, age, and occupation?***
+  * <ins>Purpose:</ins> [PROPÓSITO]
+* ***As a college student, you must take several classes per semester. How do you currently organise your schedule and time when it comes to keeping track of class hours and assignments?***
   * <ins>Purpose:</ins> [PROPÓSITO]
 * ***[PREGUNTA]***
   * <ins>Purpose:</ins> [PROPÓSITO]
