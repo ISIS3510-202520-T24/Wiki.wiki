@@ -64,9 +64,13 @@ Purpose: Identify target groups with the highest time constraints—key potentia
 Purpose: Assess willingness of the student body to support local business, which can strengthen Brodelivery’s community-based value proposition.
 
 ## Full Interview
-[[AUDIO O TRANSCRIPCIÓN]](https://github.com/user-attachments/assets/1eca83e8-3076-4177-b26a-4216c9742f64)
+https://github.com/user-attachments/assets/1eca83e8-3076-4177-b26a-4216c9742f64
 
 https://github.com/user-attachments/assets/d6103e18-06b3-4f61-8557-242d43e9507e
+
+## Interview Summary
+[YouTube Link](https://youtu.be/G9k1SoZQ3Fo)
+
 ## Situations
 
 | Situation | What? | How? | Why? | Who? |
