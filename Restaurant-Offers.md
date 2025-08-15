@@ -91,6 +91,8 @@ Lina: The location, and maybe knowing how long it takes to walk there since weâ€
 Julian: Thatâ€™s all, Lina, thank you.
 Lina: Sure.
 
+## Interview Summary
+[YouTube Link](https://youtu.be/FtBat80_H2M)
 
 ## Situations
 
@@ -141,10 +143,10 @@ Lina: Sure.
   * <ins>Purpose:</ins> Give the interviewee a chance to add any additional insights or comments.
 
 ## Full Interview
-
-
 https://github.com/user-attachments/assets/02861ebe-3566-4034-995f-f3585eda8ca7
 
+## Interview Summary
+[VIDEO]
 
 ## Situations
 
