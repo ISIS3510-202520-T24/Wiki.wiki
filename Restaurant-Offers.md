@@ -143,7 +143,12 @@ Lina: Sure.
 ## Full Interview
 
 
-https://github.com/user-attachments/assets/02861ebe-3566-4034-995f-f3585eda8ca7
+[Complete Record](https://github.com/user-attachments/assets/65e8bdf7-5d76-4edd-a54e-74a6b1ed6481)
+
+[Complete transcript](https://github.com/user-attachments/files/21803955/Diego_original.txt)
+
+
+## Resume Interview
 
 
 ## Situations
