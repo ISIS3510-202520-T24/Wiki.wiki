@@ -8,12 +8,6 @@ The following four topics piqued our interest.
 
 *Click on each problem to find details and interviews*
 
-## Interviews Summary
-* [VIDEO]
-[Food Delivery] https://youtu.be/G9k1SoZQ3Fo 
-* [VIDEO] [Parking Availability] https://youtu.be/DNFW_cJsajI
-* [VIDEO] [Restaurant Offers] https://youtu.be/FtBat80_H2M
-
 # Journey Maps
 ## Journey Map 1
 [IMAGEN]
