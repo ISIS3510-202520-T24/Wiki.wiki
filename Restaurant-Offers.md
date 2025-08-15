@@ -123,37 +123,22 @@ Lina: Sure.
 * ***What information would you like to easily know before choosing where to eat??***
   * <ins>Purpose:</ins> Determine the most valuable information for making dining decisions.
 * ***If there were one single place to see all the options, what features would you like it to have?***
-  * <ins>Purpose:</ins>  Identify the preferences and demand for certain food or drink categories.
+  * <ins>Purpose:</ins>  Explore expectations for a centralized food information platform.
 * ***How do you usually decide where to eat?***
   * <ins>Purpose:</ins> Learn about the decision-making factors when choosing a dining option.
 * ***What difficulties have you experienced finding food options inside or near the university?***
   * <ins>Purpose:</ins> Identify pain points and challenges in accessing desired food options.
 
+* ***How important are student promotions or discounts when choosing where to eat?***
+  * <ins>Purpose:</ins> Assess the influence of price incentives on decision-making.
 
+* ***Do you think ratings and reviews from other students would influence your decision?***
 
+  * <ins>Purpose:</ins> Understand the impact of peer feedback on dining choices.
 
+* ***Is there anything else about the food offerings here that you think we should know?***
 
-
-
-If there were one single place to see all the options, what features would you like it to have?
-
-<ins>Purpose:</ins> Explore expectations for a centralized food information platform.
-
-How important are student promotions or discounts when choosing where to eat?
-
-<ins>Purpose:</ins> Assess the influence of price incentives on decision-making.
-
-Do you think ratings and reviews from other students would influence your decision?
-
-<ins>Purpose:</ins> Understand the impact of peer feedback on dining choices.
-
-So, just to confirm, you mentioned that the most difficult thing for you is finding up-to-date information on menus and prices. Did I understand that correctly?
-
-<ins>Purpose:</ins> Validate understanding of a key pain point shared by the interviewee.
-
-Is there anything else about the food offerings here that you think we should know?
-
-<ins>Purpose:</ins> Give the interviewee a chance to add any additional insights or comments.
+  * <ins>Purpose:</ins> Give the interviewee a chance to add any additional insights or comments.
 
 ## Full Interview
 [AUDIO O TRANSCRIPCIÓN]
