@@ -145,17 +145,129 @@ Lina: Sure.
 
 [Complete Record](https://github.com/user-attachments/assets/65e8bdf7-5d76-4edd-a54e-74a6b1ed6481)
 
-[Complete transcript](https://github.com/user-attachments/files/21803955/Diego_original.txt)
+[Complete transcript](https://github.com/user-attachments/files/21804001/Diego_original.txt)
 
 
-## Resume Interview
+
+## Interview Summary 
+
+
+https://github.com/user-attachments/assets/91420808-7bef-4e95-943f-e9a8d9d88db5
+
+Transcription
+
+Speaker 1 (00:00)
+Hello, good afternoon. Is it okay if I take notes and record the conversation so I don’t miss any details in this interview?
+
+Speaker 2 (00:06)
+Yes, that’s fine.
+
+Speaker 1 (00:08)
+Could you please describe your eating habits during the day at the university?
+
+Speaker 2 (00:15)
+Well, I usually have breakfast and dinner at home, so the only main meal I would have outside is lunch. I usually eat at a restaurant that’s fairly close by.
+
+Speaker 2 (00:34)
+It’s not literally inside the university.
+
+Speaker 1 (00:37)
+What types of food or drinks do you usually look for near campus?
+
+Speaker 2 (00:43)
+Well, as I mentioned, for lunch I like it to be well-balanced, with enough protein, carbohydrates, and all the nutrients possible. As for drinks, I usually prefer natural ones, like juices.
+
+Speaker 1 (01:12)
+Do you have any snacks between meals?
+
+Speaker 2 (01:16)
+Not really. Sometimes when I don’t have time to eat, I’ll buy something from a vending machine to hold me over—like a chocolate bar or something similar.
+
+Speaker 1 (01:32)
+How do you usually decide where to eat?
+
+Speaker 2 (01:36)
+Mainly I take into account the cost, then the quality, and also the proximity.
+
+Speaker 1 (01:48)
+What difficulties have you had in finding food options inside or near the university?
+
+Speaker 2 (01:55)
+I don’t think I’ve had many difficulties. I’ve been at the university for quite some time, so I already know the places to eat and the quality of the food.
+
+Speaker 1 (02:10)
+But when you first started, did you have trouble finding a place?
+
+Speaker 2 (02:19)
+If I remember correctly, I mainly relied on recommendations from people in higher semesters.
+
+Speaker 1 (02:39)
+Have you discovered any new places recently?
+
+Speaker 2 (02:43)
+Yes, recently I found a food stall on Livin18, The food is good.
+
+Speaker 1 (03:05)
+How did you find that place, or how do you usually find new places?
+
+Speaker 2 (03:09)
+Through a friend who invited me to lunch there. It was a revelation for me.
+
+Speaker 2 (03:19)
+I usually find out about other places through friends.
+
+Speaker 1 (03:23)
+Do you use social media for recommendations?
+
+Speaker 2 (03:28)
+No, I don’t have social media.
+
+Speaker 1 (03:30)
+What information would you like to know in advance before choosing where to eat?
+
+Speaker 2 (03:36)
+Mainly the menu—something reliable and accurate that gives me a realistic idea of the place.
+
+Speaker 1 (03:52)
+Any other factors?
+
+Speaker 2 (03:58)
+Prices, definitely. Also, maybe how crowded it is.
+
+Speaker 1 (04:16)
+Ah, you mean how many people are there?
+
+Speaker 2 (04:17)
+Yes, that could be interesting information too.
+
+Speaker 1 (04:24)
+If there were one place to see all the food options around the university, what features would you like it to have?
+
+Speaker 2 (04:46)
+First, it would be good to have an idea of the place—how many tables it has, etc.—like a visual view. Of course, the menu, the prices, and photos of the food. Also, maybe an estimate of calories or ingredients, like how many grams of protein or carbs. That would be very useful. Reviews from other people would be important too, as well as knowing how busy it is at the moment.
+
+Speaker 2 (05:31)
+Something like Google Maps, when you see traffic or how full the subway cars are.
+
+Speaker 1 (05:53)
+How important are promotions or student discounts when choosing where to eat?
+
+Speaker 2 (06:10)
+Honestly, not very important for me—mainly because I don’t get them.
+
+Speaker 1 (06:19)
+But if a restaurant had a daily discount for students?
+
+Speaker 2 (06:26)
+I would take that into account when choosing.
 
 
 ## Situations
 
-| Situation | What? | How? | Why? | Who? |
-|-----------|-------|------|------|------|
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
-| 4 |  |  |  |  |
+Situation | What? | How? | Why? | Who?
+-- | -- | -- | -- | --
+1 | Has breakfast and dinner at home, only eats lunch near campus. | Goes to a nearby restaurant outside the university. | Convenience and routine. | Students or people near the university
+2 | Prefers balanced meals and natural drinks. | Chooses lunch with protein, carbs, and nutrients; drinks juices. | Health-conscious and wants nutritious food. | People who maintain a healthy diet
+3 | Finds new places through friends’ recommendations. | Recently discovered a food stall because a friend invited him. | Relies on social connections for exploring dining options. | People who listen to recommendations from others
+4 | Values having information like menu, prices, crowd level, and reviews before choosing. | Would like a platform with visual views, nutritional info, and real-time occupancy. | To make informed decisions and save time. | People conscious about their money, health, and time
+
