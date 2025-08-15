@@ -10,7 +10,7 @@ The following four topics piqued our interest.
 
 # Journey Maps
 ## Journey Map 1
-##Restaurant Offers
+### Restaurant Offers
 <img width="1107" height="619" alt="image" src="https://github.com/user-attachments/assets/35ab5f31-21ee-4e25-a13e-7edcd7faa5fc" />
 
 
