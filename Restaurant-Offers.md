@@ -102,20 +102,58 @@ Lina: Sure.
 | 4 | The student asks about the nutritional information of the foods offered by restaurants  | The student looks to be doubtful and that makes that the group of friends are also in the same mood because he cares about the nutrition facts.| Theres a lot of restaurants that don't have the nutrition fact of the food  | a student athlete who cares about his diet |
 
 # Interview 2
-*Author: [NOMBRE]*
+*Author: Ana María Sánchez Mejía*
 
 ## Interview Structure
 
-* ***[PREGUNTA]***
-  * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
-  * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
-  * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
-  * <ins>Purpose:</ins> [PROPÓSITO]
-* ***[PREGUNTA]***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+
+* ***Is it okay if I take notes or record the conversation so I don’t miss any details during this interview?***
+  * <ins>Purpose:</ins> Ensure consent for note-taking or recording.
+* ***Can you describe your eating habits during the day at university?***
+  * <ins>Purpose:</ins> Understand the interviewee’s typical daily food patterns and routines.
+* ***What types of food or drinks do you usually look for near the campus?***
+  * <ins>Purpose:</ins>  Identify the preferences and demand for certain food or drink categories.
+* ***How do you usually decide where to eat?***
+  * <ins>Purpose:</ins> Learn about the decision-making factors when choosing a dining option.
+* ***What difficulties have you experienced finding food options inside or near the university?***
+  * <ins>Purpose:</ins> Identify pain points and challenges in accessing desired food options.
+
+* ***Have you discovered any new places recently? How did you find them?***
+  * <ins>Purpose:</ins> Understand discovery channels and how students explore new dining options.
+* ***What information would you like to easily know before choosing where to eat??***
+  * <ins>Purpose:</ins> Determine the most valuable information for making dining decisions.
+* ***If there were one single place to see all the options, what features would you like it to have?***
+  * <ins>Purpose:</ins>  Identify the preferences and demand for certain food or drink categories.
+* ***How do you usually decide where to eat?***
+  * <ins>Purpose:</ins> Learn about the decision-making factors when choosing a dining option.
+* ***What difficulties have you experienced finding food options inside or near the university?***
+  * <ins>Purpose:</ins> Identify pain points and challenges in accessing desired food options.
+
+
+
+
+
+
+
+If there were one single place to see all the options, what features would you like it to have?
+
+<ins>Purpose:</ins> Explore expectations for a centralized food information platform.
+
+How important are student promotions or discounts when choosing where to eat?
+
+<ins>Purpose:</ins> Assess the influence of price incentives on decision-making.
+
+Do you think ratings and reviews from other students would influence your decision?
+
+<ins>Purpose:</ins> Understand the impact of peer feedback on dining choices.
+
+So, just to confirm, you mentioned that the most difficult thing for you is finding up-to-date information on menus and prices. Did I understand that correctly?
+
+<ins>Purpose:</ins> Validate understanding of a key pain point shared by the interviewee.
+
+Is there anything else about the food offerings here that you think we should know?
+
+<ins>Purpose:</ins> Give the interviewee a chance to add any additional insights or comments.
 
 ## Full Interview
 [AUDIO O TRANSCRIPCIÓN]
