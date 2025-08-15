@@ -1,6 +1,6 @@
 # Problem Overview
 
-- Los Andes University has a single, undersized parking facility that routinely forces students and staff to wait in long queues—often tens of minutes—because people don’t know whether spaces are available or how long the line will be. This uncertainty is compounded by unreliable exit/payment kiosks and few attendants, which create additional delays at departure and increase traffic and stress for users. When the lot fills, nearby alternatives also saturate quickly, so drivers waste time detouring or hunting for parking. Users want real-time visibility (free spaces, queue estimates) and the option to reserve spots, but they also worry about fairness and willingness to pay. In short, a lack of timely, accurate parking information and fragile operational processes drives inefficiency, lost time, congestion, and frustration—problems that a real-time information-and-reservation app could meaningfully alleviate.
+Los Andes University has a single, undersized parking facility that routinely forces students and staff to wait in long queues—often tens of minutes—because people don’t know whether spaces are available or how long the line will be. This uncertainty is compounded by unreliable exit/payment kiosks and few attendants, which create additional delays at departure and increase traffic and stress for users. When the lot fills, nearby alternatives also saturate quickly, so drivers waste time detouring or hunting for parking. Users want real-time visibility (free spaces, queue estimates) and the option to reserve spots, but they also worry about fairness and willingness to pay. In short, a lack of timely, accurate parking information and fragile operational processes drives inefficiency, lost time, congestion, and frustration—problems that a real-time information-and-reservation app could meaningfully alleviate.
 
 
 # Interview
@@ -24,11 +24,13 @@
 **Purpose:** Validate demand for real-time info and reservations, surface pricing sensitivity and fairness concerns, and collect UX/payment preferences for business modeling.
 
 
-
 ## Full Interview
-* [VIDEO] -> https://youtu.be/DNFW_cJsajI <br>
-* [TRANSCRIPTION] -> https://docs.google.com/document/d/1Kn6PD9Z97_5Iz_qEK5Uy-UKPNsPnlKbvUmZJ4mDYWHw/edit?usp=sharing
+[YouTube Link](https://youtu.be/DNFW_cJsajI)
 
+* [TRANSCRIPT] -> https://docs.google.com/document/d/1Kn6PD9Z97_5Iz_qEK5Uy-UKPNsPnlKbvUmZJ4mDYWHw/edit?usp=sharing
+
+## Interview Summary
+[YouTube Link](https://youtu.be/DNFW_cJsajI)
 
 ## Situations
 
