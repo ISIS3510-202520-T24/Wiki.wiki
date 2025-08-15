@@ -141,7 +141,10 @@ Lina: Sure.
   * <ins>Purpose:</ins> Give the interviewee a chance to add any additional insights or comments.
 
 ## Full Interview
-[AUDIO O TRANSCRIPCIÓN]
+
+
+https://github.com/user-attachments/assets/02861ebe-3566-4034-995f-f3585eda8ca7
+
 
 ## Situations
 
