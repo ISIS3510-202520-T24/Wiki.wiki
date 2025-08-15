@@ -177,7 +177,8 @@ Fabrizio: Great, thank you very much for your time, Daniela.
 Daniela: You’re welcome.
 
 ## Interview Summary
-[nombre que aparece](url)
+
+https://github.com/user-attachments/assets/fbcb5765-3178-4f67-85f6-a4575cbfe766
 
 ## Situations
 
