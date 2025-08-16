@@ -1,5 +1,10 @@
 # Problem Overview
-Many students use calendar apps or digital planners to manage their classes, assignments, and events. However, most of these tools are designed for general use and don't address the specific needs of academic life, such as customising schedules, directly linking grades and assignments to each class, or coordinating with classmates.
+University students have to juggle many classes with many assignments; classes which are even taught in different places. Keeping track of everything in a way that doesn't take much of their precious time and is easy to understand is crucial. Not only that, but also keeping track of their grades and how they're doing in their classes can be even more important—especially when it comes to students with scholarships that require them to maintain a certain GPA or pass a certain number of classes each semester.
+
+Likewise, students often need to schedule meetings with workgroups or friends. This task is not always easy, since comparing several wildly different schedule designs doesn't make it easy to spot time slots that work for everybody. Even more, they could have additional schedules programmed in other calendar apps not related to uni and which are not being taken into account by either them or their mates when planning a meetup.
+
+All of this poses an issue that could completely throw off balance students' lives, or impede them from being more efficient and leading a more successful and sure-footed student life.
+
 
 # Interview 1
 *Author: Fabrizio Corzo*  
