@@ -224,7 +224,7 @@ https://github.com/user-attachments/assets/fbcb5765-3178-4f67-85f6-a4575cbfe766
 [OneDrive file](https://uniandes-my.sharepoint.com/:u:/g/personal/l_ariasf_uniandes_edu_co/EXpB7eHaZVNFvfVKKy0bJAgBcxLYMH-ViAXk713bcfZWhg?e=4ZTncl)
 
 ## Interview Summary
-[nombre que aparece](url)
+https://github.com/user-attachments/assets/b5817813-502d-419c-9ba8-1640835f9100
 
 ## Situations
 
