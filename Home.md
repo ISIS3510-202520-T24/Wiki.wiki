@@ -5,7 +5,7 @@ Welcome to the Team 24 Wiki! Here, you will find all the documentation related t
 
 ## Dart (Flutter)🌊
 * Sebastian Contreras Salazar - Sebastianc29
-* Laura Arias - Laudarias
+* Laura Daniela Arias - Laudarias
 * Fabrizio Corzo - fabrizio111
 
 ## Swift (iOS)🔥
