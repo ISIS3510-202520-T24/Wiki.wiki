@@ -20,7 +20,11 @@ The following four topics piqued our interest.
 # Brainstorming Process
 <img alt="Brainstorming Process" src="https://github.com/user-attachments/assets/3c6d81ab-0d62-46a1-86fd-ca9fb6a03688" />
 
-[EXPLICACIÓN]
+When carrying out our brainstorming process, we followed the divergence-convergence approach. First, we began by proposing numerous solution ideas for each of our four prospect problems. Here, every member thought about features, functionalities, and possible ways of tackling the issues. We didn't think about how crazy, unlikely, difficult, funny, or weird an idea sounded; it was all about getting the wheels turning. We gave each idea a Post-it of its own so we could get them out there quickly.
+
+Afterwards, we grouped our ideas by problem and evaluated what we had written. From the get-go, our brainstorming process clearly helped us filter which ideas were more likely to become the chosen one. As can be seen, we naturally came up with more ideas for the Scheduling & Grading issue and the Restaurant Offers issue. Once we had organised our notes, provided with 3 votes each, we voted for the ideas we liked the most (this is shown with the thumbs-up reactions on each Post-it).
+
+Lastly, we categorised each idea into one of four categories: rational choice, representing those ideas with the most logic and likelier to be developed; delight, for those ideas that we thought would greatly satisfy possible users; darling, to recognise those ideas we as developers of the solution would love to carry out; and long shot, signaling those ideas that would add a lot of value to our solutions but could be vexing and complicated to implement.
 
 # Solution Prototype (Blueprint)
 [VIDEO]
