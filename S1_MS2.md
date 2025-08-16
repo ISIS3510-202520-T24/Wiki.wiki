@@ -27,4 +27,4 @@ Afterwards, we grouped our ideas by problem and evaluated what we had written. F
 Lastly, we categorised each idea into one of four categories: rational choice, representing those ideas with the most logic and likelier to be developed; delight, for those ideas that we thought would greatly satisfy possible users; darling, to recognise those ideas we as developers of the solution would love to carry out; and long shot, signaling those ideas that would add a lot of value to our solutions but could be vexing and complicated to implement.
 
 # Solution Prototype (Blueprint)
-[Link to Canva video!](https://www.canva.com/design/DAGwLL9S9Ok/b85vuxniaTV-fi8KFC0Yzg/watch?utm_content=DAGwLL9S9Ok&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h05ebccbc59)
+[Link to Canva video!](https://www.canva.com/design/DAGwLL9S9Ok/b85vuxniaTV-fi8KFC0Yzg/watch?utm_content=DAGwLL9S9Ok&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h05ebccbc59||blank)
