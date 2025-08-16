@@ -1,5 +1,5 @@
 # Problem Overview
-Many students use calendar apps or digital planners to manage their classes, assignments, and events. However, most of these tools are designed for general use and don't address the specific needs of academic life, such as customizing schedules, directly linking grades and assignments to each class, or coordinating with classmates.
+Many students use calendar apps or digital planners to manage their classes, assignments, and events. However, most of these tools are designed for general use and don't address the specific needs of academic life, such as customising schedules, directly linking grades and assignments to each class, or coordinating with classmates.
 
 # Interview 1
 *Author: Fabrizio Corzo*  
@@ -8,9 +8,9 @@ Many students use calendar apps or digital planners to manage their classes, ass
 
 ## Interview Structure
 
-1. What academic stage are you in now? **Purpose:** Identify the academic context to understand the complexity and type of organization it requires.
+1. What academic stage are you in now? **Purpose:** Identify the academic context to understand the complexity and type of organisation it requires.
 
-2. What tools do you use to organize your classes, assignments, and events? **Purpose:** Understand the current tool ecosystem and identify any existing integration attempts.
+2. What tools do you use to organise your classes, assignments, and events? **Purpose:** Understand the current tool ecosystem and identify any existing integration attempts.
 
 3. How do you use Apple Calendar in your daily life? **Purpose:** Delve into the current use of a specific tool to assess its level of adaptation.
 
@@ -26,31 +26,31 @@ Many students use calendar apps or digital planners to manage their classes, ass
 
 9. Have you ever thought about downloading it? Why or why not? **Purpose:** Understand adoption barriers or motivators.
 
-10. From what you know, which features do you find most interesting or useful? **Purpose:** Recognize characteristics that generate value even without direct experience.
+10. From what you know, which features do you find most interesting or useful? **Purpose:** Recognise characteristics that generate value even without direct experience.
 
 11. Is there anything you've heard about that you think wouldn't work for you? **Purpose:** Detect potential friction or rejection of certain functions.
 
-12. How do you think an app that combines scheduling, tasks, and messaging could improve your organization? **Purpose:** Explore the perceived value of feature integration.
+12. How do you think an app that combines scheduling, tasks, and messaging could improve your organisation? **Purpose:** Explore the perceived value of feature integration.
 
 13. If you could add features to your current calendar, what would they be? **Purpose:** Obtener ideas directas para una solución futura.
 
 14. Would you find it useful to see your friends' or colleagues' schedules within the same app? Why? **Purpose:** Validate interest in the social and collaborative dimension.
 
-15. So, based on what you're telling me, what you'd most like would be to have everything centralized in a single tool, is that correct? **Purpose:** Confirm whether integration is the main value sought.
+15. So, based on what you're telling me, what you'd most like would be to have everything centralised in a single tool, is that correct? **Purpose:** Confirm whether integration is the main value sought.
 
-16. Is it true that the social aspect (seeing and contacting colleagues) could improve your organization? **Purpose:** Validate whether student interaction is an important differentiator.
+16. Is it true that the social aspect (seeing and contacting colleagues) could improve your organisation? **Purpose:** Validate whether student interaction is an important differentiator.
 
 17. If you could design an app for students, what couldn't be missing? **Purpose:** Identify essential requirements.
 
 18. Would you prefer it to be independent or integrated into your current calendar? **Purpose:** Know the preference between independence and compatibility.
 
-19. How important is visual schedule customization to you? **Purpose:** Determine whether aesthetics and customization are motivators for use.
+19. How important is visual schedule customisation to you? **Purpose:** Determine whether aesthetics and customisation are motivators for use.
 
 20. Would you use it more if it were available on multiple devices (mobile, web, tablet)? **Purpose:** Evaluate the need for cross-platform.
 
 21. Would you be willing to pay for an app like this if it offered all the features you need? **Purpose:** Measure willingness to pay and perceived value.
 
-22. Is there anything else you'd like to share about your organization or any apps you've explored? **Purpose:** Allow the interviewee to contribute additional ideas, anecdotes, or details that did not arise before.
+22. Is there anything else you'd like to share about your organisation or any apps you've explored? **Purpose:** Allow the interviewee to contribute additional ideas, anecdotes, or details that did not arise before.
 
 ## Full Interview
 AUDIO: 
@@ -59,7 +59,7 @@ https://github.com/user-attachments/assets/e471f900-d0d2-4eed-85b7-ba8259c1c3b6
 
 TRANSCRIPT: 
 
-Fabrizio: Hi, I’m Fabrizio Corzo, and I’m researching how students organize their schedules and tasks.
+Fabrizio: Hi, I’m Fabrizio Corzo, and I’m researching how students organise their schedules and tasks.
 The goal is to learn about your current experience and your opinion on tools that integrate schedules, grades, and communication with classmates.
 First, I’d like to ask if I can record this interview to make sure I don’t miss any details.
 I will only use it for analysis purposes. Can I record it?
@@ -78,13 +78,13 @@ Fabrizio: Okay.
 
 Daniela: I’m a master’s student.
 
-Fabrizio: What tools do you use to organize your classes, tasks, and events?
+Fabrizio: What tools do you use to organise your classes, tasks, and events?
 
-Daniela: I organize all that from my phone using Apple’s calendar app.
+Daniela: I organise all that from my phone using Apple’s calendar app.
 
 Fabrizio: And how do you use that Apple calendar in your daily life?
 
-Daniela: Actually, I use it quite often. What I do is organize all my events there, also all my reminders. In general, I plan my week there.
+Daniela: Actually, I use it quite often. What I do is organise all my events there, also all my reminders. In general, I plan my week there.
 I can do everything there. And also reminders.
 
 Fabrizio: And what advantages do you see in the Apple calendar you currently use?
@@ -124,9 +124,9 @@ Fabrizio: Is there anything you’ve heard about ClassUp that you think wouldn�
 
 Daniela: No, not really.
 
-Fabrizio: How do you think an app that combines schedules, tasks, and messaging could improve your organization?
+Fabrizio: How do you think an app that combines schedules, tasks, and messaging could improve your organisation?
 
-Daniela: It would be super cool because everything would be centralized. That is, the whole organization process would be much easier.
+Daniela: It would be super cool because everything would be centralised. That is, the whole organisation process would be much easier.
 
 Fabrizio: And if you could add features to your current Apple calendar, what would they be?
 
@@ -136,11 +136,11 @@ Fabrizio: Would it be useful for you to see your friends’ or classmates’ sch
 
 Daniela: Of course, so I could see when we could meet or when we could work on something together.
 
-Fabrizio: Okay, let’s continue. So, from what you’re telling me, what you’d like most is to have everything centralized in one tool. Is that right?
+Fabrizio: Okay, let’s continue. So, from what you’re telling me, what you’d like most is to have everything centralised in one tool. Is that right?
 
 Daniela: Yes, that’s correct.
 
-Fabrizio: And would you say that the social aspect—like seeing and contacting classmates—could improve your organization?
+Fabrizio: And would you say that the social aspect—like seeing and contacting classmates—could improve your organisation?
 
 Daniela: Definitely yes.
 
@@ -156,9 +156,9 @@ Daniela: I’d prefer it to be integrated into what I’m already used to.
 
 Daniela: Okay, okay.
 
-Fabrizio: How important is visual customization of the schedule for you?
+Fabrizio: How important is visual customisation of the schedule for you?
 
-Daniela: I don’t think it’s that important. In fact, I think it makes the app or tool more complicated. Because if you can customize it, it’s an additional burden when using it.
+Daniela: I don’t think it’s that important. In fact, I think it makes the app or tool more complicated. Because if you can customise it, it’s an additional burden when using it.
 
 Fabrizio: Okay, okay. Would you use it more if it were available on multiple devices, like mobile, web, or tablet?
 
@@ -168,7 +168,7 @@ Fabrizio: Would you be willing to pay for an app if it offered all the features 
 
 Daniela: No, I wouldn’t be willing to.
 
-Fabrizio: Okay, and just to wrap up, is there anything else you’d like to share about how you organize yourself or about apps you’ve seen?
+Fabrizio: Okay, and just to wrap up, is there anything else you’d like to share about how you organise yourself or about apps you’ve seen?
 
 Daniela: No, I think that’s all.
 
@@ -184,10 +184,10 @@ https://github.com/user-attachments/assets/fbcb5765-3178-4f67-85f6-a4575cbfe766
 
 | Situation | What? | How? | Why? | Who? |
 |-----------|-------|------|------|------|
-| 1 | Daniela is organizing her classes, tasks, and events in the calendar app on her iPhone, adding reminders and distributing activities throughout the week. | She does it frequently and with great familiarity, using the app smoothly and without hesitation. She seems comfortable and confident, showing no signs of frustration. Her tone of voice suggests that this activity feels natural and effortless. | Probably because this tool fully meets her current needs without overloading her with unnecessary features. She likely values simplicity and speed when logging commitments and has already established a stable routine with this app. | Daniela, a master’s degree student, with an organized, efficiency-oriented profile. She is a regular iPhone user and seems to prefer minimalist tools that require no learning curve. |
-| 2 | Daniela decides not to download the ClassUp app, despite knowing about it and being aware that it offers functions to share schedules with other students. | She states it directly, without hesitation, and with a clear justification: her current calendar already meets her needs. She shows no additional curiosity or desire to try other options. | She may dislike spending time learning new tools if she already has a solution that works. She might also doubt the real added value other apps provide. She prefers to keep things simple and avoid redundancies. | A postgraduate student with a likely busy lifestyle who prioritizes proven functionality over technological experimentation. |
+| 1 | Daniela is organising her classes, tasks, and events in the calendar app on her iPhone, adding reminders and distributing activities throughout the week. | She does it frequently and with great familiarity, using the app smoothly and without hesitation. She seems comfortable and confident, showing no signs of frustration. Her tone of voice suggests that this activity feels natural and effortless. | Probably because this tool fully meets her current needs without overloading her with unnecessary features. She likely values simplicity and speed when logging commitments and has already established a stable routine with this app. | Daniela, a master’s degree student, with an organised, efficiency-oriented profile. She is a regular iPhone user and seems to prefer minimalist tools that require no learning curve. |
+| 2 | Daniela decides not to download the ClassUp app, despite knowing about it and being aware that it offers functions to share schedules with other students. | She states it directly, without hesitation, and with a clear justification: her current calendar already meets her needs. She shows no additional curiosity or desire to try other options. | She may dislike spending time learning new tools if she already has a solution that works. She might also doubt the real added value that other apps provide. She prefers to keep things simple and avoid redundancies. | A postgraduate student with a likely busy lifestyle who prioritises proven functionality over technological experimentation. |
 | 3 | Daniela coordinates tasks and schedule changes with her classmates using the WhatsApp application. | Her tone indicates it’s something habitual and effortless. She mentions it naturally, as if it’s a standard practice that goes unquestioned. | Probably because WhatsApp is widely used in her environment and allows instant, direct communication without the need to open new platforms. She may also like keeping everything in a channel she already uses for other aspects of her life. | Daniela and her master’s program classmates, likely young adults familiar with instant messaging. |
-| 4 | Daniela expresses that she would like to have a single tool combining schedules, tasks, and messaging. | She speaks with enthusiasm and uses positive expressions like “super cool” and “would make it much easier.” The idea seems to excite her and make her imagine a better way to stay organized. | She is probably looking to reduce the time spent switching between apps and to concentrate her entire workflow in one place. This could give her more control and fewer distractions. | Daniela as the main user, and potentially other students who also use multiple apps to coordinate. |
+| 4 | Daniela expresses that she would like to have a single tool combining schedules, tasks, and messaging. | She speaks with enthusiasm and uses positive expressions like “super cool” and “would make it much easier.” The idea seems to excite her and make her imagine a better way to stay organised. | She is probably looking to reduce the time spent switching between apps and to concentrate her entire workflow in one place. This could give her more control and fewer distractions. | Daniela is the main user, and potentially other students who also use multiple apps to coordinate. |
 
 # Interview 2
 *Author: Laura Arias*
@@ -195,25 +195,25 @@ https://github.com/user-attachments/assets/fbcb5765-3178-4f67-85f6-a4575cbfe766
 ## Interview Structure
 
 * ***Before we begin, do you consent to your voice being recorded for this interview? It would be used solely for academic purposes related to the Mobile App Development class.***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+  * <ins>Purpose:</ins> Getting a record of consent from the interviewee, since without one, it would be wrong to record the interview.
 * ***Can you confirm your answers will be truthful to your thoughts and in no way have they been influenced by me or established beforehand?***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+  * <ins>Purpose:</ins> Getting confirmation from the interviewee that they are not getting coaxed into anything.
 * ***Can you please tell me your name, age, and occupation?***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+  * <ins>Purpose:</ins> To have an understanding of who the interviewee is and have information to build a profile around their answers.
 * ***As a college student, you must take several classes per semester. How do you currently organise your schedule and time when it comes to keeping track of class hours and assignments?***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+  * <ins>Purpose:</ins> Find out the alternatives the interviewee has been using to handle their scheduling.
 * ***Whenever you wish to find time slots in which you could get together with friends or project teammates, how hard is it to determine what those time slots are? How do you usually handle it?***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+  * <ins>Purpose:</ins> Get an idea of how easy/difficult it is to do for the interviewee and why.
 * ***Changing topics a bit: Do you know what your current GPA is? Both your overall GPA and your semester GPA. How do you usually check it?***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+  * <ins>Purpose:</ins> An interesting way of introducing the next set of questions. It gets the interviewee thinking about their grades and allows us to find out the ways of checking their current progress they possess.
 * ***When it comes to keeping track of your grades yourself, do you do so? If so, how do you do it or what tools do you use?***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+  * <ins>Purpose:</ins> Understand how invested the interview is in grade-tracking and what current methods of doing so they identify.
 * ***I know the university provides a grading platform and a 30% report to help students assess their performance and make informed decisions. How do you feel about these tools? Are they enough for you? Why?***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+  * <ins>Purpose:</ins> Extract possible pain points and issues with the main grade recording and tracking tools at the university. Also identify what the students find relevant about them.
 * ***Do you feel like you require a new tool that could assist you with all of these things you’ve mentioned? Why?***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+  * <ins>Purpose:</ins> Begin closing off the interview and encourage the interviewee to identify the problems they feel they have and maybe even in which ways they think they could be solved.
 * ***Is there anything else you’d like to share about your experience with handling your schedule as a student and keeping track of your grades? Something you wish for on the matter, or that could be relevant when trying to come up with a solution that focuses on helping students track their classes, assignments, and grades?***
-  * <ins>Purpose:</ins> [PROPÓSITO]
+  * <ins>Purpose:</ins> To ensure all relevant topics have been discussed and to gather any additional insights the interviewee may have.
 
 ## Full Interview
 [OneDrive file](https://uniandes-my.sharepoint.com/:u:/g/personal/l_ariasf_uniandes_edu_co/EXpB7eHaZVNFvfVKKy0bJAgBcxLYMH-ViAXk713bcfZWhg?e=4ZTncl)
@@ -225,7 +225,7 @@ https://github.com/user-attachments/assets/fbcb5765-3178-4f67-85f6-a4575cbfe766
 
 | Situation | What? | How? | Why? | Who? |
 |-----------|-------|------|------|------|
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
-| 4 |  |  |  |  |
+| 1 | Sara installs yet another scheduling app for the new semester | She's tired of looking for an app that's good enough, annoyed by the lack of functionalities | She takes many different classes with lengthy assignments. Apart from that, she participates in many extracurricular activities outside of university, meaning that she needs some way to keep a neat track of all she must do | A uni student with two majors and many activities outside university |
+| 2 | Sara goes through her gallery looking for her friends' schedules | She finds it annoying to be constantly searching for and losing the images, ashamed by having to ask more than once for the pictures | There's no easy direct way for her and her friends to share their schedules with each other and find common free time | A uni student with a bussy daiy life, who also has friends she wants to meet with |
+| 3 | Sara wonders how she's doing in her class and what to do about it | She worries about her grades not being enough to pass, she feels uncertain about deciding on dropping the class or not | She has no clear way of checking her current GPA, her 30% has really good but she recently got a bad grade in a very important assigment | A uni studdent that's running out of time to decide if she should continue in the class or not |
+| 4 | Sara tries to figure out all her upcoming deadlines by jumping between different apps, her paper planner, and group chat messages | She feels stressed and restless, switching rapidly between screens, frowning, and sighing as the information feels scattered and hard to track | Her deadlines are posted in different formats and platforms by various professors, making it easy to overlook tasks and increasing her anxiety about missing something important | A uni student with many assigments due in the near future and no clear way of organizing them |
