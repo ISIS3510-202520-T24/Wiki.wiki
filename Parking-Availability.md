@@ -28,38 +28,56 @@ Los Andes University has a single, undersized parking facility that routinely fo
 [YouTube Link](https://youtu.be/DNFW_cJsajI)
 
 [[TRANSCRIPT]](https://docs.google.com/document/d/1Kn6PD9Z97_5Iz_qEK5Uy-UKPNsPnlKbvUmZJ4mDYWHw/edit?tab=t.0)<br>
-Hello — how are you? I’m glad to be here. I have a few questions and I want you to answer them as honestly and transparently as possible.
 
-1.  How often do you come to campus each week? I come only on even-numbered days. 
-    
-2.  What frequency do you prefer? I come as often as the university allows — whenever I can, unless the parking is full.
-    
-3.  Do you prefer fixed arrival times or coming very early? I usually go very early because I have swimming at 6:00 most days; on days without class I arrive around 6:30. So I prefer early arrival.
-    
-4.  Would you rather leave your car on campus or look for alternatives? Why on campus? I leave it on campus because it’s closer and I don’t have to face the rain or travel far. It feels safer, although it is a little more expensive.
-    
-5.  Tell me about the last time you arrived at the university and parked — the steps you followed. I arrived via Monserrate, turned right at Monserrate, went down to the SD checkpoint, queued with the cars, showed my ID card, and entered. I park there because someone recommended it and it has worked well for me.
-    
-6.  What do you do if that parking area is full? I already know two or three alternatives. One is the lot next to the Tadeo \[Tadeo Lozano University\]; it’s about two blocks down from the third \[street\]. Another is a parking lot about two blocks south of the Franco area. Both tend to fill up soon after SD \[the main checkpoint\].
-    
-7.  Have you ever queued inside campus to get into the parking lot? How would you describe the wait? If there’s a queue, I usually go to another parking lot. If there’s a line it means the lot is filling up, and often you’d be waiting until someone leaves — so I prefer to go somewhere else.
-    
-8.  What annoys you most about the parking experience? The exit process is very slow. The payment machine is new but only works about one out of every three times, and there are too few attendants. During peak exit times it becomes a real delay. I also understand the price is a bit higher because it’s inside the university.
-    
-9.  How does this affect you? It makes me get home later and face more traffic — especially from downtown. Every extra minute leaving later increases traffic. If I could see in real time whether parking lot 20 (or any lot) has free spaces, how valuable would that be to you?
-    
-       It would be very useful for planning: if you know in advance a lot will be full, you can take another route to a different lot instead of joining a queue only to find it full and then having to go elsewhere.
-10.  How would you like to receive that information? Online would be good — a website or an app that one can check before leaving or while en route.
-    
-11.  How often should that information update? Ideally live (real-time). I know that’s harder, but if it’s not updated frequently enough it loses value because decisions would be made on stale data.
-    
-12.  Would you be interested in reserving a parking spot in advance? In which situations? It would be very useful when you don’t have an early class — if you arrive later, it’s often already full. But I’m not sure it’s fair to people who arrived earlier and respected the system.
-    
-13.  How much would you pay to reserve? Would you prefer time-limited reservations or full payment up front? That’s a good question. Right now it feels fair that whoever arrives earlier gets the spot. I’m not convinced it’s fair for those who can pay more to have priority over others.
-    
-14.  If you could change one thing about the current parking system right now, what would it be? Improve payment at exit — the machines don’t work reliably and there aren’t enough attendants for peak times.
-    
-That 's all.
+**Interviewer:** Hello — how are you?
+**Interviewee:** I’m glad to be here.
+
+**Interviewer:** I have a few questions and I want you to answer them as honestly and transparently as possible.
+
+1. **Interviewer:** How often do you come to campus each week?
+   **Juan David:** I come only on even-numbered days.
+
+2. **Interviewer:** What frequency do you prefer?
+   **Juan David:** I come as often as the university allows — whenever I can, unless the parking is full.
+
+3. **Interviewer:** Do you prefer fixed arrival times or coming very early?
+   **Juan David:** I usually go very early because I have swimming at 6:00 most days; on days without class I arrive around 6:30. So I prefer arriving early.
+
+4. **Interviewer:** Would you rather leave your car on campus or look for alternatives? Why on campus?
+   **Juan David:** I leave it on campus because it’s closer and I don’t have to face the rain or travel far. It feels safer, although it is a little more expensive.
+
+5. **Interviewer:** Tell me about the last time you arrived at the university and parked — the steps you followed.
+   **Juan David:** I arrived via Monserrate, turned right, went down to the SD checkpoint, queued with the other cars, showed my ID card, and entered. I park there because someone recommended it and it has worked well for me.
+
+6. **Interviewer:** What do you do if that parking area is full?
+   **Juan David:** I already know two or three alternatives. One is the lot next to Tadeo Lozano University; it’s about two blocks down from the third street. Another is a parking lot about two blocks south of the Franco area. Both tend to fill up soon after SD (the main checkpoint).
+
+7. **Interviewer:** Have you ever queued inside campus to get into the parking lot? How would you describe the wait?
+   **Juan David:** If there’s a queue, I usually go to another parking lot. If there’s a line it means the lot is filling up, and often you’d be waiting until someone leaves — so I prefer to go somewhere else.
+
+8. **Interviewer:** What annoys you most about the parking experience?
+   **Juan David:** The exit process is very slow. The payment machine is new but only works about one out of every three times, and there are too few attendants. During peak exit times it becomes a real delay. I also understand the price is a bit higher because it’s inside the university.
+
+9. **Interviewer:** How does this affect you? If I could see in real time whether parking lot 20 (or any lot) has free spaces, how valuable would that be to you?
+   **Juan David:** It makes me get home later and face more traffic — especially from downtown. Every extra minute leaving later increases traffic. Real-time availability would be very useful for planning: if you know in advance a lot will be full, you can take another route to a different lot instead of joining a queue only to find it full and then having to go elsewhere.
+
+10. **Interviewer:** How would you like to receive that information?
+    **Juan David:** Online would be good — a website or an app that one can check before leaving or while en route.
+
+11. **Interviewer:** How often should that information update?
+    **Juan David:** Ideally live (real-time). I know that’s harder, but if it’s not updated frequently enough it loses value because decisions would be made on stale data.
+
+12. **Interviewer:** Would you be interested in reserving a parking spot in advance? In which situations?
+    **Juan David:** It would be very useful when you don’t have an early class — if you arrive later, it’s often already full. But I’m not sure it’s fair to people who arrived earlier and respected the system.
+
+13. **Interviewer:** How much would you pay to reserve? Would you prefer time-limited reservations or full payment up front?
+    **Juan David:** That’s a good question. Right now it feels fair that whoever arrives earlier gets the spot. I’m not convinced it’s fair for those who can pay more to have priority over others.
+
+14. **Interviewer:** If you could change one thing about the current parking system right now, what would it be?
+    **Juan David:** Improve payment at exit — the machines don’t work reliably and there aren’t enough attendants for peak times.
+
+**Interviewer:** That’s all.
+**Juan David:** Thank you.
 
 
 ## Interview Summary
