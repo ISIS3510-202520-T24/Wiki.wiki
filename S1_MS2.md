@@ -19,7 +19,7 @@ The following four topics piqued our interest.
 <img width="1200" height="800" alt="Doodle Sketch Customer Journey Map Brainstorm" src="https://github.com/user-attachments/assets/0c08e003-7741-43b7-9813-c7072271128e" />
 
 # Brainstorming Process
-[IMAGEN]
+<img width="2136" height="1472" alt="Brainstorming Process" src="https://github.com/user-attachments/assets/3c6d81ab-0d62-46a1-86fd-ca9fb6a03688" />
 
 [EXPLICACIÓN]
 
