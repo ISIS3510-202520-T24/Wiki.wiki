@@ -24,9 +24,9 @@ This process let us quickly prune lower-impact ideas, earmark delightful improve
 
 As was mentioned in the previous deliverable, with the first round of brainstorming we clearly perceived two strong candidates for final idea: the problem around restaurant offers near campus and the problem around scheduling and grade tracking. After organising the ideas we proposed, we decided to ground our option a little more and discussed the benefits and limitations each of these two problems entailed. In summary, what we as a team concluded was:
 
-1. The ideas around the restaurant offer issue were incredibly interesting and actually helpful when it came to tackling the issue. We were very drawn to it. However, we believed these ideas depended too much on external sources and constant information updates. It is a very interesting project that could be executed wonderfully with the proper time and resources; but maybe not so much for a less-than-six-months assignment.
+* The ideas around the restaurant offer issue were incredibly interesting and actually helpful when it came to tackling the issue. We were very drawn to it. However, we believed these ideas depended too much on external sources and constant information updates. It is a very interesting project that could be executed wonderfully with the proper time and resources; but maybe not so much for a less-than-six-months assignment.
 
-2. The ideas around the scheduling and grades issue were also very promising. 
+* The ideas around the scheduling and grades issue were also very promising. 
 
 # Empathy Maps
 
