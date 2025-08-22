@@ -45,7 +45,7 @@ As was mentioned in the previous deliverable, with the first round of brainstorm
 ## Empathy Map 3
 ***Author:** Fabrizio Corzo*
 
-<img width="1388" height="767" alt="image" src="https://github.com/user-attachments/assets/a7e0eb13-38cf-4476-b554-23ef153bea2c" />
+<img width="1406" height="768" alt="image" src="https://github.com/user-attachments/assets/94f0546a-1cca-4c33-8990-426c46a90f9e" />
 
 
 ## Empathy Map 4
