@@ -1,5 +1,6 @@
 # Brainstorming Process
-[IMAGEN]
+<img width="1639" height="390" alt="image" src="https://github.com/user-attachments/assets/730e266c-8800-4175-a4b9-e9c1af470b0d" />
+
 
 [EXPLICACIÓN]
 
