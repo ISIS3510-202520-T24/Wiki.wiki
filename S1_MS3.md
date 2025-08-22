@@ -3,7 +3,7 @@
 <img width="1246" height="452" alt="image" src="https://github.com/user-attachments/assets/c5588e78-abf4-4d86-9492-ee07e553b047" />
 
 
-First we diverged: every team member rapidly wrote one idea per Post-it for the different problem areas shown in the screenshots. We didn’t judge — we captured everything so the whiteboard filled up quickly.
+First we diverged: every team member rapidly wrote one idea per Post-it for the different problem areas shown in the screenshots. We made no judgments; we recorded everything, and the whiteboard filled up rapidly.
 
 Next we converged. We grouped the Post-its by problem area, read them aloud, and used three votes per person (represented as thumbs-up reactions) to surface the most promising, popular, or urgent concepts. The board naturally produced the most ideas around Grade tracking & prediction and Integrations & sync (lots of sticky notes there), with strong interest also in Scheduling/Group coordination and Task management.
 
