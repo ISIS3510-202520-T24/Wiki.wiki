@@ -24,9 +24,9 @@ This process let us quickly prune lower-impact ideas, earmark delightful improve
 
 As was mentioned in the previous deliverable, with the first round of brainstorming we clearly perceived two strong candidates for final idea: the problem around restaurant offers near campus and the problem around scheduling and grade tracking. After organising the ideas we proposed, we decided to ground our option a little more and discussed the benefits and limitations each of these two problems entailed. In summary, what we as a team concluded was:
 
-* The ideas around the restaurant offer issue were incredibly interesting and actually helpful when it came to tackling the issue. We were very drawn to it. However, we believed these ideas depended too much on external sources and constant information updates. It is a very interesting project that could be executed wonderfully with the proper time and resources; but maybe not so much for a less-than-six-months assignment.
+* The ideas around the restaurant offer issue were incredibly interesting and actually helpful when it came to tackling the problem. We were very drawn to it. However, we believed these ideas depended too much on external sources and constant information updates. It is a very interesting project that could be executed wonderfully with the proper time and resources; but maybe not so much for a less-than-six-months assignment carried out by students with multiple responsibilities.
 
-* The ideas around the scheduling and grades issue were also very promising. 
+* The ideas around the scheduling and grades issue were also very promising from the get go. The concepts looked helpful and had potential to be implemented as concrete features with adaptability and room for evolution. This is what ultimately made us prefer this project prospect over the previous one—with this idea, we could develop a multipurpose solution that didn't necessarily depend on overly-complicated sources or scenarios to carry out it's basic functions. Basically, we saw how we could develop 
 
 # Empathy Maps
 
