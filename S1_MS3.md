@@ -1,6 +1,6 @@
 # Brainstorming Process
-<img width="1053" height="413" alt="image" src="https://github.com/user-attachments/assets/4ab65b72-afaa-4375-bd00-0510c18f7002" />
-<img width="1246" height="452" alt="image" src="https://github.com/user-attachments/assets/c5588e78-abf4-4d86-9492-ee07e553b047" />
+<img alt="image" src="https://github.com/user-attachments/assets/4ab65b72-afaa-4375-bd00-0510c18f7002" />
+<img alt="image" src="https://github.com/user-attachments/assets/c5588e78-abf4-4d86-9492-ee07e553b047" />
 
 
 First we diverged: every team member rapidly wrote one idea per Post-it for the different problem areas shown in the screenshots. We made no judgments; we recorded everything, and the whiteboard filled up rapidly.
@@ -20,7 +20,13 @@ Finally we sorted the top voted ideas into four development-mindset categories t
 This process let us quickly prune lower-impact ideas, earmark delightful improvements for product differentiation, and keep ambitious long-shots on the roadmap.
 
 # Decision Process
-[EXPLICACIÓN]
+[EN PROCESO]
+
+As was mentioned in the previous deliverable, with the first round of brainstorming we clearly perceived two strong candidates for final idea: the problem around restaurant offers near campus and the problem around scheduling and grade tracking. After organising the ideas we proposed, we decided to ground our option a little more and discussed the benefits and limitations each of these two problems entailed. In summary, what we as a team concluded was:
+
+1. The ideas around the restaurant offer issue were incredibly interesting and actually helpful when it came to tackling the issue. We were very drawn to it. However, we believed these ideas depended too much on external sources and constant information updates. It is a very interesting project that could be executed wonderfully with the proper time and resources; but maybe not so much for a less-than-six-months assignment.
+
+2. The ideas around the scheduling and grades issue were also very promising. 
 
 # Empathy Maps
 
