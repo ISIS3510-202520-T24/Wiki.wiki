@@ -17,7 +17,7 @@ Finally we sorted the top voted ideas into four development-mindset categories t
 
 * Long shot (high upside but complex): GPA forecasting with simple ML and proactive academic-risk alerts with recovery recommendations; anonymization for schedule comparison; fine-grained visibility controls combined with cross-calendar conflict resolution.
 
-This process let us quickly prune lower-impact ideas, earmark delightful improvements for product differentiation, and keep ambitious long-shots on the roadmap for research spikes.
+This process let us quickly prune lower-impact ideas, earmark delightful improvements for product differentiation, and keep ambitious long-shots on the roadmap.
 
 # Decision Process
 [EXPLICACIÓN]
