@@ -69,9 +69,10 @@ As was mentioned in the previous deliverable, with the first round of brainstorm
 # Personas
 
 ## Persona 1
-*Authors: [NOMBRE] & [NOMBRE]*
+*Authors: Sebastian Contreras & Julian Parra*
 
-[IMAGEN]
+<img width="1522" height="1636" alt="Personas" src="https://github.com/user-attachments/assets/454b97e9-0a9a-4f7c-b312-0b49ae4fbb09" />
+
 
 ## Persona 2
 *Authors: [NOMBRE] & [NOMBRE]*
