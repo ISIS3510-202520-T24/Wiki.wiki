@@ -34,7 +34,7 @@ As was mentioned in the previous deliverable, with the first round of brainstorm
 ***Author:** Ana M. Sánchez*
 
 [IMAGEN]
-<img width="1151" height="645" alt="CEM" src= src="https://github.com/user-attachments/assets/be932221-ab45-44db-8157-220464004c13" />
+<img width="1151" height="645" alt="CEM" src="https://github.com/user-attachments/assets/be932221-ab45-44db-8157-220464004c13" />
 
 
 
