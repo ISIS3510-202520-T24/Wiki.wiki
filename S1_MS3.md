@@ -63,13 +63,6 @@ Like this, we went from multiple, diverse ideas about 4 problems, to more define
 <img alt="Empathy Map 5" src="https://github.com/user-attachments/assets/a2579275-7dce-4ae4-b4f9-2af1dad656c6" />
 
 
-
-## Empathy Map 6
-***Author:** [NOMBRE]*
-
-[IMAGEN]
-
-
 # Personas
 
 ## Persona 1
