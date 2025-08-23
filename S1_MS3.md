@@ -74,4 +74,4 @@ Like this, we went from multiple, diverse ideas about 4 problems, to more define
 ## Persona 3
 *Authors: Laura Arias & Ángel Farfán*
 
-<img alt="Grades Persona drawio" src="https://github.com/user-attachments/assets/4f6f74ad-c061-4095-b0c7-5056b038c882" />
+<img alt="Grades Persona" src="https://github.com/user-attachments/assets/98776dcb-84c3-4a9c-b057-9028c760eb60" />
