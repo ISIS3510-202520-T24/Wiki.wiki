@@ -75,3 +75,8 @@ Like this, we went from multiple, diverse ideas about 4 problems, to more define
 *Authors: Laura Arias & Ángel Farfán*
 
 <img alt="Grades Persona" src="https://github.com/user-attachments/assets/98776dcb-84c3-4a9c-b057-9028c760eb60" />
+
+
+## Solution Description
+
+We offer a student-centred app that will allow them to easily and thoroughly keep track of their classes, exams, and assignments, offering them the chance to include information such as teachers, rooms, and class types. With this as a foundation, the app will also allow students to track their grades and GPAs with the help of weights and credits, and automatically create schedules displaying common free times with friends or classmates. All this, of course, in a single, organised, intuitive application.
