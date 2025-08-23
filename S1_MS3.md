@@ -86,6 +86,6 @@ Like this, we went from multiple, diverse ideas about 4 problems, to more define
 
 
 ## Persona 3
-*Authors: [NOMBRE] & [NOMBRE]*
+*Authors: Laura Arias & Ángel Farfán*
 
 [IMAGEN]
