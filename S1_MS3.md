@@ -49,9 +49,9 @@ As was mentioned in the previous deliverable, with the first round of brainstorm
 
 
 ## Empathy Map 4
-***Author:** [NOMBRE]*
+***Author:** Julian Parra*
 
-[IMAGEN]
+<img width="1151" height="645" alt="CEM" src="https://github.com/user-attachments/assets/3a9caa0b-09d1-466d-9df6-60e4d922abfd" />
 
 
 ## Empathy Map 5
