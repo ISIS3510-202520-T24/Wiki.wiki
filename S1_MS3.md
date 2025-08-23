@@ -40,9 +40,10 @@ Like this, we went from multiple, diverse ideas about 4 problems, to more define
 
 
 ## Empathy Map 2
-***Author:** [NOMBRE]*
+***Author:** Sebastian Contreras Salazar*
 
-[IMAGEN]
+<img width="1425" height="757" alt="image" src="https://github.com/user-attachments/assets/576c9a04-7146-4361-972a-8ea8c24f5d6b" />
+
 
 
 ## Empathy Map 3
