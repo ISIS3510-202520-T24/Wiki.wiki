@@ -34,33 +34,26 @@ Like this, we went from multiple, diverse ideas about 4 problems, to more define
 ## Empathy Map 1
 ***Author:** Ana M. Sánchez*
 
-
-<img alt="CEM" src="https://github.com/user-attachments/assets/be932221-ab45-44db-8157-220464004c13" />
-
-
+<img alt="Empathy Map Ana" src="https://github.com/user-attachments/assets/ad5c0431-c20e-4376-90cd-110bda03428c" />
 
 ## Empathy Map 2
 ***Author:** Sebastian Contreras Salazar*
 
-<img alt="image" src="https://github.com/user-attachments/assets/576c9a04-7146-4361-972a-8ea8c24f5d6b" />
-
-
+<img alt="Empathy Map SEBASTIAN" src="https://github.com/user-attachments/assets/c17a0a72-d108-42d0-8bde-e1a5080e479b" />
 
 ## Empathy Map 3
 ***Author:** Fabrizio Corzo*
 
-<img alt="image" src="https://github.com/user-attachments/assets/94f0546a-1cca-4c33-8990-426c46a90f9e" />
-
+<img alt="Empathy Map FABRIZIO" src="https://github.com/user-attachments/assets/bfa3643c-6bbd-438f-951e-4762be02ddda" />
 
 ## Empathy Map 4
 ***Author:** Julian Parra*
 
-<img alt="CEM" src="https://github.com/user-attachments/assets/3a9caa0b-09d1-466d-9df6-60e4d922abfd" />
-
+<img alt="Empathy Map JULIAN" src="https://github.com/user-attachments/assets/2078e7d4-a400-4626-96df-1fbb131a41a2" />
 
 ## Empathy Map 5
 ***Author:** Laura Arias*
-<img alt="Empathy Map 5" src="https://github.com/user-attachments/assets/a2579275-7dce-4ae4-b4f9-2af1dad656c6" />
+<img alt="Empathy Map LAURA" src="https://github.com/user-attachments/assets/81409083-ae4d-445d-ab48-d44e2da0f8a3" />
 
 
 # Personas
