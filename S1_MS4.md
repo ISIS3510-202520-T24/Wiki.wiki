@@ -176,11 +176,11 @@
 ## Type 2
 
 ### BQ 2.1
-*Author: [NOMBRE]*
+*Author: Fabrizio Corzo*
 
-**Question:** [PREGUNTA]
+**Question:** For a student, what is the next assignment or exam in their calendar that carries the highest weight toward their final grade and is still marked as "Pending"?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** The goal is to directly help the user (Maria) prioritize her study effort. Instead of a generic notification like "You have an assignment tomorrow", the application provides her with an intelligent and contextual view of what is most important for her main objective: maintaining a good GPA. The answer to this question becomes a smart notification for her.
 
 ### BQ 2.2
 *Author: [NOMBRE]*
@@ -206,11 +206,11 @@
 ## Type 3
 
 ### BQ 3.1
-*Author: [NOMBRE]*
+*Author: Fabrizio Corzo*
 
-**Question:** [PREGUNTA]
+**Question:** What is the adoption rate of the external calendar synchronization feature (Google, Apple, Outlook) during the first week of a new user’s onboarding? Additionally, is there a correlation between users who sync their calendars and their 30-day retention rate, compared to those who do not?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** It measures the success of a core feature of the app’s value proposition: integration. For a user like Daniela, who already has an existing system, synchronization is not optional—it’s a requirement. The question not only measures whether people use it, but also whether its usage is tied to users continuing to use the app in the long term. This helps quantify the real value of the functionality.
 
 ### BQ 3.2
 *Author: [NOMBRE]*
