@@ -210,7 +210,7 @@
 
 **Question:** What is the adoption rate of the external calendar synchronization feature (Google, Apple, Outlook) during the first week of a new user’s onboarding? Additionally, is there a correlation between users who sync their calendars and their 30-day retention rate, compared to those who do not?
 
-**Rationale:** It measures the success of a core feature of the app’s value proposition: integration. For a user like Daniela, who already has an existing system, synchronization is not optional—it’s a requirement. The question not only measures whether people use it, but also whether its usage is tied to users continuing to use the app in the long term. This helps quantify the real value of the functionality.
+**Rationale:** It measures the success of a core feature of the app’s value proposition: integration. For a user like Daniela, who already has an existing system, synchronization is not optional, it’s a requirement. The question not only measures whether people use it, but also whether its usage is tied to users continuing to use the app in the long term. This helps quantify the real value of the functionality.
 
 ### BQ 3.2
 *Author: [NOMBRE]*
