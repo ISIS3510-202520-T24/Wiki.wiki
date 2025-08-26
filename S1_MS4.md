@@ -182,11 +182,11 @@
 **Rationale:** The goal is to directly help the user (Maria) prioritize her study effort. Instead of a generic notification like "You have an assignment tomorrow", the application provides her with an intelligent and contextual view of what is most important for her main objective: maintaining a good GPA. The answer to this question becomes a smart notification for her.
 
 ### BQ 2.2
-*Author: [NOMBRE]*
+*Author: Ana M. Sánchez*
 
-**Question:** [PREGUNTA]
+**Question:** Has the student completed all the tasks and exams planned for today?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** The purpose of this question is to provide the student with a direct answer during their daily interaction with the app. Instead of only showing a generic list of pending tasks, the app can deliver a status notification of their improvement during the day. This motivates the student to finish remaining activities, creates a sense of progress, and strengthens the feedback loop. 
 
 ### BQ 2.3
 *Author: [NOMBRE]*
