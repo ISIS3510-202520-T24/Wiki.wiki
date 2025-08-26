@@ -26,7 +26,7 @@
 
 
 ## PAS 2
-*Author: [NOMBRE]*
+*Author: Ana M. Sánchez*
 
 **Problem:** [PAS]
 
@@ -179,7 +179,7 @@
 
 **Question:** For a student, what is the next assignment or exam in their calendar that carries the highest weight toward their final grade and is still marked as "Pending"?
 
-**Rationale:** This question identifies the single most impactful pending academic event for a user based on their own data (deadlines and grade weights). Its purpose is to provide the necessary input for the application to generate proactive, highly personalized, and context-aware reminders, directly addressing the user's need for guided prioritization and stress reduction.
+**Rationale:** The goal is to directly help the user (Maria) prioritize her study effort. Instead of a generic notification like "You have an assignment tomorrow", the application provides her with an intelligent and contextual view of what is most important for her main objective: maintaining a good GPA. The answer to this question becomes a smart notification for her.
 
 ### BQ 2.2
 *Author: Ana M. Sánchez*
@@ -207,9 +207,9 @@
 ### BQ 3.1
 *Author: Fabrizio Corzo*
 
-**Question:** How does the adoption of the external calendar synchronization feature during the first week of onboarding impact the 30-day user retention rate?
+**Question:** What is the adoption rate of the external calendar synchronization feature (Google, Apple, Outlook) during the first week of a new user’s onboarding? Additionally, is there a correlation between users who sync their calendars and their 30-day retention rate, compared to those who do not?
 
-**Rationale:** This question quantifies the impact of a key onboarding feature (calendar synchronization) on a critical business metric (long-term user retention). Its purpose is to validate the hypothesis that integration is fundamental to user engagement and to provide concrete data to justify prioritizing resources on improving and promoting this feature.
+**Rationale:** It measures the success of a core feature of the app’s value proposition: integration. For a user like Daniela, who already has an existing system, synchronization is not optional, it’s a requirement. The question not only measures whether people use it, but also whether its usage is tied to users continuing to use the app in the long term. This helps quantify the real value of the functionality.
 
 ### BQ 3.2
 *Author: Ana M. Sánchez*
