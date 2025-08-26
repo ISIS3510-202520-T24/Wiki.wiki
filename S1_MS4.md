@@ -184,7 +184,7 @@
 ### BQ 2.2
 *Author: Ana M. Sánchez*
 
-**Question:** Has the student completed all the tasks and exams planned for today?
+**Question:** How many of today’s tasks and exams has the student completed, and how many remain pending?
 
 **Rationale:** The purpose of this question is to provide the student with a direct answer during their daily interaction with the app. Instead of only showing a generic list of pending tasks, the app can deliver a status notification of their improvement during the day. This motivates the student to finish remaining activities, creates a sense of progress, and strengthens the feedback loop. 
 
@@ -212,11 +212,11 @@
 **Rationale:** It measures the success of a core feature of the app’s value proposition: integration. For a user like Daniela, who already has an existing system, synchronization is not optional, it’s a requirement. The question not only measures whether people use it, but also whether its usage is tied to users continuing to use the app in the long term. This helps quantify the real value of the functionality.
 
 ### BQ 3.2
-*Author: [NOMBRE]*
+*Author: Ana M. Sánchez*
 
-**Question:** [PREGUNTA]
+**Question:** What is the average time a student spends creating a new task in the app, and does this indicate a need to simplify the process?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** The question helps the app evaluate the process of creation a task is efficient or creates friction. If users require too much time to create a task, they may reduce their engagement with the app. By analyzing the average task creation time, the team can work on this function.
 
 ### BQ 3.3
 *Author: [NOMBRE]*
