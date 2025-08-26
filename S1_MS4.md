@@ -14,15 +14,15 @@
 # Problem-Alternatives-Solution (PAS)
 
 ## PAS 1
-*Author: [NOMBRE]*
+*Author: Laura Arias*
 
-**Problem:** [PAS]
+**Problem:** "My assignments/exams have different weights or weights-upon-weigths and I don't know how to keep track of that."
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I check the syllabus with the information every time I need to."
+* "I (try to) memorise all the percentages. However, it is more difficult for classes with wildly different values for each category/task."
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A functionality that allows users to set personalised weights and sub-weights for each of their classes and assign one of those categories to each exam/assignment within that class.
 
 
 ## PAS 2
