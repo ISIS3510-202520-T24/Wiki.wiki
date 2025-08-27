@@ -222,11 +222,11 @@
 **Rationale:** The question helps the app evaluate the process of creation a task is efficient or creates friction. If users require too much time to create a task, they may reduce their engagement with the app. By analyzing the average task creation time, the team can work on this function.
 
 ### BQ 3.3
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
-**Question:** [PREGUNTA]
+**Question:** Which scheduling feature (e.g., sharing free times with friends, adding assignments, or tracking grades) is being used less than twice a week by most students?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** With the information gathered by this question, the business can evaluate whether certain features are not being actively used by students. This helps decide if the feature should be improved, redesigned for better visibility, or removed altogether. It improves user experience by ensuring that the app only offers functionalities that provide real value to students, while eliminating unused or confusing options.
 
 ## Type 4
 
