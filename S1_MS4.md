@@ -140,13 +140,13 @@
 ## PAS 11
 *Author: Julian Parra*
 
-**Problem:** ""
+**Problem:** "I lose track of how much each completed assignment or examn has contribuyed to my final grade so far."
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I try to calculate my grade manually with a calculator or in Excel.
+* "I wait until the teacher updates the grade at Bloque Neon at the end of the term"
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A functionality that automatically updates the student's current grade progress every time they complete or add an ssignment/exam.
 
 
 ## PAS 12
