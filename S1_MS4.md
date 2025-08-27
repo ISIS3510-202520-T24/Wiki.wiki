@@ -199,11 +199,11 @@
 **Rationale:** With the information gathered by this question, we can then notify people with whom this user has shared calendars that there has been a change in their common free times. It improves user experience by presenting direct feedback to the users based on certain conditions and events.
 
 ### BQ 2.4
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
-**Question:** [PREGUNTA]
+**Question:** How many days have passed since the student last updated their grades or marked an assignment as completed?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** With the information gathered by this question, the system can remind the student to keep their grades and tasks up to date if too many days have passed without an update. It improves user experience by presenting direct and personalized feedback that encourages the student to maintain consistent tracking of their academic progress, avoiding the risk of forgetting pending tasks or grades.
 
 ## Type 3
 
