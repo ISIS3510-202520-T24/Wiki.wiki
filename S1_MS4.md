@@ -38,15 +38,16 @@
 
 
 ## PAS 3
-*Author: [NOMBRE]*
+*Author: Laura Arias*
 
-**Problem:** [PAS]
+**Problem:** "I have many important activities outside university that are scheduled in my phone's calendar app, but I need to take them into account alongside my classes"
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I copy one by one all class schedules to my phone calendar"
+* "I copy one by one all my external schedules into my student scheduling app"
+* "Every time I have a new event, I create it in both apps manually"
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A class-scheduling app that allows users to display chosen phone calendars on their schedule as well. They won't need to manually create each task on both calendars or create non-academic activities as such to display other events in a scheduling app made specifically for class scheduling.
 
 
 ## PAS 4
