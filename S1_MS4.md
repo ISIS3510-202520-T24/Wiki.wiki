@@ -192,11 +192,11 @@
 **Rationale:** The purpose of this question is to provide the student with a direct answer during their daily interaction with the app. Instead of only showing a generic list of pending tasks, the app can deliver a status notification of their improvement during the day. This motivates the student to finish remaining activities, creates a sense of progress, and strengthens the feedback loop. 
 
 ### BQ 2.3
-*Author: [NOMBRE]*
+*Author: Laura Arias*
 
-**Question:** [PREGUNTA]
+**Question:** Has a user made changes to their schedule that affect their time-slot availability?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** With the information gathered by this question, we can then notify people with whom this user has shared calendars that there has been a change in their common free times. It improves user experience by presenting direct feedback to the users based on certain conditions and events.
 
 ### BQ 2.4
 *Author: [NOMBRE]*
