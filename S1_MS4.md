@@ -126,21 +126,21 @@
 
 
 ## PAS 10
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
-**Problem:** [PAS]
+**Problem:** "I often forget when assignments or exams are due because i use different plataforms like syllabus, email, group chats or calendar"
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I set manual reminders in my phone calendar."
+* "I ask to my friends constantly the dates of the exam or assignments."
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A functionality that automatically synchronized all assignments/exams into one calendar and sends personalised notifications befores deadlines. This ensure the user never misses important dates and reduces the stress of keeping track manually.
 
 
 ## PAS 11
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
-**Problem:** [PAS]
+**Problem:** ""
 
 **Alternatives:**
 * [ALTERNATIVA]
