@@ -93,9 +93,9 @@
 
 **Alternatives:**
 
-*"I send screenshots of my schedule through WhatsApp or other messaging apps."
+* "I send screenshots of my schedule through WhatsApp or other messaging apps."
 
-*"I manually ask my friends where they are or when they are free, which wastes time and causes confusion."
+* "I manually ask my friends where they are or when they are free, which wastes time and causes confusion."
 
 **Solution:** A feature that allows users to share their schedules and free times directly in the app, with automatic updates when changes are made. This reduces the need for screenshots or manual coordination and makes it easier to plan meetings, study sessions, or social activities.
 
@@ -106,9 +106,9 @@
 
 **Alternatives:**
 
-*"I ask my friends every week if they changed their schedules."
+* "I ask my friends every week if they changed their schedules."
 
-*"I only find out about changes when plans fail because their availability is different from what I expected."
+* "I only find out about changes when plans fail because their availability is different from what I expected."
 
 **Solution:** A notification or sync feature that alerts users when a friend’s schedule changes or when new overlapping free time appears. This increases the chances of meeting up, reduces misunderstandings, and improves social coordination on campus.
 
