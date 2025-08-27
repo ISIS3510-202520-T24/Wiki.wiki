@@ -211,9 +211,9 @@
 ### BQ 3.1
 *Author: Fabrizio Corzo*
 
-**Question:** How does the adoption of the external calendar synchronization feature during the first week of onboarding impact the 30-day user retention rate?
+**Question:** What percentage of academic subjects created by users have all the necessary data fields (i.e., total credits and individual assignment weights) filled out to enable automatic GPA calculation?
 
-**Rationale:** This question quantifies the impact of a key onboarding feature (calendar synchronization) on a critical business metric (long-term user retention). Its purpose is to validate the hypothesis that integration is fundamental to user engagement and to provide concrete data to justify prioritizing resources on improving and promoting this feature.
+**Rationale:** This question measures the rate of "successful feature adoption," going beyond simple usage clicks to determine if users are engaging deeply enough to unlock the feature’s core value (automatic GPA calculation). The purpose is to identify potential friction points or a lack of perceived value in the grade-tracking workflow, providing a clear metric to guide UX improvements or user education efforts for this key feature.
 
 ### BQ 3.2
 *Author: Ana M. Sánchez*
