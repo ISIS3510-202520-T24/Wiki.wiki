@@ -86,28 +86,31 @@
 
 
 ## PAS 7
-*Author: [NOMBRE]*
 
-**Problem:** [PAS]
+*Author: Sebastián Contreras Salazar*
+
+**Problem:** "It takes too long to share my schedule, free time, or class locations with friends. I often end up taking screenshots of my calendar and sending them manually, and I still need to constantly check my friends’ schedules to know where they are or when they are available."
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
 
-**Solution:** [SOLUCIÓN]
+*"I send screenshots of my schedule through WhatsApp or other messaging apps."
 
+*"I manually ask my friends where they are or when they are free, which wastes time and causes confusion."
+
+**Solution:** A feature that allows users to share their schedules and free times directly in the app, with automatic updates when changes are made. This reduces the need for screenshots or manual coordination and makes it easier to plan meetings, study sessions, or social activities.
 
 ## PAS 8
-*Author: [NOMBRE]*
+*Author: Sebastián Contreras Salazar*
 
-**Problem:** [PAS]
+**Problem:**"I don’t know when a friend changes their schedule, so even if we have overlapping free time, we might never realize it and miss opportunities to meet."
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
 
-**Solution:** [SOLUCIÓN]
+*"I ask my friends every week if they changed their schedules."
 
+*"I only find out about changes when plans fail because their availability is different from what I expected."
+
+**Solution:** A notification or sync feature that alerts users when a friend’s schedule changes or when new overlapping free time appears. This increases the chances of meeting up, reduces misunderstandings, and improves social coordination on campus.
 
 ## PAS 9
 *Author: [NOMBRE]*
