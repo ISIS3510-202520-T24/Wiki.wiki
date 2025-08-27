@@ -228,20 +228,24 @@
 ## Type 4
 
 ### BQ 4.1
-*Author: [NOMBRE]*
+*Author: Sebastián Contreras Salazar*
 
-**Question:** [PREGUNTA]
+**Question:** 
+What are the most common free-time locations where students tend to gather within the campus?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:**
+This question belongs to Type 4 because the insights generated can be monetized or leveraged strategically. By identifying the places where students spend their free time, we create valuable internal data that can be shared with or sold to third parties such as the university, campus event organizers, restaurants, or cafeterias. For example, knowing peak areas of student activity during free hours can help partners optimize their operations, improve marketing strategies, and plan events or promotions more effectively. This transforms behavioral insights into a potential revenue stream, while also allowing us to build partnerships that add value to both students and stakeholders.
 
 ## Type 5
 
 ### BQ 5.1
-*Author: [NOMBRE]*
+*Author: Sebastian Contreras Salazar*
 
-**Question:** [PREGUNTA]
+**Question:** 
+How much time do users typically take to update their availability, schedules, or personal information within the app?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:**
+This question is relevant because it combines aspects of Type 2 (improving the user experience) and Type 3 (improving the User Interface and decide whether to implement, remove or update features). On one hand, it helps us understand whether users face difficulties when updating key information such as availability, class schedules, work hours, or events. If users are spending too much time or abandoning the process, this may indicate usability issues in the app’s design. On the other hand, analyzing these update times provides insight into whether we should redesign the interface, simplify workflows, or add new features that reduce friction. Ultimately, by identifying and addressing these bottlenecks, we can enhance the overall usability and engagement of the platform.
 
 # VD Map
 [IMAGEN]
