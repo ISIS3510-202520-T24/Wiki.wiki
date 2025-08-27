@@ -103,7 +103,7 @@
 ## PAS 8
 *Author: Sebastián Contreras Salazar*
 
-**Problem:**"I don’t know when a friend changes their schedule, so even if we have overlapping free time, we might never realize it and miss opportunities to meet."
+**Problem:**"I don’t know when a friend changes their schedule, so even if we have overlapping free time, we never realize it until the end of the semester and we miss many opportunities to meet with each other."
 
 **Alternatives:**
 
