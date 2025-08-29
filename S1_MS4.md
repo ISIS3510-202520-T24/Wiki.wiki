@@ -115,13 +115,13 @@
 ## PAS 9
 *Author: Ángel Farfán Arcila*
 
-**Problem:** [PAS]
+**Problem:** I often forget to account for group project meetings and shared deadlines because I only track my own tasks, not the group's schedule.
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I coordinate with my group through WhatsApp or Messenger, but it’s messy and I lose track of agreed times and tasks."
+* "I manually add group meetings to my calendar, but I forget to update it when plans change."
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A collaborative scheduling feature that allows group members to sync project tasks, deadlines, and meetings in one place, updating automatically when changes occur. This ensures everyone stays aligned without relying solely on chats or manual updates.
 
 
 ## PAS 10
