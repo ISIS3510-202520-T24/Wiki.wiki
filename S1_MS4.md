@@ -51,16 +51,15 @@
 
 
 ## PAS 4
-*Author: [NOMBRE]*
+*Author: Ángel Farfán Arcila*
 
-**Problem:** [PAS]
+**Problem:** "I often underestimate how much time an assignment or study session will take, leading to last-minute stress and poor time management."
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I try to guess how long tasks will take, but I almost always miscalculate."
+* "I use generic to-do lists or reminders, but they don't account for task complexity or study time."
 
-**Solution:** [SOLUCIÓN]
-
+**Solution:** A smart time-estimation tool within the app that suggests how much time to allocate for assignments or study sessions based on past performance, task complexity, and deadlines.
 
 ## PAS 5
 *Author: Fabrizio Corzo*
