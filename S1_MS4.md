@@ -113,7 +113,7 @@
 **Solution:** A notification or sync feature that alerts users when a friend’s schedule changes or when new overlapping free time appears. This increases the chances of meeting up, reduces misunderstandings, and improves social coordination on campus.
 
 ## PAS 9
-*Author: [NOMBRE]*
+*Author: Ángel Farfán Arcila*
 
 **Problem:** [PAS]
 
