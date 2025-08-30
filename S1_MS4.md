@@ -174,7 +174,7 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 
 # Context Canvas
-[IMAGEN]
+<img alt="Context Canvas" src="https://github.com/user-attachments/assets/af91beb7-ee66-4e6d-a711-e6648d3afac9" />
 
 
 # Business Questions
