@@ -17,7 +17,8 @@ The ways these core functions solve the existing issues are:
 * By providing an intuitive scheduler that takes into account more specific details while still not overcomplicating the app's functionality.
 * By giving students a more accessible and understandable way of keeping track of their grades, meaning they're more aware of their progress and can respond to it accordingly.
 * By presenting a novel way of displaying shared schedules, focusing on what's truly important to know when looking for common free times with peers.
-* All in all, by helping students with as many issues as possible in the simplest ways possible, so that their daily lives become more easily manageable and they can focus more of their energy and time on what matters most. 
+
+All in all, by helping students with as many issues as possible in the simplest ways possible, so that their daily lives become more easily manageable and they can focus more of their energy and time on what matters most. 
 
 
 # Analytics Persona
