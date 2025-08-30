@@ -247,10 +247,10 @@ All in all, by helping students with as many issues as possible in the simplest 
 *Author: Sebastián Contreras Salazar*
 
 **Question:** 
-What are the most common free-time locations where students tend to gather within the campus?
+What are the most common free-time spaces where students have more in common?
 
 **Rationale:**
-This question belongs to Type 4 because the insights generated can be monetised or leveraged strategically. By identifying the places where students spend their free time, we create valuable internal data that can be shared with or sold to third parties such as the university, campus event organisers, restaurants, or cafeterias. For example, knowing peak areas of student activity during free hours can help partners optimise their operations, improve marketing strategies, and plan events or promotions more effectively. This transforms behavioural insights into a potential revenue stream, while also allowing us to build partnerships that add value to both students and stakeholders.
+This question belongs to Type 4 because the insights generated can be monetised or leveraged strategically. By identifying the spots in everyones calendars where students spend their free time, we create valuable internal data that can be shared with or sold to third parties such as the university, campus event organisers, restaurants, or cafeterias. For example, knowing spaces where most of the students have free time can help partners optimise their operations, improve marketing strategies, and plan events or promotions adapting to the students free time. This transforms behavioural insights into a potential revenue stream, while also allowing us to build partnerships that add value to both students and stakeholders.
 
 ## Type 5
 
