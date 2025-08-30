@@ -1,11 +1,23 @@
 # Descriptions
 
 ## Problem Description
-[DESCRIPCIÓN DEL PROBLEMA]
+University students have to juggle many classes with many assignments; classes which are even taught in different places. Keeping track of everything in a way that doesn't take much of their precious time and is easy to understand is crucial. Not only that, but also keeping track of their grades and how they're doing in their classes can be even more important—especially when it comes to students with scholarships that require them to maintain a certain GPA or pass a certain number of classes each semester.
+
+Likewise, students often need to schedule meetings with workgroups or friends. This task is not always easy, since comparing several wildly different schedule designs doesn't make it easy to spot time slots that work for everybody. Even more, they could have additional schedules programmed in calendar apps not related to uni and which are not being taken into account by either them or their mates when planning a meetup.
+
+All of this poses an issue that could completely throw off balance students' lives, or impede them from being more efficient and leading a more successful and sure-footed student life.
 
 
 ## Proposed Solution Description
-[DESCRIPCIÓN DE LA SOLUCIÓN]
+We offer a student-centred app that will allow them to easily and thoroughly keep track of their classes, exams, and assignments, offering them the chance to include information such as teachers, rooms, and class types. With this as a foundation, the app will also allow students to track their grades and GPAs with the help of personalised weights and credits, and automatically create schedules displaying common free times with friends or classmates. All this, of course, in a single, organised, intuitive application like no other.
+
+The ways these core functions solve the existing issues are:
+* By providing a tool that not only helps them track their classes (like most student scheduling apps do) but also allows them to keep track of other important aspects of student life that are often forgotten by other platforms.
+* By uniting these three main concerns—tasks, grades, and common free times—in a single place, making it so that students don't have to choose between needing to juggle several classes or needing to juggle several apps.
+* By providing an intuitive scheduler that takes into account more specific details while still not overcomplicating the app's functionality.
+* By giving students a more accessible and understandable way of keeping track of their grades, meaning they're more aware of their progress and can respond to it accordingly.
+* By presenting a novel way of displaying shared schedules, focusing on what's truly important to know when looking for common free times with peers.
+* All in all, by helping students with as many issues as possible in the simplest ways possible, so that their daily lives become more easily manageable and they can focus more of their energy and time on what matters most. 
 
 
 # Analytics Persona
@@ -237,7 +249,7 @@
 What are the most common free-time locations where students tend to gather within the campus?
 
 **Rationale:**
-This question belongs to Type 4 because the insights generated can be monetized or leveraged strategically. By identifying the places where students spend their free time, we create valuable internal data that can be shared with or sold to third parties such as the university, campus event organizers, restaurants, or cafeterias. For example, knowing peak areas of student activity during free hours can help partners optimize their operations, improve marketing strategies, and plan events or promotions more effectively. This transforms behavioral insights into a potential revenue stream, while also allowing us to build partnerships that add value to both students and stakeholders.
+This question belongs to Type 4 because the insights generated can be monetised or leveraged strategically. By identifying the places where students spend their free time, we create valuable internal data that can be shared with or sold to third parties such as the university, campus event organisers, restaurants, or cafeterias. For example, knowing peak areas of student activity during free hours can help partners optimise their operations, improve marketing strategies, and plan events or promotions more effectively. This transforms behavioural insights into a potential revenue stream, while also allowing us to build partnerships that add value to both students and stakeholders.
 
 ## Type 5
 
