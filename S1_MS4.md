@@ -45,9 +45,9 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 **Alternatives:**
 * I mark tasks with a star or add ‘!!!’ to remind myself, but later I forget what each symbol meant.
-* I try to mentally prioritize, but I usually end up working on the easiest task instead of the most important one
+* I try to mentally prioritise, but I usually end up working on the easiest task instead of the most important one
 
-**Solution:** A task manager that allows users to set priorities (urgent, important, optional) and automatically organizes tasks into categories or color codes. It could also suggest a daily “focus task list” based on deadlines and importance.
+**Solution:** A task manager that allows users to set priorities (urgent, important, optional) and automatically organises tasks into categories or colour codes. It could also suggest a daily “focus task list” based on deadlines and importance.
 
 
 ## PAS 3
@@ -77,11 +77,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 ## PAS 5
 *Author: Fabrizio Corzo*
 
-**Problem:** I got a bad grade on a major assignment, and now I'm paralyzed with uncertainty. I can't figure out if I can still pass the class, or if I should consider dropping it before it's too late.
+**Problem:** I got a bad grade on a major assignment, and now I'm paralysed with uncertainty. I can't figure out if I can still pass the class, or if I should consider dropping it before it's too late.
 
 **Alternatives:**
-* I create a complex Excel sheet to simulate the remaining grades, but it's time-consuming and I'm never sure if my formulas are correct.
-* I ask the professor or a TA for advice, but it takes time to schedule a meeting and I feel embarrassed.
+* I create a complex Excel sheet to simulate the remaining grades, but it's time-consuming, and I'm never sure if my formulas are correct.
+* I ask the professor or a TA for advice, but it takes time to schedule a meeting, and I feel embarrassed.
 
 **Solution:** A "Grade Scenario Calculator" (What-if tool) that allows the user to input hypothetical grades for future assignments and instantly see the impact on their final course grade. This empowers them to make strategic, informed decisions about where to focus their efforts or whether to drop a course.
 
@@ -89,7 +89,7 @@ All in all, by helping students with as many issues as possible in the simplest 
 ## PAS 6
 *Author: Fabrizio Corzo*
 
-**Problem:** I take a lot of notes on my laptop or in a notebook, but they aren't organized by class. When I need to study for a specific exam, I waste time hunting for the right notes.
+**Problem:** I take a lot of notes on my laptop or in a notebook, but they aren't organised by class. When I need to study for a specific exam, I waste time hunting for the right notes.
 
 **Alternatives:**
 * I use a generic notes app and try to manually tag each note with the course name, but I often forget.
@@ -115,11 +115,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 ## PAS 8
 *Author: Sebastián Contreras Salazar*
 
-**Problem:**"I don’t know when a friend changes their schedule, so even if we have overlapping free time, we never realize it until the end of the semester and we miss many opportunities to meet with each other."
+**Problem:**"I don’t know when a friend changes their schedule, so even if we have overlapping free time, we never realise it until the end of the semester, and we miss many opportunities to meet with each other."
 
 **Alternatives:**
 
-* "I ask my friends every week if they changed their schedules."
+* "I ask my friends every week if they have changed their schedules."
 
 * "I only find out about changes when plans fail because their availability is different from what I expected."
 
@@ -131,7 +131,7 @@ All in all, by helping students with as many issues as possible in the simplest 
 **Problem:** I often forget to account for group project meetings and shared deadlines because I only track my own tasks, not the group's schedule.
 
 **Alternatives:**
-* "I coordinate with my group through WhatsApp or Messenger, but it’s messy and I lose track of agreed times and tasks."
+* "I coordinate with my group through WhatsApp or Messenger, but it’s messy and I lose track of agreed-upon times and tasks."
 * "I manually add group meetings to my calendar, but I forget to update it when plans change."
 
 **Solution:** A collaborative scheduling feature that allows group members to sync project tasks, deadlines, and meetings in one place, updating automatically when changes occur. This ensures everyone stays aligned without relying solely on chats or manual updates.
@@ -140,35 +140,35 @@ All in all, by helping students with as many issues as possible in the simplest 
 ## PAS 10
 *Author: Julian Parra*
 
-**Problem:** "I often forget when assignments or exams are due because i use different plataforms like syllabus, email, group chats or calendar"
+**Problem:** "I often forget when assignments or exams are due because I use different platforms like syllabus, email, group chats or calendar"
 
 **Alternatives:**
 * "I set manual reminders in my phone calendar."
-* "I ask to my friends constantly the dates of the exam or assignments."
+* "I ask my friends constantly for the dates of the exam or assignments."
 
-**Solution:** A functionality that automatically synchronized all assignments/exams into one calendar and sends personalised notifications befores deadlines. This ensure the user never misses important dates and reduces the stress of keeping track manually.
+**Solution:** A functionality that automatically synchronises all assignments/exams into one calendar and sends personalised notifications before deadlines. This ensures the user never misses important dates and reduces the stress of keeping track manually.
 
 
 ## PAS 11
 *Author: Julian Parra*
 
-**Problem:** "I lose track of how much each completed assignment or examn has contribuyed to my final grade so far."
+**Problem:** "I lose track of how much each completed assignment or exam has contributed to my final grade so far."
 
 **Alternatives:**
 * "I try to calculate my grade manually with a calculator or in Excel.
 * "I wait until the teacher updates the grade at Bloque Neon at the end of the term"
 
-**Solution:** A functionality that automatically updates the student's current grade progress every time they complete or add an ssignment/exam.
+**Solution:** A functionality that automatically updates the student's current grade progress every time they complete or add an assignment/exam.
 
 
 ## PAS 12
 *Author: Ana M. Sánchez*
 
-**Problem:** When I’m working on a big project, I forget to break it into smaller steps. Then the deadline sneaks up on me, and I realize too late that I should have started earlier.
+**Problem:** When I’m working on a big project, I forget to break it into smaller steps. Then the deadline sneaks up on me, and I realise too late that I should have started earlier.
 
 **Alternatives:**
 * I write one giant task like ‘Finish App report’ and feel overwhelmed because I don’t know where to start
-* "I try to remember the steps in my head, but I usually forget something and have to rush last-minute
+* "I try to remember the steps in my head, but I usually forget something and have to rush last minute
 
 **Solution:** A feature that lets users create subtasks or task “checklists” under a main task. This way, large assignments or projects can be divided into smaller, more manageable steps with mini-deadlines, helping students progress steadily and avoid last-minute stress.
 
@@ -195,7 +195,7 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 **Question:** For a student, what is the next assignment or exam in their calendar that carries the highest weight toward their final grade and is still marked as "Pending"?
 
-**Rationale:** This question identifies the single most impactful pending academic event for a user based on their own data (deadlines and grade weights). Its purpose is to provide the necessary input for the application to generate proactive, highly personalized, and context-aware reminders, directly addressing the user's need for guided prioritization and stress reduction.
+**Rationale:** This question identifies the single most impactful pending academic event for a user based on their own data (deadlines and grade weights). Its purpose is to provide the necessary input for the application to generate proactive, highly personalised, and context-aware reminders, directly addressing the user's need for guided prioritisation and stress reduction.
 
 ### BQ 2.2
 *Author: Ana M. Sánchez*
@@ -216,7 +216,7 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 **Question:** How many days have passed since the student last updated their grades or marked an assignment as completed?
 
-**Rationale:** With the information gathered by this question, the system can remind the student to keep their grades and tasks up to date if too many days have passed without an update. It improves user experience by presenting direct and personalized feedback that encourages the student to maintain consistent tracking of their academic progress, avoiding the risk of forgetting pending tasks or grades.
+**Rationale:** With the information gathered by this question, the system can remind the student to keep their grades and tasks up to date if too many days have passed without an update. It improves user experience by presenting direct and personalised feedback that encourages the student to maintain consistent tracking of their academic progress, avoiding the risk of forgetting pending tasks or grades.
 
 ## Type 3
 
@@ -232,7 +232,7 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 **Question:** What is the average time a student spends creating a new task in the app, and does this indicate a need to simplify the process?
 
-**Rationale:** The question helps the app evaluate the process of creation a task is efficient or creates friction. If users require too much time to create a task, they may reduce their engagement with the app. By analyzing the average task creation time, the team can work on this function.
+**Rationale:** The question helps the app evaluate whether the process of creating a task is efficient or creates friction. If users require too much time to create a task, they may reduce their engagement with the app. By analysing the average task creation time, the team can work on this function.
 
 ### BQ 3.3
 *Author: Julian Parra*
@@ -261,7 +261,7 @@ This question belongs to Type 4 because the insights generated can be monetised 
 How much time do users typically take to update their availability, schedules, or personal information within the app?
 
 **Rationale:**
-This question is relevant because it combines aspects of Type 2 (improving the user experience) and Type 3 (improving the User Interface and decide whether to implement, remove or update features). On one hand, it helps us understand whether users face difficulties when updating key information such as availability, class schedules, work hours, or events. If users are spending too much time or abandoning the process, this may indicate usability issues in the app’s design. Moreover, it could help us know if we need to send notifications to the User in case it hasn't updated their availability, schedules, or personal information. On the other hand, analyzing these update times provides insight into whether we should redesign the interface, simplify workflows, or add new features that reduce friction. Ultimately, by identifying and addressing these bottlenecks, we can enhance the overall usability and engagement of the platform.
+This question is relevant because it combines aspects of Type 2 (improving the user experience) and Type 3 (improving the User Interface and deciding whether to implement, remove or update features). On one hand, it helps us understand whether users face difficulties when updating key information such as availability, class schedules, work hours, or events. If users are spending too much time or abandoning the process, this may indicate usability issues in the app’s design. Moreover, it could help us know if we need to send notifications to the User in case it hasn't updated their availability, schedules, or personal information. On the other hand, analysing these update times provides insight into whether we should redesign the interface, simplify workflows, or add new features that reduce friction. Ultimately, by identifying and addressing these bottlenecks, we can enhance the overall usability and engagement of the platform.
 
 # VD Map
-[IMAGEN]
+<img alt="VD Map" src="https://github.com/user-attachments/assets/6ca5f6e0-c337-4889-b6f2-ed6c464f28a6" />
