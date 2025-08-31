@@ -1,0 +1,549 @@
+<details>
+<summary><h1> Descriptions </h1></summary>
+<be>
+
+## Selected Problem
+[DESCRIPCIÓN DEL PROBLEMA]
+
+## Proposed Solution
+[DESCRICIÓN DE LA SOLUCIÓN]
+
+## Revenue Model
+[INTRO DE REVENUE MODEL(S)]
+
+### [REVENUE MODEL]
+[EXPLICACIÓN]
+
+### [REVENUE MODEL]
+[EXPLICACIÓN]
+
+## Value Proposition
+[EXPLICACIÓN]
+
+</details>
+
+<details>
+<summary><h1> Problem-Alternatives-Solution (PAS) </h1></summary>
+<be>
+
+## PAS 1
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 2
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 3
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 4
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 5
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 6
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 7
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 8
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 9
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 10
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 11
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+## PAS 12
+*Author: [NOMBRE]*
+
+**Problem:** [PAS]
+
+**Alternatives:**
+* [ALTERNATIVA]
+* [ALTERNATIVA]
+
+**Solution:** [SOLUCIÓN]
+
+</details>
+
+<details>
+<summary><h1> Context Canvas </h1></summary>
+<be>
+
+[IMAGEN]
+
+</details>
+
+<details>
+<summary><h1> Personas </h1></summary>
+<be>
+
+## Prospective Persona 1
+*Authors: [NOMBRE & NOMBRE]*
+
+[IMAGEN]
+
+## Prospective Persona 2
+*Authors: [NOMBRE & NOMBRE]*
+
+[IMAGEN]
+
+## Prospective Persona 3
+*Authors: [NOMBRE & NOMBRE]*
+
+[IMAGEN]
+
+## Analytics Persona
+*Author: Laura Arias*
+
+[IMAGEN]
+
+</details>
+
+
+<details>
+<summary><h1> Empathy Maps </h1></summary>
+<be>
+
+## Empathy Map 1
+***Author:** [NOMBRE]*
+
+[IMAGEN]
+
+## Empathy Map 2
+***Author:** [NOMBRE]*
+
+[IMAGEN]
+
+## Empathy Map 3
+***Author:** [NOMBRE]*
+
+[IMAGEN]
+
+## Empathy Map 4
+***Author:** [NOMBRE]*
+
+[IMAGEN]
+
+</details>
+
+<details>
+<summary><h1> Business Questions (BQs) </h1></summary>
+<be>
+
+## Type 1
+
+### BQ 1.1
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+### BQ 1.2
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+## Type 2
+
+### BQ 2.1
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+### BQ 2.2
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+### BQ 2.3
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+### BQ 2.4
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+## Type 3
+
+### BQ 3.1
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+### BQ 3.2
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+### BQ 3.3
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+### BQ 3.4
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+## Type 4
+
+### BQ 4.1
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+### BQ 4.2
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+## Type 5
+
+### BQ 5.1
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+### BQ 5.2
+*Author: [NOMBRE]*
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
+</details>
+
+<details>
+<summary><h1> VD Map </h1></summary>
+<be>
+
+[IMAGEN]
+
+</details>
+
+<details>
+<summary><h1> Functional Scenarios (FSs) </h1></summary>
+<be>
+
+## FS 1
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+## FS 2
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+## FS 3
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+## FS 4
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+## FS 5
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+## FS 6
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+
+## FS 7
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+## FS 8
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+## FS 9
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+## FS 10
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+## FS 11
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+## FS 12
+*Author: [NOMBRE]*
+
+[ESCENARIO]
+
+</details>
+
+<details>
+<summary><h1> Quality Scenarios (QSs) </h1></summary>
+<be>
+
+## QS 1
+| *Author: [NOMBRE]* | QS 1 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+## QS 2
+| *Author: [NOMBRE]* | QS 2 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+## QS 3
+| *Author: [NOMBRE]* | QS 3 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+## QS 4
+| *Author: [NOMBRE]* | QS 4 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+## QS 5
+| *Author: [NOMBRE]* | QS 5 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+## QS 6
+| *Author: [NOMBRE]* | QS 6 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+## QS 7
+| *Author: [NOMBRE]* | QS 7 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+## QS 8
+| *Author: [NOMBRE]* | QS 8 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+
+## QS 9
+| *Author: [NOMBRE]* | QS 9 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+
+## QS 10
+| *Author: [NOMBRE]* | QS 11 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+
+## QS 11
+| *Author: [NOMBRE]* | QS 11 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+
+## QS 12
+| *Author: [NOMBRE]* | QS 12 |
+|--------------------|------|
+| Scenario Name |  |
+| Quality Attributes |  |
+| App Status and Context |  |
+| Changes in the Context |  |
+| System Reaction |  |
+
+
+</details>
+
+# Ethics Video
+[VIDEO]
+
+# Contributions
+Team contributions can be noticed by looking at the *Author* and *Authors* tags for each section on this page. Whatever element does not have a specified author was discussed and developed as a group; hence, authorship is divided among the six members.
