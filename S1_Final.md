@@ -183,9 +183,10 @@
 [IMAGEN]
 
 ## Prospective Persona 3
-*Authors: [NOMBRE & NOMBRE]*
+*Authors: Laura Arias & Ángel Farfán*
 
-[IMAGEN]
+<img alt="Grades Persona" src="https://github.com/user-attachments/assets/98776dcb-84c3-4a9c-b057-9028c760eb60" />
+
 
 ## Analytics Persona
 *Author: Laura Arias*
