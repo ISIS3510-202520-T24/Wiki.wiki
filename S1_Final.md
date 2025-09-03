@@ -216,7 +216,8 @@
 [IMAGEN]
 
 ## Empathy Map 4
-***Author:** [NOMBRE]*
+***Author:** Fabrizio Corzo
+<img alt="Empathy Map FABRIZIO" src="https://github.com/user-attachments/assets/bfa3643c-6bbd-438f-951e-4762be02ddda" />
 
 [IMAGEN]
 
