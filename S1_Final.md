@@ -201,7 +201,8 @@
 <be>
 
 ## Empathy Map 1
-***Author:** [NOMBRE]*
+***Author:** Laura Arias*
+<img alt="Empathy Map" src="https://github.com/user-attachments/assets/5e380780-060f-4586-80b1-b5156112ba60" />
 
 [IMAGEN]
 
