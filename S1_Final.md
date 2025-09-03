@@ -287,7 +287,7 @@
 ## Type 3
 
 ### BQ 3.1
-*Author: [NOMBRE]*
+*Author: Fabrizio Corzo*
 
 **Question:** What percentage of academic subjects created by users have all the necessary data fields (i.e., total credits and individual assignment weights) filled out to enable automatic GPA calculation?
 
