@@ -71,26 +71,26 @@
 **Solution:** [SOLUCIÓN]
 
 ## PAS 5
-*Author: [NOMBRE]*
+*Author: Fabrizio Corzo*
 
-**Problem:** [PAS]
+**Problem:** I got a bad grade on a major assignment, and now I'm paralysed with uncertainty. I can't figure out if I can still pass the class, or if I should consider dropping it before it's too late.
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* I create a complex Excel sheet to simulate the remaining grades, but it's time-consuming, and I'm never sure if my formulas are correct.
+* I ask the professor or a TA for advice, but it takes time to schedule a meeting, and I feel embarrassed.
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A "Grade Scenario Calculator" (What-if tool) that allows the user to input hypothetical grades for future assignments and instantly see the impact on their final course grade. This empowers them to make strategic, informed decisions about where to focus their efforts or whether to drop a course.
 
 ## PAS 6
-*Author: [NOMBRE]*
+*Author: Fabrizio Corzo*
 
-**Problem:** [PAS]
+**Problem:** I take a lot of notes on my laptop or in a notebook, but they aren't organised by class. When I need to study for a specific exam, I waste time hunting for the right notes.
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* I use a generic notes app and try to manually tag each note with the course name, but I often forget.
+* I use one giant document for all my notes and have to scroll endlessly to find what I need.
 
-**Solution:** [SOLUCIÓN]
+**Solution:** An integrated notes section within the app where every new note is automatically linked to a specific class. This allows the user to instantly view all notes related to a subject just by tapping on that class in their schedule.
 
 ## PAS 7
 *Author: [NOMBRE]*
