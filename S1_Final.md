@@ -178,7 +178,9 @@
 [IMAGEN]
 
 ## Prospective Persona 2
-*Authors: [NOMBRE & NOMBRE]*
+*Authors: Fabrizio Corzo & Ana M. Sánchez*
+
+<img alt="Personas" src="https://github.com/user-attachments/assets/3e59915d-03fe-4e87-b3f2-2444651ecdd7" />
 
 [IMAGEN]
 
