@@ -253,11 +253,11 @@
 ## Type 2
 
 ### BQ 2.1
-*Author: [NOMBRE]*
+*Author: Fabrizio Corzo*
 
-**Question:** [PREGUNTA]
+**Question:** For a student, what is the next assignment or exam in their calendar that carries the highest weight toward their final grade and is still marked as "Pending"?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** This question identifies the single most impactful pending academic event for a user based on their own data (deadlines and grade weights). Its purpose is to provide the necessary input for the application to generate proactive, highly personalised, and context-aware reminders, directly addressing the user's need for guided prioritisation and stress reduction.
 
 
 ### BQ 2.2
@@ -289,9 +289,9 @@
 ### BQ 3.1
 *Author: [NOMBRE]*
 
-**Question:** [PREGUNTA]
+**Question:** What percentage of academic subjects created by users have all the necessary data fields (i.e., total credits and individual assignment weights) filled out to enable automatic GPA calculation?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** This question measures the rate of "successful feature adoption," going beyond simple usage clicks to determine if users are engaging deeply enough to unlock the feature’s core value (automatic GPA calculation). The purpose is to identify potential friction points or a lack of perceived value in the grade-tracking workflow, providing a clear metric to guide UX improvements or user education efforts for this key feature.
 
 
 ### BQ 3.2
