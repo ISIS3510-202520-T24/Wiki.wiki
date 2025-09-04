@@ -40,15 +40,15 @@ All in all, by helping students with as many issues as possible in the simplest 
 <be>
 
 ## PAS 1
-*Author: [NOMBRE]*
+*Author: Laura Arias*
 
-**Problem:** [PAS]
+**Problem:** "My assignments/exams have different weights or weights-upon-weigths and I don't know how to keep track of that."
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I check the syllabus with the information every time I need to."
+* "I (try to) memorise all the percentages. However, it is more difficult for classes with wildly different values for each category/task."
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A functionality that allows users to set personalised weights and sub-weights for each of their classes and assign one of those categories to each exam/assignment within that class.
 
 ## PAS 2
 *Author: [NOMBRE]*
@@ -62,15 +62,16 @@ All in all, by helping students with as many issues as possible in the simplest 
 **Solution:** [SOLUCIÓN]
 
 ## PAS 3
-*Author: [NOMBRE]*
+*Author: Laura Arias*
 
-**Problem:** [PAS]
+**Problem:** "I have many important activities outside university that are scheduled in my phone's calendar app, but I need to take them into account alongside my classes"
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I copy one by one all class schedules to my phone calendar"
+* "I copy one by one all my external schedules into my student scheduling app"
+* "Every time I have a new event, I create it in both apps manually"
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A class-scheduling app that allows users to display chosen phone calendars on their schedule as well. They won't need to manually create each task on both calendars or create non-academic activities as such to display other events in a scheduling app made specifically for class scheduling.
 
 ## PAS 4
 *Author: [NOMBRE]*
@@ -194,8 +195,6 @@ All in all, by helping students with as many issues as possible in the simplest 
 *Authors: Fabrizio Corzo & Ana M. Sánchez*
 
 <img alt="Personas" src="https://github.com/user-attachments/assets/3e59915d-03fe-4e87-b3f2-2444651ecdd7" />
-
-[IMAGEN]
 
 ## Prospective Persona 3
 *Authors: Laura Arias & Ángel Farfán*
