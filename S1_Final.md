@@ -192,8 +192,7 @@
 
 ## Analytics Persona
 *Author: Laura Arias*
-
-[IMAGEN]
+<img alt="Analytics Persona" src="https://github.com/user-attachments/assets/476da7a1-cbf6-4b92-9b56-8613e2e5f126" />
 
 </details>
 
