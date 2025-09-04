@@ -285,11 +285,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 
 ### BQ 2.3
-*Author: [NOMBRE]*
+*Author: Laura Arias*
 
-**Question:** [PREGUNTA]
+**Question:** Which changes to a user’s schedule with shared calendars affect their time-slot availability?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** With the information gathered by this question, the system can notify the people with whom the user has shared their calendar that shared availability has changed. This ensures collaborators are made aware of changes as soon as possible, improving coordination and the overall user experience.
 
 
 ### BQ 2.4
