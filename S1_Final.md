@@ -435,22 +435,22 @@
 <be>
 
 ## QS 1
-| *Author: [NOMBRE]* | QS 1 |
-|--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
+| *Author: Laura Arias* | QS 1 |
+|-----------------------|------|
+| Scenario Name | User Authentication |
+| Quality Attributes | Securit, Reliability |
+| App Status and Context | The app is in the login screen, no account is currently open |
+| Changes in the Context | The user attempts to log in to the app and enters the incorrect user or password multiple times |
+| System Reaction | The system temporarily disables login after a certain number of failed attempts to deter unauthorised access and allow legitimate users to try again shortly |
 
 ## QS 2
-| *Author: [NOMBRE]* | QS 2 |
-|--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
+| *Author: Laura Arias* | QS 2 |
+|-----------------------|------|
+| Scenario Name | Resizing Based on Screen Size and Current Display |
+| Quality Attributes | Responsiveness, Usability |
+| App Status and Context | The app is open, displaying one of its views and the elements available in it |
+| Changes in the Context | The user is making use of the app from different devices with different screen sizes, or changing the display size within the same device |
+| System Reaction | The system is able to adapt to the available size and adjusts itself to fit accordingly without disturbing the order or functionality of the elements |
 
 ## QS 3
 | *Author: [NOMBRE]* | QS 3 |
