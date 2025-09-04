@@ -438,7 +438,7 @@
 | *Author: Laura Arias* | QS 1 |
 |-----------------------|------|
 | Scenario Name | User Authentication |
-| Quality Attributes | Securit, Reliability |
+| Quality Attributes | Security, Reliability |
 | App Status and Context | The app is in the login screen, no account is currently open |
 | Changes in the Context | The user attempts to log in to the app and enters the incorrect user or password multiple times |
 | System Reaction | The system temporarily disables login after a certain number of failed attempts to deter unauthorised access and allow legitimate users to try again shortly |
