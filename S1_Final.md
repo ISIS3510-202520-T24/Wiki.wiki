@@ -385,9 +385,9 @@ All in all, by helping students with as many issues as possible in the simplest 
 <be>
 
 ## FS 1
-*Author: [NOMBRE]*
+*Author: Laura Arias*
 
-[ESCENARIO]
+Given that one of my classes has an in-class exam scheduled for a certain day, I want to easily change the specific class to an exam without many steps, so that I can log the exam on my schedule quickly (Navigating to the class session and clicking the turn to exam button).
 
 ## FS 2
 *Author: [NOMBRE]*
