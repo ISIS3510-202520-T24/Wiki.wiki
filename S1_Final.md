@@ -518,23 +518,23 @@ Given that sometimes I don't know which tasks are the most urgent, I want the ap
 
 
 ## QS 9
-| *Author: [NOMBRE]* | QS 9 |
+| *Author: Julian Parra* | QS 9 |
 |--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
+| Scenario Name | System Performance During Peak Load |
+| Quality Attributes | Performance, Scalability |
+| App Status and Context | Multiple students are simultaneously importing syllabi and syncing calendars during the start of a new semester. |
+| Changes in the Context | The system experiences a sudden surge in concurrent requests for data parsing, synchronization, and notifications. |
+| System Reaction | The system maintains acceptable response times (<3s for UI updates, <10s for syllabus imports), scales resources dynamically, and queues non-critical tasks to ensure uninterrupted user experience. |
 
 
 ## QS 10
-| *Author: [NOMBRE]* | QS 11 |
+| *Author: Julian Parra* | QS 10 |
 |--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
+| Scenario Name | Data privacy in shared Calendars |
+| Quality Attributes | Privacy, Security |
+| App Status and Context | The user has a shared calendar with classmates, containing both academic and personal events. |
+| Changes in the Context | A classmate attempts to access calendar details that are marked as 'private' by the user. |
+| System Reaction | The system restricts access, showing only the availability status ("free/bussy") for private events, while protecting sensitive details such as titles, descriptions or locations. |
 
 
 ## QS 11
