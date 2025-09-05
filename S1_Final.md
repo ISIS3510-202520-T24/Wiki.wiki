@@ -373,7 +373,13 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 **Rationale:** This is a Type 5 question because it merges Type 2 (notification improves the user’s coordination experience) with Type 3 (measuring adoption depth of shared calendars). The answer shows both how effective notifications are in guiding user actions and whether the shared calendar feature is being actively used.
 
-#Function Scenarios (FSs)
+</details>
+
+
+<details>
+<summary><h1> Function Scenarios (FSs) </h1></summary>
+<be>
+
 ## FS 1
 *Author: Laura Arias*
 
