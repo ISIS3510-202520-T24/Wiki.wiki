@@ -318,11 +318,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 
 ### BQ 3.2
-*Author: [NOMBRE]*
+*Author: Fabrizio Corzo*
 
-**Question:** [PREGUNTA]
+**Question:** Among users who actively use the 'Grade Tracking' feature, what percentage also adopt the 'Task and Subtask Management' features?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** This is a Type 3 question because it analyzes the relationship and overlap in the usage of two core, but distinct, feature sets. The purpose is to understand user workflows and identify potential 'power user' profiles. A high correlation would suggest that users see these features as part of a single, integrated academic management loop. This insight is crucial for product strategy, informing decisions on how to cross-promote features within the app or whether to build more integrated workflows between them.
 
 
 ### BQ 3.3
