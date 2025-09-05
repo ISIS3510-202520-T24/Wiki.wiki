@@ -504,7 +504,7 @@ Given that group projects frequently change and meetings get rescheduled, I want
 | Scenario Name | Syllabus Parsing & Import Accuracy |
 | Quality Attributes | Accuracy, Timeliness, Usability |
 | App Status and Context | User is in the “Import syllabus” flow with a PDF or LMS connection ready |
-| Changes in the Context | User uploads varied real-world syllabi (PDFs, scans, mixed formats) possibly with ambiguous dates/weights |
+| Changes in the Context | User uploads varied real-world syllabuses (PDFs, scans, mixed formats) possibly with ambiguous dates/weights |
 | System Reaction | System parses and shows a review within 10s, auto-fills high-confidence items, flags low-confidence fields for quick edit, and creates events + updates GPA after user confirmation |
 
 ## QS 8
