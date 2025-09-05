@@ -409,12 +409,12 @@ Given that I have received a social invitation and my personal events are in my 
 Given that I have a major research paper due in three weeks that feels overwhelming, I want to break it down into smaller, manageable subtasks with their own deadlines, so that I can track my progress steadily and avoid last-minute panic. (Creating a main task "Research Paper," then using the "Add Subtask" feature to list "1. Topic Outline," "2. Draft Introduction," etc., and assigning mini-deadlines to each).
 
 ## FS 7
-*Author: Angel Farfan Arcila*
+*Author: Ángel Farfán Arcila*
 
 Given that many professors publish the syllabus as a PDF or on the course platform, I want to automatically import the syllabus so the app extracts dates, weights, and assessment types and converts them into pre-configured tasks/exams in my calendar and grade calculator.
 
 ## FS 8
-*Author: Angel Farfan Arcila*
+*Author: Ángel Farfán Arcila*
 
 Given that group projects frequently change and meetings get rescheduled, I want to create a shared collaborative project where tasks, subtasks, and meetings are synchronized across members and automatic notifications are sent whenever any member changes availability or the project calendar, so the team can reschedule and keep traceability without losing information.
 
