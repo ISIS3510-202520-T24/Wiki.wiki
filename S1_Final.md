@@ -266,11 +266,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 **Rationale:** Measuring the loading time helps ensure a smooth user experience, as delays in starting the app can negatively affect engagement and retention. This question focuses on performance metrics that are internally monitored by the development team to detect bottlenecks and maintain optimal performance.
 
 ### BQ 1.2
-*Author: [NOMBRE]*
+*Author: Ángel Farfán Arcila*
 
-**Question:** [PREGUNTA]
+**Question:** What is the average time from starting the “Import syllabus” action until events and grades are created in the app, and is it under the ≤12-second target for standard PDFs?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** Measuring this metric ensures that the syllabus import feature delivers a smooth and efficient experience. If the process takes too long, users may abandon it and revert to manual entry, reducing adoption. Monitoring this time also helps identify bottlenecks in parsing, networking, or UI flows, enabling the team to optimize performance and maintain user trust in the feature.
 
 
 ## Type 2
