@@ -74,15 +74,16 @@ All in all, by helping students with as many issues as possible in the simplest 
 **Solution:** A class-scheduling app that allows users to display chosen phone calendars on their schedule as well. They won't need to manually create each task on both calendars or create non-academic activities as such to display other events in a scheduling app made specifically for class scheduling.
 
 ## PAS 4
-*Author: [NOMBRE]*
+*Author: Ángel Farfán Arcila*
 
-**Problem:** [PAS]
+**Problem:** "I consistently underestimate how long assignments and study sessions will take, causing last-minute stress, missed buffers, and poor scheduling."
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I guess how long tasks will take and almost always miscalculate."
+* "I keep generic to-do lists or reminders that don’t account for task complexity, interruptions, or my pace."
+* "I sometimes use timers or calendars, but I don’t get personalized, actionable guidance for planning future sessions."
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A lightweight, learn-as-you-go time-estimation feature inside the app that suggests a recommended duration and buffer (with a confidence score) for each task. It uses quick user inputs (Short/Medium/Long, tags), passive or opt-in tracking of actual session times, deadline proximity, and simple NLP on task titles; offers one-tap accept/adjust, cold-start defaults, progressive disclosure for advanced settings, and clear privacy controls.
 
 ## PAS 5
 *Author: Fabrizio Corzo*
