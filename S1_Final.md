@@ -369,9 +369,9 @@ All in all, by helping students with as many issues as possible in the simplest 
 ### BQ 5.2
 *Author: Sebastian Contreras Salazar*
 
-**Question:** Which features of the app do students abandon most frequently before completing the intended task (e.g., adding a class, setting assignment weights, or sharing a schedule)?
+**Question:**When users receive a notification that a friend’s schedule has changed and affects shared availability, how many of them interact with it (e.g., open the shared calendar, propose a new meeting)?
 
-**Rationale:** This is a Type 5 question because it provides actionable insights to improve the app’s design and usability. By tracking abandonment points, we can detect where users face friction, confusion, or lack of perceived value. For example, if students frequently quit midway when entering assignment weights, it might indicate overly complex workflows or unclear instructions. These insights can guide to make decisions on whether to simplify forms, add onboarding tips, or redesign interactions. Ultimately, identifying and addressing these usability bottlenecks enhances user experience, increases engagement, and improves retention. In other words, it is type 2 and type 3, because this question refers to information related to the user interactions with the app and with adding, updating or even removing a feature or functionality.
+**Rationale:** This is a Type 5 question because it merges Type 2 (evaluating how effective notifications are in guiding user actions and improving coordination) with Type 3 (measuring adoption depth of shared calendars, since without enabling sharing, notifications can’t exist). Together, the insights reveal both the engagement rate with proactive notifications and the extent to which users unlock the feature’s value, guiding improvements in notification design, feature onboarding, and retention strategies.
 
 </details>
 
