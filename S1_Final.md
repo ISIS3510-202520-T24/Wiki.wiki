@@ -192,9 +192,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 <be>
 
 ## Prospective Persona 1
-*Authors: [NOMBRE & NOMBRE]*
+## Persona 1
+*Authors: Sebastian Contreras & Julian Parra*
 
-[IMAGEN]
+<img alt="Personas" src="https://github.com/user-attachments/assets/454b97e9-0a9a-4f7c-b312-0b49ae4fbb09" />
+
 
 ## Prospective Persona 2
 *Authors: Fabrizio Corzo & Ana M. Sánchez*
