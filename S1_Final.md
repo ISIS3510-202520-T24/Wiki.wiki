@@ -369,10 +369,9 @@ All in all, by helping students with as many issues as possible in the simplest 
 ### BQ 5.2
 *Author: Sebastian Contreras Salazar*
 
-**Question:**  How many users open the notification about a friend’s schedule update and proceed to view the shared calendar?
+**Question:** What is the difference in daily app usage between users who turned on notifications and those who didn’t?
 
-**Rationale:** This is a Type 5 question because it merges Type 2 (notification improves the user’s coordination experience) with Type 3 (measuring adoption depth of shared calendars). The answer shows both how effective notifications are in guiding user actions and whether the shared calendar feature is being actively used.
-
+**Rationale:** This is a Type 5 question because it blends Type 2 (UX — measuring the effect of proactive notifications on guiding user interaction) with Type 3 (feature adoption — comparing behavior between users who adopt notifications and those who don’t). The insight reveals whether notifications truly increase engagement and retention, or if they have little impact, helping the team decide whether to refine, expand, or deprioritize this functionality.
 </details>
 
 
