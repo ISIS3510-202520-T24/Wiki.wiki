@@ -411,12 +411,12 @@ Given that I have a major research paper due in three weeks that feels overwhelm
 ## FS 7
 *Author: Ángel Farfán Arcila*
 
-Given that many professors publish the syllabus as a PDF or on the course platform, I want to automatically import the syllabus so the app extracts dates, weights, and assessment types and converts them into pre-configured tasks/exams in my calendar and grade calculator.
+Given that many professors publish the syllabus as a PDF or on the course platform, I want to automatically import the syllabus so the app extracts dates, weights, and assessment types and converts them into pre-configured tasks/exams in my calendar and grade calculator. (Tapping Import syllabus, uploading a PDF or connecting the LMS, reviewing the parsed assignments/dates/weights in a compact review view, editing low-confidence items, and confirming to create calendar events and update the GPA.)
 
 ## FS 8
 *Author: Ángel Farfán Arcila*
 
-Given that group projects frequently change and meetings get rescheduled, I want to create a shared collaborative project where tasks, subtasks, and meetings are synchronized across members and automatic notifications are sent whenever any member changes availability or the project calendar, so the team can reschedule and keep traceability without losing information.
+Given that group projects frequently change and meetings get rescheduled, I want to create a shared collaborative project where tasks, subtasks, and meetings are synchronized across members and automatic notifications are sent whenever any member changes availability or the project calendar, so the team can reschedule and keep traceability without losing information. (Creating a project, inviting members, adding tasks/subtasks, proposing meeting time windows, having the app compute common free slots, members accepting a slot to auto-create the meeting in everyone’s calendars, and receiving notifications + a changelog for any subsequent edits.)
 
 ## FS 9
 *Author: Julian Parra*
