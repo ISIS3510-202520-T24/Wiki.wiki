@@ -300,11 +300,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 
 ### BQ 2.4
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
-**Question:** [PREGUNTA]
+**Question:** How many days have passed since the student last updated their grades or marked an assignment as completed?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** With the information gathered by this question, the system can remind the student to keep their grades and tasks up to date if too many days have passed without an update. It improves user experience by presenting direct and personalised feedback that encourages the student to maintain consistent tracking of their academic progress, avoiding the risk of forgetting pending tasks or grades.
 
 
 ## Type 3
@@ -326,11 +326,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 
 ### BQ 3.3
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
-**Question:** [PREGUNTA]
+**Question:** Which scheduling feature (e.g., sharing free times with friends, adding assignments, or tracking grades) is being used less than twice a week by most students?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** With the information gathered by this question, the business can evaluate whether certain features are not being actively used by students. This helps decide if the feature should be improved, redesigned for better visibility, or removed altogether. It improves user experience by ensuring that the app only offers functionalities that provide real value to students, while eliminating unused or confusing options.
 
 
 ### BQ 3.4
