@@ -369,24 +369,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 ### BQ 5.2
 *Author: Sebastian Contreras Salazar*
 
-**Question:**  When users receive a notification that a friend’s schedule has changed and affects shared availability, how many of them interact with it (e.g., open the shared calendar, propose a new meeting)?
+**Question:**  How many users open the notification about a friend’s schedule update and proceed to view the shared calendar?
 
-**Rationale:** This is a Type 5 question because it merges Type 2 (evaluating how effective notifications are in guiding user actions and improving coordination) with Type 3 (measuring adoption depth of shared calendars, since without enabling sharing, notifications can’t exist). Together, the insights reveal both the engagement rate with proactive notifications and the extent to which users unlock the feature’s value, guiding improvements in notification design, feature onboarding, and retention strategies.
+**Rationale:** This is a Type 5 question because it merges Type 2 (notification improves the user’s coordination experience) with Type 3 (measuring adoption depth of shared calendars). The answer shows both how effective notifications are in guiding user actions and whether the shared calendar feature is being actively used.
 
-</details>
-
-<details>
-<summary><h1> VD Map </h1></summary>
-<be>
-
-[IMAGEN]
-
-</details>
-
-<details>
-<summary><h1> Functional Scenarios (FSs) </h1></summary>
-<be>
-
+#Function Scenarios (FSs)
 ## FS 1
 *Author: Laura Arias*
 
