@@ -236,15 +236,15 @@ All in all, by helping students with as many issues as possible in the simplest 
 [IMAGEN]
 
 ## Empathy Map 3
-***Author:** [NOMBRE]*
+***Author:** Julian Parra*
 
-[IMAGEN]
+<img alt="Captura de pantalla 2025-09-05 174846" src="https://github.com/user-attachments/assets/d2c57e05-e88d-4983-b08c-c894e8f2fe04" />
+
 
 ## Empathy Map 4
 ***Author:** Fabrizio Corzo*
 <img alt="Empathy Map FABRIZIO" src="https://github.com/user-attachments/assets/bfa3643c-6bbd-438f-951e-4762be02ddda" />
 
-[IMAGEN]
 
 ## Empathy Map 5
 ***Author:** Laura Arias*
