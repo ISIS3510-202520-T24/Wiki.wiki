@@ -499,22 +499,22 @@ Given that group projects frequently change and meetings get rescheduled, I want
 | System Reaction |  |
 
 ## QS 7
-| *Author: [NOMBRE]* | QS 7 |
+| *Author: [Ángel Farfán Arcila]* | QS 7 |
 |--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
+| Scenario Name | Syllabus Parsing & Import Accuracy |
+| Quality Attributes | Accuracy, Timeliness, Usability |
+| App Status and Context | User is in the “Import syllabus” flow with a PDF or LMS connection ready |
+| Changes in the Context | User uploads varied real-world syllabi (PDFs, scans, mixed formats) possibly with ambiguous dates/weights |
+| System Reaction | System parses and shows a review within 10s, auto-fills high-confidence items, flags low-confidence fields for quick edit, and creates events + updates GPA after user confirmation |
 
 ## QS 8
-| *Author: [NOMBRE]* | QS 8 |
+| *Author: [Ángel Farfán Arcila]* | QS 8 |
 |--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
+| Scenario Name | Collaborative Project Sync & Notification Timeliness |
+| Quality Attributes | Timeliness, Consistency, Scalability |
+| App Status and Context | A shared project exists with multiple members and linked tasks/events |
+| Changes in the Context | One or more members change availability, edit tasks, or accept/reject meeting slots |
+| System Reaction | System pushes updates to connected members (≤3s), sends notifications (≤5s), queues/delivers changes on reconnect, and records a changelog for traceability |
 
 
 ## QS 9
