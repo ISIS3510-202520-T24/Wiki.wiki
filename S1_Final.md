@@ -398,14 +398,13 @@ Given that one of my classes has an in-class exam scheduled for a certain day, I
 Given that I have a shared calendar with a friend, I want to receive a notification whenever they make a change that affects their available time slots, so that I can be up-to-date with their schedule and make plans accordingly (Receiving notifications and opening a shared calendar view).
 
 ## FS 3
-*Author: [NOMBRE]*
+*Author: Sebastián Contreras Salazar*
 
-[ESCENARIO]
-
+Given that I want to organise a study session with my workgroup, I want the app to allow me to see the free time slots between us, so that I don’t waste time comparing schedules manually in different platforms.
 ## FS 4
 *Author: [NOMBRE]*
 
-[ESCENARIO]
+Given that I am worried about whether I can still pass a class after receiving a poor grade, I want to enter hypothetical grades for upcoming assignments, so that I can instantly see how they would impact my final grade and make informed decisions.
 
 ## FS 5
 *Author: [NOMBRE]*
@@ -473,22 +472,22 @@ Given that I have a shared calendar with a friend, I want to receive a notificat
 | System Reaction | The system is able to adapt to the available size and adjusts itself to fit accordingly without disturbing the order or functionality of the elements |
 
 ## QS 3
-| *Author: [NOMBRE]* | QS 3 |
+| *Author: Sebastián Contreras Salazar* | QS 3 |
 |--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
+| Scenario Name |Grade Calculation Accuracy |
+| Quality Attributes |Accuracy, Reliability  |
+| App Status and Context |The user has already entered class weights, credits, and multiple assignment grades  |
+| Changes in the Context |The user updates an assignment grade or modifies the weight of a category  |
+| System Reaction |The system recalculates the course grade and GPA instantly and correctly, ensuring that no inconsistencies, rounding errors, or outdated values appear in the results|
 
 ## QS 4
-| *Author: [NOMBRE]* | QS 4 |
+| *Author: Sebastián Contreras Salazar* | QS 4 |
 |--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
+| Scenario Name |Shared Calendar Update Notifications|
+| Quality Attributes |Timeliness, Scalability|
+| App Status and Context |The user has shared their calendar with one or more classmates or friends|
+| Changes in the Context |A friend modifies their schedule (adds, removes, or reschedules a class/vent)  |
+| System Reaction |They system immediately sends a notification to affected users, keeping them up to date in real time, even when many users are subscribed to changes.|
 
 ## QS 5
 | *Author: [NOMBRE]* | QS 5 |
