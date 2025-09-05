@@ -349,13 +349,26 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 **Rationale:** [JUSTIFICACIÓN DEL TIPO]
 
-
 ### BQ 4.2
-*Author: [NOMBRE]*
 
-**Question:** [PREGUNTA]
+*Author: Sebastián Contreras Salazar*
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Question:**
+What are the most common free-time slots shared by students?
+
+**Rationale:**
+This question fits under Type 4 because the insights generated can be monetized or strategically leveraged. By identifying overlapping free-time periods across students’ calendars, we produce valuable internal data that can be shared with or sold to third parties such as universities, campus event organizers, restaurants, or cafeterias. For instance, understanding when the majority of students are available enables partners to optimize operations, tailor marketing strategies, and schedule events or promotions during peak engagement windows. In doing so, behavioral insights are transformed into a revenue-generating asset, while also fostering partnerships that create value for both students and stakeholders.
+
+## Type 5
+
+### BQ 5.1
+*Author: Sebastian Contreras Salazar*
+
+**Question:** 
+How much time do users typically take to update their availability, schedules, or personal information within the app?
+
+**Rationale:**
+This question is relevant because it combines aspects of Type 2 (improving the user experience) and Type 3 (improving the User Interface and deciding whether to implement, remove or update features). On one hand, it helps us understand whether users face difficulties when updating key information such as availability, class schedules, work hours, or events. If users are spending too much time or abandoning the process, this may indicate usability issues in the app’s design. Moreover, it could help us know if we need to send notifications to the User in case it hasn't updated their availability, schedules, or personal information. On the other hand, analysing these update times provides insight into whether we should redesign the interface, simplify workflows, or add new features that reduce friction. Ultimately, by identifying and addressing these bottlenecks, we can enhance the overall usability and engagement of the platform.
 
 
 ## Type 5
