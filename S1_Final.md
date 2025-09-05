@@ -481,22 +481,22 @@ Given that group projects frequently change and meetings get rescheduled, I want
 | System Reaction |They system immediately sends a notification to affected users, keeping them up to date in real time, even when many users are subscribed to changes.|
 
 ## QS 5
-| *Author: [NOMBRE]* | QS 5 |
+| *Author: Fabrizio Corzo* | QS 5 |
 |--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
+| Scenario Name | Network Connectivity Loss During Data Synchronization |
+| Quality Attributes | Resilience, Eventual Connectivity |
+| App Status and Context | The app is actively sending a user's calendar data to the remote server to complete a sharing request. |
+| Changes in the Context | The device loses its internet connection before the synchronization process is complete. |
+| System Reaction | The system queues the synchronization task locally and notifies the user of the connection issue. The task is automatically resumed in the background once network connectivity is restored. |
 
 ## QS 6
-| *Author: [NOMBRE]* | QS 6 |
+| *Author: Fabrizio Corzo* | QS 6 |
 |--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
+| Scenario Name | Invalid Data Entry in Grade Configuration |
+| Quality Attributes | Usability, Data Integrity |
+| App Status and Context | The user is in the course configuration screen, setting up the weighted categories for grade calculation. |
+| Changes in the Context | The user enters percentage values for the grade weights that do not sum to 100%. |
+| System Reaction | The system prevents the data from being saved and displays an inline error message indicating that the weights must sum to 100%, guiding the user to correct the input. |
 
 ## QS 7
 | *Author: Ángel Farfán Arcila* | QS 7 |
