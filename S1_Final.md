@@ -499,7 +499,7 @@ Given that group projects frequently change and meetings get rescheduled, I want
 | System Reaction |  |
 
 ## QS 7
-| *Author: [Ángel Farfán Arcila]* | QS 7 |
+| *Author: Ángel Farfán Arcila* | QS 7 |
 |--------------------|------|
 | Scenario Name | Syllabus Parsing & Import Accuracy |
 | Quality Attributes | Accuracy, Timeliness, Usability |
@@ -508,7 +508,7 @@ Given that group projects frequently change and meetings get rescheduled, I want
 | System Reaction | System parses and shows a review within 10s, auto-fills high-confidence items, flags low-confidence fields for quick edit, and creates events + updates GPA after user confirmation |
 
 ## QS 8
-| *Author: [Ángel Farfán Arcila]* | QS 8 |
+| *Author: Ángel Farfán Arcila* | QS 8 |
 |--------------------|------|
 | Scenario Name | Collaborative Project Sync & Notification Timeliness |
 | Quality Attributes | Timeliness, Consistency, Scalability |
