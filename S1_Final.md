@@ -419,14 +419,14 @@ Given that many professors publish the syllabus as a PDF or on the course platfo
 Given that group projects frequently change and meetings get rescheduled, I want to create a shared collaborative project where tasks, subtasks, and meetings are synchronized across members and automatic notifications are sent whenever any member changes availability or the project calendar, so the team can reschedule and keep traceability without losing information.
 
 ## FS 9
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
-[ESCENARIO]
+Given that I often get overwhelmed by multiple notifications from different plataforms, I want the app to centralize all academic notifications in one place, so that I can stay focused without missing important updates or feeling distracted.
 
 ## FS 10
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
-[ESCENARIO]
+Given that sometimes I don't know which tasks are the most urgent, I want the app to display my assignments and exams in order of priority based on deadline and weight, so that I can manage my time effectively and focus on what impacts my grade the most.
 
 ## FS 11
 *Author: [NOMBRE]*
