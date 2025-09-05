@@ -343,51 +343,35 @@ All in all, by helping students with as many issues as possible in the simplest 
 ## Type 4
 
 ### BQ 4.1
-*Author: [NOMBRE]*
+*Author: Sebastián Contreras Salazar*
 
-**Question:** [PREGUNTA]
+**Question:** What are the most common free-time slots shared by students?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** This question fits under Type 4 because the insights generated can be monetized or strategically leveraged. By identifying overlapping free-time periods across students’ calendars, we produce valuable internal data that can be shared with or sold to third parties such as universities, campus event organizers, restaurants, or cafeterias. For instance, understanding when the majority of students are available enables partners to optimize operations, tailor marketing strategies, and schedule events or promotions during peak engagement windows. In doing so, behavioral insights are transformed into a revenue-generating asset, while also fostering partnerships that create value for both students and stakeholders.
 
 ### BQ 4.2
 
 *Author: Sebastián Contreras Salazar*
 
-**Question:**
-What are the most common free-time slots shared by students?
+**Question:** During which periods of the semester do students experience the highest workload peaks across courses?
 
-**Rationale:**
-This question fits under Type 4 because the insights generated can be monetized or strategically leveraged. By identifying overlapping free-time periods across students’ calendars, we produce valuable internal data that can be shared with or sold to third parties such as universities, campus event organizers, restaurants, or cafeterias. For instance, understanding when the majority of students are available enables partners to optimize operations, tailor marketing strategies, and schedule events or promotions during peak engagement windows. In doing so, behavioral insights are transformed into a revenue-generating asset, while also fostering partnerships that create value for both students and stakeholders.
+**Rationale:** This is a Type 4 question because the aggregated insights can be monetized or strategically leveraged. By identifying workload peaks (e.g., exam weeks, assignment-heavy periods), we create valuable data for universities, publishers, and student service providers. For instance, universities can use this information to better distribute assessments and reduce student stress; bookstores or tutoring services can plan targeted promotions; and food delivery or wellness partners can align offers during high-demand academic weeks. This transforms behavioral data into a potential revenue stream while also positioning our app as an indispensable partner for both students and institutional stakeholders.
 
 ## Type 5
 
 ### BQ 5.1
 *Author: Sebastian Contreras Salazar*
 
-**Question:** 
-How much time do users typically take to update their availability, schedules, or personal information within the app?
+**Question:** How much time do users typically take to update their availability, schedules, or personal information within the app?
 
-**Rationale:**
-This question is relevant because it combines aspects of Type 2 (improving the user experience) and Type 3 (improving the User Interface and deciding whether to implement, remove or update features). On one hand, it helps us understand whether users face difficulties when updating key information such as availability, class schedules, work hours, or events. If users are spending too much time or abandoning the process, this may indicate usability issues in the app’s design. Moreover, it could help us know if we need to send notifications to the User in case it hasn't updated their availability, schedules, or personal information. On the other hand, analysing these update times provides insight into whether we should redesign the interface, simplify workflows, or add new features that reduce friction. Ultimately, by identifying and addressing these bottlenecks, we can enhance the overall usability and engagement of the platform.
-
-
-## Type 5
-
-### BQ 5.1
-*Author: [NOMBRE]*
-
-**Question:** [PREGUNTA]
-
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
-
+**Rationale:** This question is relevant because it combines aspects of Type 2 (improving the user experience) and Type 3 (improving the User Interface and deciding whether to implement, remove or update features). On one hand, it helps us understand whether users face difficulties when updating key information such as availability, class schedules, work hours, or events. If users are spending too much time or abandoning the process, this may indicate usability issues in the app’s design. Moreover, it could help us know if we need to send notifications to the User in case it hasn't updated their availability, schedules, or personal information. On the other hand, analysing these update times provides insight into whether we should redesign the interface, simplify workflows, or add new features that reduce friction. Ultimately, by identifying and addressing these bottlenecks, we can enhance the overall usability and engagement of the platform.
 
 ### BQ 5.2
-*Author: [NOMBRE]*
+*Author: Sebastian Contreras Salazar*
 
-**Question:** [PREGUNTA]
+**Question:** Which features of the app do students abandon most frequently before completing the intended task (e.g., adding a class, setting assignment weights, or sharing a schedule)?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
-
+**Rationale:** This is a Type 5 question because it provides actionable insights to improve the app’s design and usability. By tracking abandonment points, we can detect where users face friction, confusion, or lack of perceived value. For example, if students frequently quit midway when entering assignment weights, it might indicate overly complex workflows or unclear instructions. These insights can guide to make decisions on whether to simplify forms, add onboarding tips, or redesign interactions. Ultimately, identifying and addressing these usability bottlenecks enhances user experience, increases engagement, and improves retention. In other words, it is type 2 and type 3, because this question refers to information related to the user interactions with the app and with adding, updating or even removing a feature or functionality.
 
 </details>
 
