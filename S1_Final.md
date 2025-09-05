@@ -393,20 +393,19 @@ Given that I have a shared calendar with a friend, I want to receive a notificat
 
 Given that I want to organise a study session with my workgroup, I want the app to allow me to see the free time slots between us, so that I don’t waste time comparing schedules manually in different platforms.
 ## FS 4
-*Author: [NOMBRE]*
+*Author: Sebastián Contreras Salazar*
 
 Given that I am worried about whether I can still pass a class after receiving a poor grade, I want to enter hypothetical grades for upcoming assignments, so that I can instantly see how they would impact my final grade and make informed decisions.
 
 ## FS 5
-*Author: [NOMBRE]*
+*Author: Fabrizio Corzo*
 
-[ESCENARIO]
+Given that I have received a social invitation and my personal events are in my phone's calendar, I want to see both my academic and personal schedules in a single, unified view, so that I can instantly check my availability and make planning decisions without switching apps. (Opening the main calendar view and seeing events from the synced external calendar displayed alongside university classes and deadlines).
 
 ## FS 6
-*Author: [NOMBRE]*
+*Author: Fabrizio Corzo*
 
-[ESCENARIO]
-
+Given that I have a major research paper due in three weeks that feels overwhelming, I want to break it down into smaller, manageable subtasks with their own deadlines, so that I can track my progress steadily and avoid last-minute panic. (Creating a main task "Research Paper," then using the "Add Subtask" feature to list "1. Topic Outline," "2. Draft Introduction," etc., and assigning mini-deadlines to each).
 
 ## FS 7
 *Author: [NOMBRE]*
