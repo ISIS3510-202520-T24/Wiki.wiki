@@ -157,26 +157,26 @@ All in all, by helping students with as many issues as possible in the simplest 
 **Solution:** [SOLUCIÓN]
 
 ## PAS 11
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
-**Problem:** [PAS]
+**Problem:** I often forget when assignments or exams are due because I use different platforms like syllabus, email, group chats, or calendars.
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I set manual reminders in my phone calendar."
+* "I ask my friends constantly for the dates of the exams or assignments"
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A functionality that automatically synchronizes all assignments and exams into one calendar and sends personalized notifications before deadlines. This ensures the student never misses important dates and reduces the stress of manually keeping track.
 
 ## PAS 12
-*Author: [NOMBRE]*
+*Author: Julian Parra*
 
-**Problem:** [PAS]
+**Problem:** I lose track of how much each completed assignment or exam has contributed to my final grade so far.
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* "I try to calculate my grade manually using a calculator or Excel."
+* "I wait until the teacher updates the grade on Bloque Neón at the end of the term."
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A functionality that automatically updates the student’s current grade progress every time they complete or add an assignment/exam. This provides real-time visibility of academic performance and reduces uncertainty throughout the semester.
 
 </details>
 
