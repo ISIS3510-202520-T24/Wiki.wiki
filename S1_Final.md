@@ -372,7 +372,7 @@ All in all, by helping students with as many issues as possible in the simplest 
 **Question:** Which are the most frequently used features during high-stress academic periods, such as the two weeks leading up to final exams?"
 
 **Rationale:** This is a Type 5 question because its answer provides distinct value for both internal product strategy (Type 3) and external strategic partnerships (Type 4). It is Type 3 because The answer reveals which features are mission-critical during the most intense part of the user journey. Knowing that, for example, the "Grade Scenario Calculator" and "Shared Schedules" are used 300% more often during this period is vital. This data allows the team to prioritize resources, ensure server stability for these specific features, and validate what parts of the app deliver the core value proposition when users need it most. It's Type 4 because this data is highly valuable for monetization. It identifies high-intent digital real estate where students are most engaged. This allows the business team to sell targeted, context-aware partnerships or premium placements. For instance, offering a discount for an online tutoring service directly within the "Grade Scenario Calculator" or a food delivery promotion within the group scheduling feature during these specific high-stress weeks.
-
+</details>
 
 <details>
 <summary><h1> Function Scenarios (FSs) </h1></summary>
