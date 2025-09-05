@@ -227,7 +227,7 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 ## Empathy Map 2
 ***Author:** Sebastián Contreras Salazar*
-<img width="1718" height="806" alt="image" src="https://github.com/user-attachments/assets/818b313d-996a-4326-8160-dc9d7de1335e" />
+<img alt = "Empathy Map Sebastián" src="https://github.com/user-attachments/assets/818b313d-996a-4326-8160-dc9d7de1335e" />
 
 
 
