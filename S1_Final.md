@@ -287,11 +287,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 
 ### BQ 2.2
-*Author: [NOMBRE]*
+*Author: Ana M. Sánchez*
 
-**Question:** [PREGUNTA]
+**Question:** How many of today’s tasks and exams has the student completed, and how many remain pending?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** The purpose of this question is to provide the student with a direct answer during their daily interaction with the app. Instead of only showing a generic list of pending tasks, the app can deliver a status notification of their improvement during the day. This motivates the student to finish remaining activities, creates a sense of progress, and strengthens the feedback loop. 
 
 
 ### BQ 2.3
