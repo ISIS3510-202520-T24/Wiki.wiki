@@ -392,11 +392,12 @@ Given that I have a shared calendar with a friend, I want to receive a notificat
 ## FS 3
 *Author: Sebastián Contreras Salazar*
 
-Given that I want to organise a study session with my workgroup, I want the app to allow me to see the free time slots between us, so that I don’t waste time comparing schedules manually in different platforms.
+Given that I want to organise a study session with my workgroup, I want the app to allow me to see the free time slots between us, so that I don’t waste time comparing schedules manually in different platforms (Selecting group members, tapping “Find common availability,” and viewing a merged calendar with highlighted free slots for all participants).
+
 ## FS 4
 *Author: Sebastián Contreras Salazar*
 
-Given that I am worried about whether I can still pass a class after receiving a poor grade, I want to enter hypothetical grades for upcoming assignments, so that I can instantly see how they would impact my final grade and make informed decisions.
+Given that I am worried about whether I can still pass a class after receiving a poor grade, I want to enter hypothetical grades for upcoming assignments, so that I can instantly see how they would impact my final grade and make informed decisions (Opening the grade calculator, entering possible scores for pending assignments, and seeing the updated projected final grade in real time with a pass/fail indicator).
 
 ## FS 5
 *Author: Fabrizio Corzo*
