@@ -433,14 +433,16 @@ Given that I often get overwhelmed by multiple notifications from different plat
 Given that sometimes I don't know which tasks are the most urgent, I want the app to display my assignments and exams in order of priority based on deadline and weight, so that I can manage my time effectively and focus on what impacts my grade the most.
 
 ## FS 11
-*Author: [NOMBRE]*
+*Author: Ana M. Sánchez*
 
-[ESCENARIO]
+Given that internet connection is not always reliable, I want to access my tasks, deadlines, and notes offline, so that I can continue being productive even when I’m traveling or without Wi-Fi.
+(Syncing tasks automatically when online, then opening the app offline to see cached schedules and being able to check off tasks, with changes syncing back once reconnected.)
 
 ## FS 12
-*Author: [NOMBRE]*
+*Author: Ana M. Sánchez*
 
-[ESCENARIO]
+Given that I often underestimate how long assignments will take, I want to log an estimated time for each task and compare it with the actual time I spent, so that I can improve my planning skills and avoid underestimating future tasks.
+(Opening a task, entering an “Estimated Duration” field, starting/stopping a built-in timer, and later seeing a summary that compares estimated vs. actual time with weekly averages.)
 
 </details>
 
@@ -542,24 +544,22 @@ Given that sometimes I don't know which tasks are the most urgent, I want the ap
 
 
 ## QS 11
-| *Author: [NOMBRE]* | QS 11 |
+| *Author: Ana M. Sánchez* | QS 11 |
 |--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
-
+| Scenario Name |Data Backup and Recovery  |
+| Quality Attributes | Reliability, Availability |
+| App Status and Context | The user has stored multiple tasks, grades, and synced calendars in the app. |
+| Changes in the Context | The app or device crashes, or the user reinstalls the app on a new device. |
+| System Reaction | The system automatically restores the latest backup of tasks, grades, and calendar data from the cloud, ensuring no information is lost and the user can continue seamlessly. |
 
 ## QS 12
-| *Author: [NOMBRE]* | QS 12 |
+| *Author: Ana M. Sánchez]* | QS 12 |
 |--------------------|------|
-| Scenario Name |  |
-| Quality Attributes |  |
-| App Status and Context |  |
-| Changes in the Context |  |
-| System Reaction |  |
-
+| Scenario Name | Notification Timing Accuracy |
+| Quality Attributes | Timeliness, Usability |
+| App Status and Context | The user has set reminders for tasks and exams.  |
+| Changes in the Context | The reminder time is reached (e.g., 10 minutes before class) |
+| System Reaction |The system triggers the notification exactly at the scheduled time, not earlier or later, ensuring reminders are reliable and predictable.  |
 
 </details>
 
