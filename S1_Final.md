@@ -564,7 +564,7 @@ Given that I often underestimate how long assignments will take, I want to log a
 </details>
 
 # Ethics Video
-[VIDEO]
+[[VIDEO]](https://youtu.be/fngYmqEdPr8)
 
 # Contributions
 Team contributions can be noticed by looking at the *Author* and *Authors* tags for each section on this page. Whatever element does not have a specified author was discussed and developed as a group; hence, authorship is divided among the six members.
