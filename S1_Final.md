@@ -337,11 +337,11 @@ All in all, by helping students with as many issues as possible in the simplest 
 
 
 ### BQ 3.4
-*Author: [NOMBRE]*
+*Author: Ana M. Sánchez*
 
-**Question:** [PREGUNTA]
+**Question:** Would adding a “quick task creation” feature (e.g., one-tap tasks, voice input, or templates) reduce the effort students spend creating tasks and increase adoption?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** By testing the impact of a simplified task creation feature, the app can assess whether current friction requires not just optimization but a new solution. If students strongly prefer a quick-create option, this signals the need to update the product with faster input methods that better support real student workflows.
 
 
 ## Type 4
