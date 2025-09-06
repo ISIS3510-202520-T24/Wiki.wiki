@@ -51,15 +51,16 @@ All in all, by helping students with as many issues as possible in the simplest 
 **Solution:** A functionality that allows users to set personalised weights and sub-weights for each of their classes and assign one of those categories to each exam/assignment within that class.
 
 ## PAS 2
-*Author: [NOMBRE]*
+*Author: Ana M. Sánchez*
 
-**Problem:** [PAS]
+**Problem:** I often create so many tasks that I lose track of which ones are actually urgent or important. Everything looks the same on my to-do list, and I end up procrastinating.
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* I mark tasks with a star or add ‘!!!’ to remind myself, but later I forget what each symbol meant.
+* I try to mentally prioritise, but I usually end up working on the easiest task instead of the most important one
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A task manager that allows users to set priorities (urgent, important, optional) and automatically organises tasks into categories or colour codes. It could also suggest a daily “focus task list” based on deadlines and importance.
+
 
 ## PAS 3
 *Author: Laura Arias*
@@ -146,15 +147,15 @@ All in all, by helping students with as many issues as possible in the simplest 
 **Solution:** A collaborative scheduling feature that allows group members to sync project tasks, deadlines, and meetings in one place, updating automatically when changes occur. This ensures everyone stays aligned without relying solely on chats or manual updates.
 
 ## PAS 10
-*Author: [NOMBRE]*
+*Author: Ana M. Sánchez*
 
-**Problem:** [PAS]
+**Problem:** When I’m working on a big project, I forget to break it into smaller steps. Then the deadline sneaks up on me, and I realise too late that I should have started earlier.
 
 **Alternatives:**
-* [ALTERNATIVA]
-* [ALTERNATIVA]
+* I write one giant task like ‘Finish App report’ and feel overwhelmed because I don’t know where to start
+* "I try to remember the steps in my head, but I usually forget something and have to rush last minute
 
-**Solution:** [SOLUCIÓN]
+**Solution:** A feature that lets users create subtasks or task “checklists” under a main task. This way, large assignments or projects can be divided into smaller, more manageable steps with mini-deadlines, helping students progress steadily and avoid last-minute stress.
 
 ## PAS 11
 *Author: Julian Parra*
