@@ -224,7 +224,9 @@ All in all, by helping students with as many issues as possible in the simplest 
 ## Empathy Map 1
 ***Author:** [NOMBRE]*
 
-[IMAGEN]
+
+<img alt = "Empathy Map Ana Sánchez" src="https://github.com/user-attachments/assets/504fc39b-efd3-44a5-82af-2ce07b69e9e1" />
+
 
 ## Empathy Map 2
 ***Author:** Sebastián Contreras Salazar*
