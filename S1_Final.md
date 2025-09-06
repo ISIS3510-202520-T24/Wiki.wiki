@@ -28,7 +28,7 @@ In order to obtain the revenue needed to sustain an operation, we have thought o
 One of the most direct ways of bringing funding in general for mobile applications is the use of in-app advertisements. By implementing elements such as banner ads or native ads, we can count on this income without interfering too much with the users while navigating the platform. Providing ad spaces that reach university audiences can attract brands and businesses with a special interest in engagement from this demographic. Additionally, we can tailor these ads to provide a personalised experience for each user, displaying content based on their classes and strong suits.
 
 ### Data Monetisation
-As indicated in our Type 4 Business Questions, we’ve considered different sets of our data that could be of interest to third-party entities due to the benefits they could derive from it. Elements such as the influx of out-of-class students or the changes in workload throughout the semester could be of great value to those who don’t know how to collect that specific data, but would desire to have it enough to pay for it
+As indicated in our Type 4 Business Questions, we’ve considered different sets of our data that could be of interest to third-party entities due to the benefits they could derive from it. Elements such as the influx of out-of-class students or the changes in workload throughout the semester could be of great value to those who don’t know how to collect that specific data, but would desire to have it enough to pay for it.
 
 
 ## Value Proposition
@@ -83,7 +83,7 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 **Alternatives:**
 * "I guess how long tasks will take and almost always miscalculate."
 * "I keep generic to-do lists or reminders that don’t account for task complexity, interruptions, or my pace."
-* "I sometimes use timers or calendars, but I don’t get personalized, actionable guidance for planning future sessions."
+* "I sometimes use timers or calendars, but I don’t get personalised, actionable guidance for planning future sessions."
 
 **Solution:** A lightweight, learn-as-you-go time-estimation feature inside the app that suggests a recommended duration and buffer (with a confidence score) for each task. It uses quick user inputs (Short/Medium/Long, tags), passive or opt-in tracking of actual session times, deadline proximity, and simple NLP on task titles; offers one-tap accept/adjust, cold-start defaults, progressive disclosure for advanced settings, and clear privacy controls.
 
@@ -167,7 +167,7 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 * "I set manual reminders in my phone calendar."
 * "I ask my friends constantly for the dates of the exams or assignments"
 
-**Solution:** A functionality that automatically synchronizes all assignments and exams into one calendar and sends personalized notifications before deadlines. This ensures the student never misses important dates and reduces the stress of manually keeping track.
+**Solution:** A functionality that automatically synchronises all assignments and exams into one calendar and sends personalised notifications before deadlines. This ensures the student never misses important dates and reduces the stress of manually keeping track.
 
 ## PAS 12
 *Author: Julian Parra*
@@ -232,26 +232,23 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 
 ## Empathy Map 2
 ***Author:** Sebastián Contreras Salazar*
-<img alt = "Empathy Map Sebastián" src="https://github.com/user-attachments/assets/818b313d-996a-4326-8160-dc9d7de1335e" />
 
-
-
-
-[IMAGEN]
+<img alt="SEBASTIAN" src="https://github.com/user-attachments/assets/c5335a88-84b0-4512-9fad-a70f027a3223" />
 
 ## Empathy Map 3
 ***Author:** Julian Parra*
 
 <img alt="Captura de pantalla 2025-09-05 174846" src="https://github.com/user-attachments/assets/d2c57e05-e88d-4983-b08c-c894e8f2fe04" />
 
-
 ## Empathy Map 4
 ***Author:** Fabrizio Corzo*
+
 <img alt="Empathy Map FABRIZIO" src="https://github.com/user-attachments/assets/bfa3643c-6bbd-438f-951e-4762be02ddda" />
 
 
 ## Empathy Map 5
 ***Author:** Laura Arias*
+
 <img alt="Empathy Map" src="https://github.com/user-attachments/assets/5e380780-060f-4586-80b1-b5156112ba60" />
 
 </details>
@@ -274,7 +271,7 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 
 **Question:** What is the average time from starting the “Import syllabus” action until events and grades are created in the app, and is it under the ≤12-second target for standard PDFs?
 
-**Rationale:** Measuring this metric ensures that the syllabus import feature delivers a smooth and efficient experience. If the process takes too long, users may abandon it and revert to manual entry, reducing adoption. Monitoring this time also helps identify bottlenecks in parsing, networking, or UI flows, enabling the team to optimize performance and maintain user trust in the feature.
+**Rationale:** Measuring this metric ensures that the syllabus import feature delivers a smooth and efficient experience. If the process takes too long, users may abandon it and revert to manual entry, reducing adoption. Monitoring this time also helps identify bottlenecks in parsing, networking, or UI flows, enabling the team to optimise performance and maintain user trust in the feature.
 
 
 ## Type 2
@@ -326,7 +323,7 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 
 **Question:** Among users who actively use the 'Grade Tracking' feature, what percentage also adopt the 'Task and Subtask Management' features?
 
-**Rationale:** This is a Type 3 question because it analyzes the relationship and overlap in the usage of two core, but distinct, feature sets. The purpose is to understand user workflows and identify potential 'power user' profiles. A high correlation would suggest that users see these features as part of a single, integrated academic management loop. This insight is crucial for product strategy, informing decisions on how to cross-promote features within the app or whether to build more integrated workflows between them.
+**Rationale:** This is a Type 3 question because it analyses the relationship and overlap in the usage of two core, but distinct, feature sets. The purpose is to understand user workflows and identify potential 'power user' profiles. A high correlation would suggest that users see these features as part of a single, integrated academic management loop. This insight is crucial for product strategy, informing decisions on how to cross-promote features within the app or whether to build more integrated workflows between them.
 
 
 ### BQ 3.3
@@ -342,7 +339,7 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 
 **Question:** Would adding a “quick task creation” feature (e.g., one-tap tasks, voice input, or templates) reduce the effort students spend creating tasks and increase adoption?
 
-**Rationale:** By testing the impact of a simplified task creation feature, the app can assess whether current friction requires not just optimization but a new solution. If students strongly prefer a quick-create option, this signals the need to update the product with faster input methods that better support real student workflows.
+**Rationale:** By testing the impact of a simplified task creation feature, the app can assess whether current friction requires not just optimisation but a new solution. If students strongly prefer a quick-create option, this signals the need to update the product with faster input methods that better support real student workflows.
 
 
 ## Type 4
@@ -352,7 +349,7 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 
 **Question:** What are the most common free-time slots shared by students?
 
-**Rationale:** This question fits under Type 4 because the insights generated can be monetized or strategically leveraged. By identifying overlapping free-time periods across students’ calendars, we produce valuable internal data that can be shared with or sold to third parties such as universities, campus event organizers, restaurants, or cafeterias. For instance, understanding when the majority of students are available enables partners to optimize operations, tailor marketing strategies, and schedule events or promotions during peak engagement windows. In doing so, behavioral insights are transformed into a revenue-generating asset, while also fostering partnerships that create value for both students and stakeholders.
+**Rationale:** This question fits under Type 4 because the insights generated can be monetised or strategically leveraged. By identifying overlapping free-time periods across students’ calendars, we produce valuable internal data that can be shared with or sold to third parties such as universities, campus event organisers, restaurants, or cafeterias. For instance, understanding when the majority of students are available enables partners to optimise operations, tailor marketing strategies, and schedule events or promotions during peak engagement windows. In doing so, behavioural insights are transformed into a revenue-generating asset, while also fostering partnerships that create value for both students and stakeholders.
 
 ### BQ 4.2
 
@@ -360,7 +357,7 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 
 **Question:** During which periods of the semester do students experience the highest workload peaks across courses?
 
-**Rationale:** This is a Type 4 question because the aggregated insights can be monetized or strategically leveraged. By identifying workload peaks (e.g., exam weeks, assignment-heavy periods), we create valuable data for universities, publishers, and student service providers. For instance, universities can use this information to better distribute assessments and reduce student stress; bookstores or tutoring services can plan targeted promotions; and food delivery or wellness partners can align offers during high-demand academic weeks. This transforms behavioral data into a potential revenue stream while also positioning our app as an indispensable partner for both students and institutional stakeholders.
+**Rationale:** This is a Type 4 question because the aggregated insights can be monetised or strategically leveraged. By identifying workload peaks (e.g., exam weeks, assignment-heavy periods), we create valuable data for universities, publishers, and student service providers. For instance, universities can use this information to better distribute assessments and reduce student stress; bookstores or tutoring services can plan targeted promotions; and food delivery or wellness partners can align offers during high-demand academic weeks. This transforms behavioural data into a potential revenue stream while also positioning our app as an indispensable partner for both students and institutional stakeholders.
 
 ## Type 5
 
@@ -376,7 +373,7 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 
 **Question:** Which are the most frequently used features during high-stress academic periods, such as the two weeks leading up to final exams?"
 
-**Rationale:** This is a Type 5 question because its answer provides distinct value for both internal product strategy (Type 3) and external strategic partnerships (Type 4). It is Type 3 because The answer reveals which features are mission-critical during the most intense part of the user journey. Knowing that, for example, the "Grade Scenario Calculator" and "Shared Schedules" are used 300% more often during this period is vital. This data allows the team to prioritize resources, ensure server stability for these specific features, and validate what parts of the app deliver the core value proposition when users need it most. It's Type 4 because this data is highly valuable for monetization. It identifies high-intent digital real estate where students are most engaged. This allows the business team to sell targeted, context-aware partnerships or premium placements. For instance, offering a discount for an online tutoring service directly within the "Grade Scenario Calculator" or a food delivery promotion within the group scheduling feature during these specific high-stress weeks.
+**Rationale:** This is a Type 5 question because its answer provides distinct value for both internal product strategy (Type 3) and external strategic partnerships (Type 4). It is Type 3 because the answer reveals which features are mission-critical during the most intense part of the user journey. Knowing that, for example, the "Grade Scenario Calculator" and "Shared Schedules" are used 300% more often during this period is vital. This data allows the team to prioritise resources, ensure server stability for these specific features, and validate what parts of the app deliver the core value proposition when users need it most. It's Type 4 because this data is highly valuable for monetisation. It identifies high-intent digital real estate where students are most engaged. This allows the business team to sell targeted, context-aware partnerships or premium placements. For instance, offering a discount for an online tutoring service directly within the "Grade Scenario Calculator" or a food delivery promotion within the group scheduling feature during these specific high-stress weeks.
 </details>
 
 <details>
@@ -411,7 +408,7 @@ Given that I have received a social invitation and my personal events are in my 
 ## FS 6
 *Author: Fabrizio Corzo*
 
-Given that I have a major research paper due in three weeks that feels overwhelming, I want to break it down into smaller, manageable subtasks with their own deadlines, so that I can track my progress steadily and avoid last-minute panic. (Creating a main task "Research Paper," then using the "Add Subtask" feature to list "1. Topic Outline," "2. Draft Introduction," etc., and assigning mini-deadlines to each).
+Given that I have a major research paper due in three weeks, which feels overwhelming, I want to break it down into smaller, manageable subtasks with their own deadlines, so that I can track my progress steadily and avoid last-minute panic. (Creating a main task "Research Paper," then using the "Add Subtask" feature to list "1. Topic Outline," "2. Draft Introduction," etc., and assigning mini-deadlines to each).
 
 ## FS 7
 *Author: Ángel Farfán Arcila*
@@ -421,12 +418,12 @@ Given that many professors publish the syllabus as a PDF or on the course platfo
 ## FS 8
 *Author: Ángel Farfán Arcila*
 
-Given that group projects frequently change and meetings get rescheduled, I want to create a shared collaborative project where tasks, subtasks, and meetings are synchronized across members and automatic notifications are sent whenever any member changes availability or the project calendar, so the team can reschedule and keep traceability without losing information. (Creating a project, inviting members, adding tasks/subtasks, proposing meeting time windows, having the app compute common free slots, members accepting a slot to auto-create the meeting in everyone’s calendars, and receiving notifications + a changelog for any subsequent edits.)
+Given that group projects frequently change and meetings get rescheduled, I want to create a shared collaborative project where tasks, subtasks, and meetings are synchronised across members and automatic notifications are sent whenever any member changes availability or the project calendar, so the team can reschedule and keep traceability without losing information. (Creating a project, inviting members, adding tasks/subtasks, proposing meeting time windows, having the app compute common free slots, members accepting a slot to auto-create the meeting in everyone’s calendars, and receiving notifications + a changelog for any subsequent edits.)
 
 ## FS 9
 *Author: Julian Parra*
 
-Given that I often get overwhelmed by multiple notifications from different plataforms, I want the app to centralize all academic notifications in one place, so that I can stay focused without missing important updates or feeling distracted.
+Given that I often get overwhelmed by multiple notifications from different platforms, I want the app to centralise all academic notifications in one place, so that I can stay focused without missing important updates or feeling distracted.
 
 ## FS 10
 *Author: Julian Parra*
@@ -436,7 +433,7 @@ Given that sometimes I don't know which tasks are the most urgent, I want the ap
 ## FS 11
 *Author: Ana M. Sánchez*
 
-Given that internet connection is not always reliable, I want to access my tasks, deadlines, and notes offline, so that I can continue being productive even when I’m traveling or without Wi-Fi.
+Given that internet connection is not always reliable, I want to access my tasks, deadlines, and notes offline, so that I can continue being productive even when I’m travelling or without Wi-Fi.
 (Syncing tasks automatically when online, then opening the app offline to see cached schedules and being able to check off tasks, with changes syncing back once reconnected.)
 
 ## FS 12
@@ -484,17 +481,17 @@ Given that I often underestimate how long assignments will take, I want to log a
 | Scenario Name |Shared Calendar Update Notifications|
 | Quality Attributes |Timeliness, Scalability|
 | App Status and Context |The user has shared their calendar with one or more classmates or friends|
-| Changes in the Context |A friend modifies their schedule (adds, removes, or reschedules a class/vent)  |
-| System Reaction |They system immediately sends a notification to affected users, keeping them up to date in real time, even when many users are subscribed to changes.|
+| Changes in the Context |A friend modifies their schedule (adds, removes, or reschedules a class/event)  |
+| System Reaction | The system immediately sends a notification to affected users, keeping them up to date in real time, even when many users are subscribed to changes.|
 
 ## QS 5
 | *Author: Fabrizio Corzo* | QS 5 |
 |--------------------|------|
-| Scenario Name | Network Connectivity Loss During Data Synchronization |
+| Scenario Name | Network Connectivity Loss During Data Synchronisation |
 | Quality Attributes | Resilience, Eventual Connectivity |
 | App Status and Context | The app is actively sending a user's calendar data to the remote server to complete a sharing request. |
-| Changes in the Context | The device loses its internet connection before the synchronization process is complete. |
-| System Reaction | The system queues the synchronization task locally and notifies the user of the connection issue. The task is automatically resumed in the background once network connectivity is restored. |
+| Changes in the Context | The device loses its internet connection before the synchronisation process is complete. |
+| System Reaction | The system queues the synchronisation task locally and notifies the user of the connection issue. The task is automatically resumed in the background once network connectivity is restored. |
 
 ## QS 6
 | *Author: Fabrizio Corzo* | QS 6 |
@@ -511,7 +508,7 @@ Given that I often underestimate how long assignments will take, I want to log a
 | Scenario Name | Syllabus Parsing & Import Accuracy |
 | Quality Attributes | Accuracy, Timeliness, Usability |
 | App Status and Context | User is in the “Import syllabus” flow with a PDF or LMS connection ready |
-| Changes in the Context | User uploads varied real-world syllabuses (PDFs, scans, mixed formats) possibly with ambiguous dates/weights |
+| Changes in the Context | User uploads varied real-world syllabuses (PDFs, scans, mixed formats), possibly with ambiguous dates/weights |
 | System Reaction | System parses and shows a review within 10s, auto-fills high-confidence items, flags low-confidence fields for quick edit, and creates events + updates GPA after user confirmation |
 
 ## QS 8
@@ -530,7 +527,7 @@ Given that I often underestimate how long assignments will take, I want to log a
 | Scenario Name | System Performance During Peak Load |
 | Quality Attributes | Performance, Scalability |
 | App Status and Context | Multiple students are simultaneously importing syllabi and syncing calendars during the start of a new semester. |
-| Changes in the Context | The system experiences a sudden surge in concurrent requests for data parsing, synchronization, and notifications. |
+| Changes in the Context | The system experiences a sudden surge in concurrent requests for data parsing, synchronisation, and notifications. |
 | System Reaction | The system maintains acceptable response times (<3s for UI updates, <10s for syllabus imports), scales resources dynamically, and queues non-critical tasks to ensure uninterrupted user experience. |
 
 
@@ -541,7 +538,7 @@ Given that I often underestimate how long assignments will take, I want to log a
 | Quality Attributes | Privacy, Security |
 | App Status and Context | The user has a shared calendar with classmates, containing both academic and personal events. |
 | Changes in the Context | A classmate attempts to access calendar details that are marked as 'private' by the user. |
-| System Reaction | The system restricts access, showing only the availability status ("free/bussy") for private events, while protecting sensitive details such as titles, descriptions or locations. |
+| System Reaction | The system restricts access, showing only the availability status ("free/busy") for private events, while protecting sensitive details such as titles, descriptions or locations. |
 
 
 ## QS 11
@@ -565,7 +562,7 @@ Given that I often underestimate how long assignments will take, I want to log a
 </details>
 
 # Ethics Video
-[[VIDEO]](https://youtu.be/fngYmqEdPr8)
+[YouTube Link](https://youtu.be/fngYmqEdPr8)
 
 # Contributions
 Team contributions can be noticed by looking at the *Author* and *Authors* tags for each section on this page. Whatever element does not have a specified author was discussed and developed as a group; hence, authorship is divided among the six members.
