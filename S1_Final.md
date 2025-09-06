@@ -22,13 +22,14 @@ The ways these core functions solve the existing issues are:
 All in all, by helping students with as many issues as possible in the simplest ways possible, so that their daily lives become more easily manageable and they can focus more of their energy and time on what matters most.
 
 ## Revenue Model
-[INTRO DE REVENUE MODEL(S)]
+In order to obtain the revenue needed to sustain an operation, we have thought of two main revenue models that we can follow with AceUp—at least in its initial stages.
 
-### [REVENUE MODEL]
-[EXPLICACIÓN]
+### In-app Advertising
+One of the most direct ways of bringing funding in general for mobile applications is the use of in-app advertisements. By implementing elements such as banner ads or native ads, we can count on this income without interfering too much with the users while navigating the platform. Providing ad spaces that reach university audiences can attract brands and businesses with a special interest in engagement from this demographic. Additionally, we can tailor these ads to provide a personalised experience for each user, displaying content based on their classes and strong suits.
 
-### [REVENUE MODEL]
-[EXPLICACIÓN]
+### Data Monetisation
+As indicated in our Type 4 Business Questions, we’ve considered different sets of our data that could be of interest to third-party entities due to the benefits they could derive from it. Elements such as the influx of out-of-class students or the changes in workload throughout the semester could be of great value to those who don’t know how to collect that specific data, but would desire to have it enough to pay for it
+
 
 ## Value Proposition
 Our app, AceUp, is a complete and centralised platform designed by and for university students, solving the everyday frustrations of academic life. Instead of wandering between apps for grades, schedules, and reminders—or constantly asking classmates for their availability—students can manage everything in one place. AceUp combines intuitive design with essential features that actually matter: semester planning, schedule sharing, and up-to-date information on grades and GPAs, all in a simple layout that cuts through clutter. Unlike alternatives that hide their real value behind expensive paywalls, AceUp delivers its core features upfront, making it a truly student-first solution that supports productivity, collaboration, and peace of mind throughout the semester.
