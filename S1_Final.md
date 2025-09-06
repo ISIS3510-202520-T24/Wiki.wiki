@@ -224,30 +224,30 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 <be>
 
 ## Empathy Map 1
-***Author:** Ana M. Sánchez*
+**Author:** Ana M. Sánchez*
 
 
 <img alt = "Empathy Map Ana Sánchez" src="https://github.com/user-attachments/assets/504fc39b-efd3-44a5-82af-2ce07b69e9e1" />
 
 
 ## Empathy Map 2
-***Author:** Sebastián Contreras Salazar*
+**Author:** Sebastián Contreras Salazar*
 
 <img alt="SEBASTIAN" src="https://github.com/user-attachments/assets/c5335a88-84b0-4512-9fad-a70f027a3223" />
 
 ## Empathy Map 3
-***Author:** Julian Parra*
+**Author:** Julian Parra*
 
 <img alt="Captura de pantalla 2025-09-05 174846" src="https://github.com/user-attachments/assets/d2c57e05-e88d-4983-b08c-c894e8f2fe04" />
 
 ## Empathy Map 4
-***Author:** Fabrizio Corzo*
+**Author:** Fabrizio Corzo*
 
 <img alt="Empathy Map FABRIZIO" src="https://github.com/user-attachments/assets/bfa3643c-6bbd-438f-951e-4762be02ddda" />
 
 
 ## Empathy Map 5
-***Author:** Laura Arias*
+**Author:** Laura Arias*
 
 <img alt="Empathy Map" src="https://github.com/user-attachments/assets/5e380780-060f-4586-80b1-b5156112ba60" />
 
