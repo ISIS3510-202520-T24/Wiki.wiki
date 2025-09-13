@@ -14,14 +14,14 @@ Once settled, we expanded the range of those colours:
 - **Aquamarine:** We included a slightly brighter tone to use when we define our app's dark mode. It is often advised to manage two sets of slightly different colour palettes so that the dark version of the app can still have enough contrast.
 - **Blue:** Knowing the app won't survive with a single blue, we derived four extra shades from the original colour.
 
-As a foundation for these main colours, we also implemented a series of light and dark "neutral" shades. These colours aim to play the roles of off-white and off-black within our scheme.
+As a foundation for these main colours, we also implemented a series of light and dark "neutral" shades. These colours aim to play the roles of off-white and off-black within our scheme, with the "off" factor being that the colours lean slightly towards a yellow-ish/beige-ish tone that gives a papery/academic feeling.
 
 <br clear="left"/>  
 
 ## Fonts
 <img align="left" width="488" alt="Font" src="https://github.com/user-attachments/assets/5ef23467-1e5b-41ae-a76e-d780792f5f67" />
 
-Up until now, we've been working with a singular font for AceUp: [Inter](https://fonts.google.com/specimen/Inter).
+Up until now, we've been working with a singular font for AceUp: [Inter](https://fonts.google.com/specimen/Inter). We wish to make a visually pleasing app without making it overwhelming for our users. Inter has proven to be stylish without being too distracting or clashing with the colour scheme and styling being used.
 
 <br clear="left"/> 
 
