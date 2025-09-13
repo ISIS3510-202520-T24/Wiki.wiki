@@ -28,8 +28,8 @@ Up until now, we've been working with a singular font for AceUp: [Inter](https:/
 
 ## Icons and Images
 ### Logos
-<img width="488" alt="Dark" src="https://github.com/user-attachments/assets/b9b02e68-64f6-439b-b918-9238f4892266" />
-<img width="488" alt="Light" src="https://github.com/user-attachments/assets/2636e022-efe1-4f85-9608-e3b3200515a9" />
+<img width="400" alt="Dark" src="https://github.com/user-attachments/assets/b9b02e68-64f6-439b-b918-9238f4892266" />
+<img width="400" alt="Light" src="https://github.com/user-attachments/assets/2636e022-efe1-4f85-9608-e3b3200515a9" />
 
 This is (for the time being) the logo for our app.
 
