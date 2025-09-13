@@ -16,6 +16,10 @@ Once settled, we expanded the range of those colours:
 
 As a foundation for these main colours, we also implemented a series of light and dark "neutral" shades. These colours aim to play the roles of off-white and off-black within our scheme, with the "off" factor being that the colours lean slightly towards a yellow-ish/beige-ish tone that gives a papery/academic feeling.
 
+On top of that, we have support colours, which are designed specifically to stand out against our app in order to get the attention of users when needed.
+
+And last but not least, although we haven't yet defined all the exact tones we'll be offering, we will also have a palette of several different colours in more than one shade, from which the users will be able to personalise the display of each of their courses.
+
 <br clear="left"/>  
 
 ## Fonts
