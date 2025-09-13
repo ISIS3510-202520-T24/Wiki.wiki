@@ -5,7 +5,7 @@ Our app, AceUp, is a complete and centralised platform designed by and for unive
 # UI/UX Design
 
 ## Colour Palette
-<img align="left" width="721" alt="Colour Palette" src="https://github.com/user-attachments/assets/c3aee8f9-6749-4bad-abbf-ee7e5c50afc4" />
+<img align="left" width="500" alt="Colour Palette" src="https://github.com/user-attachments/assets/c3aee8f9-6749-4bad-abbf-ee7e5c50afc4" />
 
 ### Rationale
 For AceUp principal colours, we settled on a blue-leaning aesthetic derived from a dark blue (HEX #122C4A) and a vibrant aquamarine (HEX #50E3C2). Blue is the colour most often associated with academics and intelligence, hence why we think it's a perfect colour to link to our app. Then comes the slight calmness that comes with the colour green, which is referenced in our app through the aquamarine, without losing the sharpness of the smart blue tone.
@@ -19,7 +19,7 @@ As a foundation for these main colours, we also implemented a series of light an
 <br clear="left"/>  
 
 ## Fonts
-<img align="left" width="721" alt="Font" src="https://github.com/user-attachments/assets/5ef23467-1e5b-41ae-a76e-d780792f5f67" />
+<img align="left" width="500" alt="Font" src="https://github.com/user-attachments/assets/5ef23467-1e5b-41ae-a76e-d780792f5f67" />
 
 Up until now, we've been working with a singular font for AceUp: [Inter](https://fonts.google.com/specimen/Inter).
 
