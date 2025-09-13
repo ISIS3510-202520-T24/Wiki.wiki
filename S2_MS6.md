@@ -45,5 +45,8 @@ The icon set we'll be using comes from Font Awesome and contains essentially eve
 
 ## Navigational Patterns
 
-### Hambubrger Menu
-The main way of navigating 
+### Hamburger Menu
+As the main way of navigating our app, we chose to use a hamburger menu. This menu, located at the upper left corner, provides access to all the main screens that our app will have (calendar, week view, today, planner, sharing, settings, teachers, etc.). The burger menu will always be available, with the exception of a few screens where the user edits info or sees details of some specific class/assignment instance.
+
+### Floating action button
+In some instances of our app, we make use of a "plus" FAB to provide quick access to adding a new class, exam, class, etc.
