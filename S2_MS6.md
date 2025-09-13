@@ -24,20 +24,22 @@ Up until now, we've been working with a singular font for AceUp: [Inter](https:/
 
 ## Icons and Images
 ### Logos
-[LOGOS]
+<img alt="Dark" src="https://github.com/user-attachments/assets/b9b02e68-64f6-439b-b918-9238f4892266" />
+<img alt="Light" src="https://github.com/user-attachments/assets/2636e022-efe1-4f85-9608-e3b3200515a9" />
+
+This is (for the time being) the logo for our app.
+
 
 ### Icons
-[ÍCONOS]
-
-### Images
-[IMÁGENES]
+The icon set we'll be using comes from Font Awesome and contains essentially every icon we could ever need while developing AceUp. Here is a small sample of the type of 
+<img alt="v7-new-icon" src="https://github.com/user-attachments/assets/ccdbc3da-1bbd-4ee0-9b83-c68d589b8dff" />
 
 
 ## UI Prototype
-[FIGMA]
+[AceUp Figma Mockup](https://www.figma.com/design/547gkVffenJxPzhHCG8HJi/AceUp-Prototype?node-id=1202-5839&t=SXFmwo2DUYu0eVrH-1)
 
 
 ## Navigational Patterns
 
 ### Hambubrger Menu
-[EXPLICACIÓN]
+The main way of navigating 
