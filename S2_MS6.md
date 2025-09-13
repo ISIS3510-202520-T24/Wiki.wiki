@@ -35,7 +35,7 @@ This is (for the time being) the logo for our app.
 
 
 ### Icons
-The icon set we'll be using comes from Font Awesome and contains essentially every icon we could ever need while developing AceUp. Here is a small sample of the type of 
+The icon set we'll be using comes from Font Awesome and contains essentially every icon we could ever need while developing AceUp. Here is a small sample of the style the icons have:
 <img alt="v7-new-icon" src="https://github.com/user-attachments/assets/ccdbc3da-1bbd-4ee0-9b83-c68d589b8dff" />
 
 
