@@ -1,7 +1,9 @@
 # Value Proposition
-Our app, AceUp, is a complete and centralised platform designed by and for university students, solving the everyday frustrations of academic life. Instead of wandering between apps for grades, schedules, and reminders—or constantly asking classmates for their availability—students can manage everything in one place. AceUp combines intuitive design with essential features that actually matter: semester planning, schedule sharing, and up-to-date information on grades and GPAs, all in a simple layout that cuts through clutter. Unlike alternatives that hide their real value behind expensive paywalls, AceUp delivers its core features upfront, making it a truly student-first solution that supports productivity, collaboration, and peace of mind throughout the semester.
+Our app, AceUp, is a complete and centralised platform designed by and for university students, solving the everyday frustrations of academic life. Instead of wandering between apps for grades, schedules, and reminders—or constantly asking classmates for their availability—students can manage everything in one place. AceUp combines intuitive design with essential features that actually matter: semester planning, schedule sharing, and up-to-date information on grades and GPAs, all in a simple layout that cuts through clutter.
 
-Beyond this, AceUp integrates smart features that reduce effort and anticipate student needs, and its collaboration, analytics, and sharing (CAS) features that strengthen connections, support coordination, and provide meaningful insights. Unlike alternatives that hide their real value behind expensive paywalls, AceUp delivers its core features upfront, making it a truly student-first solution that supports productivity, collaboration, and peace of mind throughout the semester.
+Beyond this, AceUp integrates smart features that reduce effort and anticipate student needs, and its collaboration, analytics, and sharing (CAS) features that strengthen connections, support coordination, and provide meaningful insights.
+
+Unlike alternatives that hide their real value behind expensive paywalls, AceUp delivers its core features upfront, making it a truly student-first solution that supports productivity, collaboration, and peace of mind throughout the semester.
 
 # UI/UX Design
 
