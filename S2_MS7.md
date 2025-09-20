@@ -28,7 +28,7 @@ And last but not least, although we haven't yet defined all the exact tones we'l
 ## Fonts
 <img align="left" width="488" alt="Font" src="https://github.com/user-attachments/assets/5ef23467-1e5b-41ae-a76e-d780792f5f67" />
 
-Up until now, we've been working with a princiál font for AceUp: [Inter](https://fonts.google.com/specimen/Inter). We wish to make a visually pleasing app without making it overwhelming for our users. Inter has proven to be stylish without being too distracting or clashing with the colour scheme and styling being used.
+Up until now, we've been working with a main font for AceUp: [Inter](https://fonts.google.com/specimen/Inter). We wish to make a visually pleasing app without making it overwhelming for our users. Inter has proven to be stylish without being too distracting or clashing with the colour scheme and styling being used.
 
 We have added an additional font for the app name itself: [Sansita](https://fonts.google.com/specimen/Sansita?query=sansita&preview.text=AceUp)
 
