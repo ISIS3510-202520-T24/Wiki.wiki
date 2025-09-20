@@ -1,6 +1,7 @@
 # Value Proposition
 Our app, AceUp, is a complete and centralised platform designed by and for university students, solving the everyday frustrations of academic life. Instead of wandering between apps for grades, schedules, and reminders—or constantly asking classmates for their availability—students can manage everything in one place. AceUp combines intuitive design with essential features that actually matter: semester planning, schedule sharing, and up-to-date information on grades and GPAs, all in a simple layout that cuts through clutter. Unlike alternatives that hide their real value behind expensive paywalls, AceUp delivers its core features upfront, making it a truly student-first solution that supports productivity, collaboration, and peace of mind throughout the semester.
 
+Beyond this, AceUp integrates smart features that reduce effort and anticipate student needs, and its collaboration, analytics, and sharing (CAS) features that strengthen connections, support coordination, and provide meaningful insights. Unlike alternatives that hide their real value behind expensive paywalls, AceUp delivers its core features upfront, making it a truly student-first solution that supports productivity, collaboration, and peace of mind throughout the semester.
 
 # UI/UX Design
 
@@ -25,7 +26,9 @@ And last but not least, although we haven't yet defined all the exact tones we'l
 ## Fonts
 <img align="left" width="488" alt="Font" src="https://github.com/user-attachments/assets/5ef23467-1e5b-41ae-a76e-d780792f5f67" />
 
-Up until now, we've been working with a singular font for AceUp: [Inter](https://fonts.google.com/specimen/Inter). We wish to make a visually pleasing app without making it overwhelming for our users. Inter has proven to be stylish without being too distracting or clashing with the colour scheme and styling being used.
+Up until now, we've been working with a princiál font for AceUp: [Inter](https://fonts.google.com/specimen/Inter). We wish to make a visually pleasing app without making it overwhelming for our users. Inter has proven to be stylish without being too distracting or clashing with the colour scheme and styling being used.
+
+We have added an additional font for the app name itself: [Sansita](https://fonts.google.com/specimen/Sansita?query=sansita&preview.text=AceUp)
 
 <br clear="left"/> 
 
@@ -35,7 +38,7 @@ Up until now, we've been working with a singular font for AceUp: [Inter](https:/
 <img width="400" alt="Dark" src="https://github.com/user-attachments/assets/b9b02e68-64f6-439b-b918-9238f4892266" />
 <img width="400" alt="Light" src="https://github.com/user-attachments/assets/2636e022-efe1-4f85-9608-e3b3200515a9" />
 
-This is (for the time being) the logo for our app.
+This is the logo for our app.
 
 
 ### Icons
@@ -57,15 +60,6 @@ In some instances of our app, we make use of a "plus" FAB to provide quick acces
 
 
 ## Native Prototype
-For each version of our app, we implemented six views:
-
-| View Name | Swift | Dart |
-|-----------|-------|------|
-| *Login* |  |  |
-| *Sign up* |  |  |
-| *Today* |  |  |
-| *Holidays* |  |  |
-| *Shared* |  |  |
-| *Group* |  |  |
+For each version of our app, we implemented six views: *Login*, *Sign up*, *Today*, *Holidays*, *Shared*, *Group*
 
 To check out the code, please refer to the [Swift](https://github.com/ISIS3510-202520-T24/AceUp-Swift) and [Dart](https://github.com/ISIS3510-202520-T24/AceUp-Flutter) repositories
