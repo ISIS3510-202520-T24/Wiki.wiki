@@ -135,5 +135,39 @@ The following features are implemented in our app, organised by screen.
 <img width="353" height="720" alt="Captura de pantalla 2025-10-04 a la(s) 6 47 25 a m" src="https://github.com/user-attachments/assets/a8c188c3-0a99-4402-872e-6cf3611e965e" />
 
 
+**Feature Description:**
+The Holidays feature integrates with the Nager.Date REST API to fetch official public holidays for over 100 countries. Users select their country from a dropdown menu, and the app retrieves holidays for the current year, displaying them in a scrollable list.
+
+**Key Functionality:**
+- Country selection via dropdown (US, Colombia, UK, Canada, Mexico, etc.)
+- Fetches holidays from Nager.Date public API
+- Displays holiday name and formatted date
+- Error handling for network failures
+- Loading states during data fetch
+- Automatic refresh when country changes
+
+**Design Pattern: Service Layer**
+
+**Architecture:**
+**Pattern Justification:**
+- Service Layer separates API logic from UI and state management
+- ViewModel manages reactive state using SwiftUI's @Published
+- Clean separation allows easy API replacement or mocking for tests
+- Follows MVVM architecture pattern used throughout app
+
+**Technical Implementation:**
+- Swift async/await for asynchronous network calls
+- URLSession for HTTP requests
+- Codable protocol for JSON decoding
+- Error handling with do-try-catch
+- Reactive UI updates via @Published properties
+
+**External Service Details:**
+- API: Nager.Date Public Holidays API
+- Endpoint: `GET /api/v3/PublicHolidays/{year}/{countryCode}`
+- No authentication required
+- Returns JSON array of holiday objects
+- Free tier with no rate limits
+
 
 
