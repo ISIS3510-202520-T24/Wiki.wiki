@@ -35,15 +35,32 @@ The following are the BQs we decided to implement in our analytics pipeline for 
 [You should provide a complete architecture design that shows us the Architecture design, architecture, and design patterns and tactics that you are going to use. To show these architecture design choices use as many diagrams as needed. Remember that all the artifacts should have a rationale that helps the reader understand the diagram. A diagram without rationale will not be valid]
 
 # Implemented Features (IF)
+The following features are implemented in our app, organised by screen.
 
-## [NOMBRE DEL FEATURE]
-
-[PANTALLAZOS DE LA APP]
-
-[EXPLICACIÓN]
-
-## [NOMBRE DEL FEATURE]
+## Login/Sign Up
+>*Answers to: 1 functionality that uses at least one sensor in the phone - 1 functionality that allows user authentication*
 
 [PANTALLAZOS DE LA APP]
 
-[EXPLICACIÓN]
+[EXPLICACIÓN DE FEATURES]
+
+## Shared/Group
+>*Answers to: 1 functionality that is context aware*
+
+[PANTALLAZOS DE LA APP]
+
+[EXPLICACIÓN DE FEATURES]
+
+## Today
+>*Answers to: 1 functionality that answers a type 2 BQ - 1 functionality that is considered a smart feature*
+
+[PANTALLAZOS DE LA APP]
+
+[EXPLICACIÓN DE FEATURES]
+
+## Holidays
+>*Answers to: 1 functionality that uses external services*
+
+[PANTALLAZOS DE LA APP]
+
+[EXPLICACIÓN DE FEATURES]
