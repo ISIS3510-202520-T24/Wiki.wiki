@@ -59,8 +59,20 @@ The following features are implemented in our app, organised by screen.
 
 [EXPLICACIÓN DE FEATURES]
 
+
+## Assignments
+
+>*Answers to: 1 functionality that is considered a smart feature*
+
+### Android
+[PANTALLAZOS DE LA APP]
+
+### iOS
+[PANTALLAZOS DE LA APP]
+[EXPLICACIÓN DE FEATURES]
+
 ## Today
->*Answers to: 1 functionality that answers a type 2 BQ - 1 functionality that is considered a smart feature*
+>*Answers to: 1 functionality that answers a type 2 BQ 
 
 ### Android
 [PANTALLAZOS DE LA APP]
@@ -68,7 +80,24 @@ The following features are implemented in our app, organised by screen.
 ### iOS
 [PANTALLAZOS DE LA APP]
 
-[EXPLICACIÓN DE FEATURES]
+### Type 2 Question
+**Question:** "How many of today's tasks and exams has the student completed, and how many remain pending?"
+
+**Type:** Type 2 (Aggregation and filtering)
+
+**Rationale:** This question requires:
+- Filtering assignments by today's date
+- Aggregating by completion status
+- Calculating counts for completed vs pending
+- Real-time updates when tasks are marked complete
+
+**Implementation:**
+- Query: Filter all assignments where dueDate = today
+- Calculate: Count where isCompleted = true vs false
+- Display: Summary card showing completed/pending/total
+- Notification: Alert user of pending tasks
+- Analytics: Send daily progress events to backend via HTTP
+
 
 ## Holidays
 >*Answers to: 1 functionality that uses external services*
@@ -77,6 +106,6 @@ The following features are implemented in our app, organised by screen.
 [PANTALLAZOS DE LA APP]
 
 ### iOS
-[PANTALLAZOS DE LA APP]
 
-[EXPLICACIÓN DE FEATURES]
+
+
