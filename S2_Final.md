@@ -1,11 +1,11 @@
 # Business Questions (BQs)
 The following are the BQs we decided to implement in our analytics pipeline for this sprint.
 
-## Type [NÚMERO]
-### BQ [NÚMERO]
-**Question:** [PREGUNTA]
+## Type 1
+### BQ 1.1
+**Question:** What is the average app loading time across iOS and Android devices, and is it within the target performance threshold of under 1 second?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** Measuring the loading time helps ensure a smooth user experience, as delays in starting the app can negatively affect engagement and retention. This question focuses on performance metrics that are internally monitored by the development team to detect bottlenecks and maintain optimal performance.
 
 ### BQ [NÚMERO]
 **Question:** [PREGUNTA]
