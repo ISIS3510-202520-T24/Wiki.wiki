@@ -36,25 +36,20 @@ The following are the BQs we decided to implement in our analytics pipeline for 
 
 # Implemented Features (IF)
 The following features are implemented in our app, organised by screen.
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Feature | Description | Status
--- | -- | --
-Firebase Authentication | Email/password login and signup integrated with Flutter. | ✅
-Biometric Authentication | Fingerprint/FaceID verification for faster re-login. | ✅
-Startup Metrics Tracking | Automatic measurement of app load time until login screen paint. | ✅
-Supabase Integration | Storage of all startup metrics (startup_events table). | ✅
-Analytics Visualization | Report showing average startup time per day (auto-updated). | ✅
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+Firebase Authentication: Email/password login and signup integrated with Flutter. 
+Biometric Authentication: Fingerprint/FaceID verification for faster re-login. 
+
 
 ## Login/Sign Up
 >*Answers to: 1 functionality that uses at least one sensor in the phone - 1 functionality that allows user authentication*
 
 ### Android
+
+Here in Android includes new features to answer the BQ 1.1:
+Startup Metrics Tracking: Automatic measurement of app load time until login screen paint. 
+Supabase Integration: Storage of all startup metrics (startup_events table). 
+Analytics Visualization: Report showing average startup time per day (not auto-updated with reports). 
 <img width="405" height="784" alt="image" src="https://github.com/user-attachments/assets/6ca65259-3e40-4063-b1e2-1e441c5c878a" />
 <img width="377" height="792" alt="image" src="https://github.com/user-attachments/assets/3a7745d9-ce84-4d6e-b2d5-ad21c45911dc" />
 <img width="382" height="785" alt="image" src="https://github.com/user-attachments/assets/91827cc2-84ea-4d92-b72d-3760655f047e" />
