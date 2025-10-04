@@ -211,6 +211,15 @@ The Holidays feature integrates with the Nager.Date REST API to fetch official p
 **Design Pattern: Service Layer**
 
 **Architecture:**
+
+HolidaysView (SwiftUI)
+↓
+HolidayViewModel (@Published state)
+↓
+HolidayService (API Layer)
+↓
+Nager.Date API (https://date.nager.at/api/v3)
+
 **Pattern Justification:**
 - Service Layer separates API logic from UI and state management
 - ViewModel manages reactive state using SwiftUI's @Published
