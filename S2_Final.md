@@ -74,6 +74,10 @@ Here in Android includes new features to answer the BQ 1.1:
 
 - Why here: Keeps LoginViewModel/SignUpViewModel simple and vendor-agnostic.
 
+**Quality attribute tactics**
+1) Modifiability
+
+2) Performance
 ### iOS
 [PANTALLAZOS DE LA APP]
 
