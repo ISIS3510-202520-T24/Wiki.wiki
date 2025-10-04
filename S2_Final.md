@@ -69,7 +69,69 @@ The following features are implemented in our app, organised by screen.
 
 ### iOS
 [PANTALLAZOS DE LA APP]
-[EXPLICACIÓN DE FEATURES]
+
+[Add screenshots of: 1) Assignments list view, 2) Smart Planning recommendation card, 3) Multiple assignments showing]
+
+**Feature Description:**
+The Assignments feature includes intelligent workload analysis that detects scheduling conflicts and provides proactive recommendations to prevent student burnout. The system analyzes the next 7 days of assignments, identifies days with heavy workload (3+ assignments), and suggests optimal days to start work based on schedule availability.
+
+**Smart Feature: Workload Analyzer**
+
+The WorkloadAnalyzer examines assignment distribution across the upcoming week and applies the following logic:
+- Identifies "overload days" when 3 or more assignments are due
+- Identifies "light days" with minimal scheduled work (0-1 assignments)
+- Generates contextual recommendations to redistribute workload
+- Sends proactive notifications to help students plan ahead
+
+**Example Recommendation:**
+"Sunday has 4 assignments due. Wednesday looks lighter - consider starting 'Midterm' on Wednesday."
+
+**Key Functionality:**
+- Automatic 7-day workload analysis
+- Real-time detection of scheduling conflicts
+- Smart recommendations based on workload distribution
+- Proactive planning suggestions
+- Integration with notification system
+
+**Design Pattern: Strategy Pattern + Analyzer Service**
+
+**Architecture:**
+AssignmentsListView
+↓
+TaskViewModel
+↓
+WorkloadAnalyzer (Smart Logic)
+↓
+AssignmentRepository → SwiftData
+
+**Pattern Justification:**
+- **Analyzer Service** encapsulates complex workload analysis logic
+- Separates smart feature logic from data access and UI
+- Reusable across different views
+- Easy to extend with additional intelligence (ML predictions, patterns)
+- Testable independently from UI
+
+**Algorithm Logic:**
+1. Fetch all assignments for next 7 days
+2. Group assignments by due date
+3. Calculate workload score per day (count of incomplete assignments)
+4. Identify days with 3+ assignments (overload threshold)
+5. Find lightest day in the week
+6. Generate recommendation if overload detected and lighter days exist
+7. Send notification to user
+
+**Technical Implementation:**
+- Swift date calculations using Calendar API
+- Dictionary grouping for efficient day-based analysis
+- Threshold-based detection (configurable overload level)
+- Natural language recommendation generation
+- Integration with NotificationService for delivery
+
+**Smart Features Characteristics:**
+- **Context-aware**: Analyzes temporal context (weekly schedule)
+- **Proactive**: Suggests actions before problems occur
+- **Personalized**: Recommendations based on individual workload
+- **Actionable**: Provides specific suggestions with named assignments
 
 ## Today
 >*Answers to: 1 functionality that answers a type 2 BQ 
