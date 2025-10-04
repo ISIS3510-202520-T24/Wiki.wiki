@@ -40,6 +40,10 @@ The following features are implemented in our app, organised by screen.
 ## Login/Sign Up
 >*Answers to: 1 functionality that uses at least one sensor in the phone - 1 functionality that allows user authentication*
 
+### Android
+[PANTALLAZOS DE LA APP]
+
+### iOS
 [PANTALLAZOS DE LA APP]
 
 [EXPLICACIÓN DE FEATURES]
@@ -47,6 +51,10 @@ The following features are implemented in our app, organised by screen.
 ## Shared/Group
 >*Answers to: 1 functionality that is context aware*
 
+### Android
+[PANTALLAZOS DE LA APP]
+
+### iOS
 [PANTALLAZOS DE LA APP]
 
 [EXPLICACIÓN DE FEATURES]
@@ -54,6 +62,10 @@ The following features are implemented in our app, organised by screen.
 ## Today
 >*Answers to: 1 functionality that answers a type 2 BQ - 1 functionality that is considered a smart feature*
 
+### Android
+[PANTALLAZOS DE LA APP]
+
+### iOS
 [PANTALLAZOS DE LA APP]
 
 [EXPLICACIÓN DE FEATURES]
@@ -61,6 +73,10 @@ The following features are implemented in our app, organised by screen.
 ## Holidays
 >*Answers to: 1 functionality that uses external services*
 
+### Android
+[PANTALLAZOS DE LA APP]
+
+### iOS
 [PANTALLAZOS DE LA APP]
 
 [EXPLICACIÓN DE FEATURES]
