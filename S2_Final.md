@@ -98,6 +98,27 @@ The following features are implemented in our app, organised by screen.
 - Notification: Alert user of pending tasks
 - Analytics: Send daily progress events to backend via HTTP
 
+### Architecture Overview
+
+### Pattern 1: MVVM (Model-View-ViewModel)
+**Used in:** All views (TodayView, HolidaysView, AssignmentsListView)
+
+**Justification:**
+- Separates UI (View) from business logic (ViewModel) and data (Model)
+- ViewModels are testable without UI
+- SwiftUI's @Published properties enable reactive updates
+- Clean separation of concerns
+
+### Pattern 2: Repository Pattern
+**Used in:** Assignment data management
+
+**Justification:**
+- Abstracts data source (SwiftData) from ViewModels
+- ViewModel doesn't know if data comes from local DB or future API
+- Easy to mock for testing
+- Single source of truth for data operations
+- Future-proof: can add backend sync without changing ViewModels
+
 
 ## Holidays
 >*Answers to: 1 functionality that uses external services*
