@@ -63,7 +63,20 @@ Analytics Visualization | Report showing average startup time per day (auto-upda
 <img width="372" height="794" alt="image" src="https://github.com/user-attachments/assets/70e29fff-d737-4b08-8eed-ff53c030b475" />
 <img width="391" height="794" alt="image" src="https://github.com/user-attachments/assets/7ed48d79-4a31-4abc-9640-76eaaaa082bb" />
 
+**feature description and pattern**:1) Observer (via ChangeNotifier + Provider)
+- Where: LoginViewModel and SignUpViewModel extend ChangeNotifier; UI screens (LoginScreen, SignUpScreen) listen through context.watch()/Consumer.
 
+- What it does: When the view model changes (loading flag, form errors, auth result), it calls notifyListeners() and only the listening widgets rebuild.
+
+- Why here: Auth screens are highly reactive (enable/disable buttons, show errors/spinners). Observer keeps the UI in sync with minimal boilerplate.
+
+2)Facade (in AuthService)
+
+- Where: AuthService wraps the underlying Firebase Auth/FCM calls (signIn, signUp, authStateChanges).
+
+- What it does: Presents a small, app-friendly API to the view models and hides vendor-specific details, error mapping, and token handling.
+
+- Why here: Keeps LoginViewModel/SignUpViewModel simple and vendor-agnostic.
 
 ### iOS
 [PANTALLAZOS DE LA APP]
