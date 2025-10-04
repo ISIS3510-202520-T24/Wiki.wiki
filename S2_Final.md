@@ -128,5 +128,12 @@ The following features are implemented in our app, organised by screen.
 
 ### iOS
 
+<img width="348" height="715" alt="Captura de pantalla 2025-10-04 a la(s) 6 46 49 a m" src="https://github.com/user-attachments/assets/32eba5f1-af12-428e-981a-a34732ef6347" />
+
+<img width="353" height="720" alt="Captura de pantalla 2025-10-04 a la(s) 6 47 19 a m" src="https://github.com/user-attachments/assets/da526136-12d9-48a8-8ca7-c3d4f6496f7f" />
+
+<img width="353" height="720" alt="Captura de pantalla 2025-10-04 a la(s) 6 47 25 a m" src="https://github.com/user-attachments/assets/a8c188c3-0a99-4402-872e-6cf3611e965e" />
+
+
 
 
