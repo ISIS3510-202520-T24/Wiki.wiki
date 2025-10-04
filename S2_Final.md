@@ -47,9 +47,9 @@ Biometric Authentication: Fingerprint/FaceID verification for faster re-login.
 ### Android
 
 Here in Android includes new features to answer the BQ 1.1:
-Startup Metrics Tracking: Automatic measurement of app load time until login screen paint. 
-Supabase Integration: Storage of all startup metrics (startup_events table). 
-Analytics Visualization: Report showing average startup time per day (not auto-updated with reports). 
+- Startup Metrics Tracking: Automatic measurement of app load time until login screen paint. 
+- Supabase Integration: Storage of all startup metrics (startup_events table). 
+- Analytics Visualization: Report showing average startup time per day (not auto-updated with reports). 
 <img width="405" height="784" alt="image" src="https://github.com/user-attachments/assets/6ca65259-3e40-4063-b1e2-1e441c5c878a" />
 <img width="377" height="792" alt="image" src="https://github.com/user-attachments/assets/3a7745d9-ce84-4d6e-b2d5-ad21c45911dc" />
 <img width="382" height="785" alt="image" src="https://github.com/user-attachments/assets/91827cc2-84ea-4d92-b72d-3760655f047e" />
@@ -58,14 +58,15 @@ Analytics Visualization: Report showing average startup time per day (not auto-u
 <img width="372" height="794" alt="image" src="https://github.com/user-attachments/assets/70e29fff-d737-4b08-8eed-ff53c030b475" />
 <img width="391" height="794" alt="image" src="https://github.com/user-attachments/assets/7ed48d79-4a31-4abc-9640-76eaaaa082bb" />
 
-**feature description and pattern**:1) Observer (via ChangeNotifier + Provider)
+**Feature description and pattern:**
+***1) Observer (via ChangeNotifier + Provider)***
 - Where: LoginViewModel and SignUpViewModel extend ChangeNotifier; UI screens (LoginScreen, SignUpScreen) listen through context.watch()/Consumer.
 
 - What it does: When the view model changes (loading flag, form errors, auth result), it calls notifyListeners() and only the listening widgets rebuild.
 
 - Why here: Auth screens are highly reactive (enable/disable buttons, show errors/spinners). Observer keeps the UI in sync with minimal boilerplate.
 
-2)Facade (in AuthService)
+***2) Facade (in AuthService)***
 
 - Where: AuthService wraps the underlying Firebase Auth/FCM calls (signIn, signUp, authStateChanges).
 
