@@ -2,6 +2,8 @@
 The following are the BQs we decided to implement in our analytics pipeline for this sprint.
 
 ## Type 1
+*Original author*: Ángel Farfán Arcila
+*Implemented by*: Sebastián Contreras Salazar
 ### BQ 1.1
 **Question:** What is the average app loading time across iOS and Android devices, and is it within the target performance threshold of under 1 second?
 
