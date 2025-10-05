@@ -122,9 +122,23 @@ What: Uniform interface for authenticate/capabilities regardless of Android/iOS 
 Why: Prevents platform details from leaking into UI/VM; enables mocking in tests.
 
 **Quality attribute tactics**
-1) Modifiability
+***Modifiability:***
 
-2) Performance
+Layered split (UI / ViewModel / Services) and Facade/Adapter keep dependencies directed and replaceable.
+
+Auth provider or biometric vendor can change without touching UI.
+
+***Performance:***
+
+Observer prevents full rebuilds; only watching widgets update.
+
+TTFP measured in memory (Stopwatch) and sent async; one event per cold start.
+
+***Security:***
+
+Credentials for quick login live in Keystore/Keychain via SecureStore; no plain text.
+
+Biometric is opt-in and requires a secure screen lock.
 ### iOS
 [PANTALLAZOS DE LA APP]
 
