@@ -128,6 +128,51 @@ Here in Android includes new features to answer the BQ 1.1:
 <img width="294" height="650" alt="image" src="https://github.com/user-attachments/assets/e81f9076-9d8a-41a8-b9d7-6839fa40fca1" />
 
 **Feature description and pattern:**
+***Feature: Authentication, Registration & Supabase Startup Metrics***
+****What we built****
+
+- Email/Password Authentication (sign-in + sign-out).
+
+- User Registration (sign-up) with email verification flow.
+
+- Biometric Quick Login (opt-in, device-secure): dedicated “Sign in with biometrics” button and a replace-prompt when you log in with a different account.
+
+- Startup Performance Telemetry (TTFP): time from app launch to first paint of the Login screen, persisted to Supabase for analysis.
+
+****Why we built it****
+
+- Provide a secure, low-friction entry to the app (biometrics + remembered account).
+
+- Keep the UI responsive and simple (ViewModel + Services separation).
+
+- Track startup performance in the wild to catch regressions and monitor improvements with SQL, charts, and day-over-day aggregates.
+
+****How it works (high-level)****
+- Authentication & Registration
+
+- Login
+
+- LoginScreen validates fields and calls LoginViewModel.loginWithEmailPassword → AuthService.signIn.
+
+- On success, if the email is verified: If biometrics is off, the app offers enabling quick login. If biometrics is on and stored email ≠ current email, the app prompts “Replace quick-login account?” and updates the secure store only if confirmed.
+
+- Navigate to /today.
+
+- Sign-up
+
+- SignUpScreen calls SignUpViewModel.signUpWithEmailPassword → AuthService.signUp.
+
+- Sends a verification email and guides the user to verify before proceeding.
+
+- The login flow handles the “unverified” state cleanly (resend link, message).
+
+****Biometric Quick Login (button)**
+
+- Tapping “Sign in with biometrics” calls BiometricService.authenticate().
+
+- On success, we fetch encrypted (email, password) from SecureStore and call the same login path.
+
+- Requires device secure lock (PIN/Pattern/Biometric) and user opt-in.
 ***Design Patterns (feature + rationale)***
 
 ****Observer (ChangeNotifier + Provider)****
