@@ -104,6 +104,38 @@ The Android deployment architecture emphasizes:
 - **Multi-Cloud Strategy**: Firebase handles core app functionality while Supabase specifically manages performance analytics, allowing specialized optimization for different concerns.  
 - **Security-First Approach**: All external communications use HTTPS, local data is encrypted through Android Keystore, and biometric authentication provides additional security layers.
 
+## Android Architecture Design
+
+### 1. IOS Component Architecture
+
+**Diagram**  
+![componentes ios _ Mermaid Chart-2025-10-05-025827](<img width="3840" height="2977" alt="componentes" src="https://github.com/user-attachments/assets/18a14f79-74c8-4c96-9d65-3d2e6aa700ea" />)
+
+
+#### Rationale
+The Android component architecture implements the MVVM (Model-View-ViewModel) pattern with the following design decisions:
+
+- **Presentation Layer Separation**: UI components are isolated from business logic, enabling easy testing and maintenance. Each screen has a dedicated widget that handles only UI rendering and user interactions.  
+- **ViewModel Pattern**: ViewModels act as intermediaries between UI and services, managing state and business logic. This approach follows Android's recommended architecture patterns and ensures lifecycle-aware data handling.  
+- **Service Layer Abstraction**: Services encapsulate external dependencies and platform-specific implementations. The `BiometricService` specifically uses Android's `BiometricManager` API for native fingerprint and face recognition.  
+- **Android-Specific Integrations**: Direct integration with Android Keystore for secure credential storage and Android Notification system for push notifications, ensuring optimal security and user experience.  
+
+---
+
+### 2. IOS Deployment Architecture
+
+**Diagram**
+![despliegue ios _ Mermaid Chart-2025-10-05-025832](<img width="3840" height="3324" alt="despliegue" src="https://github.com/user-attachments/assets/2760b31f-a337-49f5-a6d5-21d8b23aa7f1" />)
+
+
+#### Rationale
+The IOS deployment architecture emphasizes:
+
+- **Google Play Distribution**: Uses Android App Bundle (AAB) format for optimized app delivery, reducing download size through dynamic delivery and asset optimization.  
+- **Native Android Integration**: Leverages Android's hardware security module through Keystore for cryptographic operations and `BiometricManager` for secure authentication, ensuring enterprise-grade security.  
+- **Flutter Runtime Optimization**: The Flutter engine provides high-performance rendering through Skia while maintaining native Android integration via JNI (Java Native Interface) calls.  
+- **Multi-Cloud Strategy**: Firebase handles core app functionality while Supabase specifically manages performance analytics, allowing specialized optimization for different concerns.  
+- **Security-First Approach**: All external communications use HTTPS, local data is encrypted through Android Keystore, and biometric authentication provides additional security layers.
 
 # Implemented Features (IF)
 The following features are implemented in our app, organised by screen.
