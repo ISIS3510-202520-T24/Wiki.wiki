@@ -139,6 +139,15 @@ TTFP measured in memory (Stopwatch) and sent async; one event per cold start.
 Credentials for quick login live in Keystore/Keychain via SecureStore; no plain text.
 
 Biometric is opt-in and requires a secure screen lock.
+
+flowchart LR
+  A[Flutter app\n(Login first frame)] -->|Stopwatch.stop() + payload| B[StartupMetricsService]
+  B -->|clamp/sanitize + retry| C[Supabase REST (PostgREST)]
+  C --> D[(Postgres: public.startup_events)]
+  D -->|RLS policies| E[Authorized insert by anon key]
+  D --> F[SQL editor / charts\n(avg per day, counts)]
+  B -->|build_type, app_version, platform| D
+
 ### iOS
 [PANTALLAZOS DE LA APP]
 
