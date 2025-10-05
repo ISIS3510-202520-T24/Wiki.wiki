@@ -166,7 +166,7 @@ Here in Android includes new features to answer the BQ 1.1:
 
 - The login flow handles the “unverified” state cleanly (resend link, message).
 
-****Biometric Quick Login (button)**
+****Biometric Quick Login (button)****
 
 - Tapping “Sign in with biometrics” calls BiometricService.authenticate().
 
