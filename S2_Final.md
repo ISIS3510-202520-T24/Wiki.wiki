@@ -47,7 +47,9 @@ The following are the BQs we decided to implement in our analytics pipeline for 
 **Rationale:** With the information gathered by this question, the system can remind the student to keep their grades and tasks up to date if too many days have passed without an update. It improves user experience by presenting direct and personalised feedback that encourages the student to maintain consistent tracking of their academic progress, avoiding the risk of forgetting pending tasks or grades.
 
 
-# Analytics Pipeline (AP)
+<details>
+<summary><h1> Analytics Pipeline (AP) </h1></summary>
+<be>
 
 ![APipeline](https://github.com/user-attachments/assets/f8d8e618-4016-4703-b889-4a08ba401186)
 
@@ -66,7 +68,10 @@ A streaming job (Dataflow/Apache Beam) cleans and types incoming events, enriche
 ### Presentation layer.
 Insights are delivered where they matter. Product and academic stakeholders use dashboards (Looker Studio or Supabase Studio) for time-series trends and cohort comparisons. Students see in-app cards (SwiftUI) such as “Days since last progress,” color-coded with actionable tips. When thresholds are breached (e.g., ≥7 days of inactivity or workload spikes), notifications are sent via FCM or email. For broader distribution, simple web reports can be generated from the same curated tables, ensuring a single source of truth.
 
-# Architectural Design (AD)
+
+<details>
+<summary><h1> Architectural Design (AD) </h1></summary>
+<be>
 
 ## Overview
 This document presents the architectural design for the AceUp mobile application, implementing a cross-platform solution using Flutter. The architecture follows clean architecture principles with platform-specific adaptations for Android and iOS, ensuring optimal performance and native integration while maintaining code reusability.
@@ -104,7 +109,7 @@ The Android deployment architecture emphasizes:
 - **Multi-Cloud Strategy**: Firebase handles core app functionality while Supabase specifically manages performance analytics, allowing specialized optimization for different concerns.  
 - **Security-First Approach**: All external communications use HTTPS, local data is encrypted through Android Keystore, and biometric authentication provides additional security layers.
 
-## Android Architecture Design
+## IOS Architecture Design
 
 ### 1. IOS Component Architecture
 
@@ -113,12 +118,38 @@ The Android deployment architecture emphasizes:
 
 
 #### Rationale
-The Android component architecture implements the MVVM (Model-View-ViewModel) pattern with the following design decisions:
+The iOS component architecture implements the MVVM (Model–View–ViewModel) pattern with the following design decisions:
 
-- **Presentation Layer Separation**: UI components are isolated from business logic, enabling easy testing and maintenance. Each screen has a dedicated widget that handles only UI rendering and user interactions.  
-- **ViewModel Pattern**: ViewModels act as intermediaries between UI and services, managing state and business logic. This approach follows Android's recommended architecture patterns and ensures lifecycle-aware data handling.  
-- **Service Layer Abstraction**: Services encapsulate external dependencies and platform-specific implementations. The `BiometricService` specifically uses Android's `BiometricManager` API for native fingerprint and face recognition.  
-- **Android-Specific Integrations**: Direct integration with Android Keystore for secure credential storage and Android Notification system for push notifications, ensuring optimal security and user experience.  
+- **Presentation Layer Separation (SwiftUI):**
+The UI layer is built entirely with SwiftUI, where each screen (HolidaysView, LoginView, SignUpView, etc.) focuses solely on rendering and user interactions. Views bind to their corresponding ViewModel instances using @StateObject or @ObservedObject, ensuring a clean separation between presentation and logic.
+
+- **ViewModel Layer (Logic and State Management):**
+ViewModels (LoginViewModel, SignUpViewModel, HolidayViewModel, etc.) serve as the bridge between the UI and business logic. They manage state, handle asynchronous operations, and communicate with services through structured, lifecycle-safe methods using async/await or Combine publishers.
+
+- **Service Layer Abstraction:**
+The Service layer provides isolated access to external systems and platform APIs. Components such as AuthService, KeychainService, BiometricService, HolidayService, and SharedCalendarService act as facades, encapsulating Firebase operations, REST calls, or secure storage logic. This ensures the app remains modular, testable, and independent of specific SDK implementations.
+
+- **Data Models (Domain Layer):**
+Entities like AppUser, SharedCalendar, Holiday, and Country are defined as lightweight Swift data models that represent Firestore documents or REST responses. They are decoupled from framework types, enabling clear data transformations and serialization without tight coupling to Firebase or iOS APIs.
+
+- **iOS-Specific Integrations:**
+
+-Biometric Authentication: Managed via BiometricService, which uses LAContext from the LocalAuthentication framework to support Face ID and Touch ID securely.
+
+-Secure Storage: Handled by KeychainService using Apple’s Keychain and Secure Enclave to protect credentials and session tokens.
+
+-Networking: Conducted through URLSession with full App Transport Security (ATS) compliance, ensuring encrypted HTTPS communication.
+
+-Cloud Connectivity: Firebase modules (Auth, Firestore, Storage) handle authentication, data persistence, and media storage, while external APIs like Nager.Date provide complementary holiday data.
+
+- **Dependency Injection and Testability:**
+ViewModels receive service instances via dependency injection, promoting loose coupling and simplifying unit testing. Mock implementations can easily replace Firebase or network services for offline and CI testing.
+
+- **Consistency and Error Handling:**
+All services translate SDK and network errors into unified domain-level error types, which ViewModels convert into user-friendly states (loading, success, error). This guarantees predictable and consistent behavior across all screens.
+
+- **Maintainability and Scalability:**
+The modular structure enables new features (e.g., new screens, APIs, or services) to be added without altering existing components. The architecture supports continuous growth, higher test coverage, and long-term maintainability of the codebase.
 
 ---
 
@@ -129,15 +160,47 @@ The Android component architecture implements the MVVM (Model-View-ViewModel) pa
 
 
 #### Rationale
-The IOS deployment architecture emphasizes:
+The iOS deployment architecture emphasizes:
 
-- **Google Play Distribution**: Uses Android App Bundle (AAB) format for optimized app delivery, reducing download size through dynamic delivery and asset optimization.  
-- **Native Android Integration**: Leverages Android's hardware security module through Keystore for cryptographic operations and `BiometricManager` for secure authentication, ensuring enterprise-grade security.  
-- **Flutter Runtime Optimization**: The Flutter engine provides high-performance rendering through Skia while maintaining native Android integration via JNI (Java Native Interface) calls.  
-- **Multi-Cloud Strategy**: Firebase handles core app functionality while Supabase specifically manages performance analytics, allowing specialized optimization for different concerns.  
-- **Security-First Approach**: All external communications use HTTPS, local data is encrypted through Android Keystore, and biometric authentication provides additional security layers.
+- **App Store Distribution:**
+The app is deployed via App Store Connect using the iOS Distribution certificate and provisioning profiles. Apple’s App Thinning (slicing and on-demand resources) ensures optimized delivery for each device configuration, reducing download size and improving installation performance.
 
-# Implemented Features (IF)
+- **Native iOS Integration:**
+The app leverages Apple’s Secure Enclave and Keychain Services for sensitive data storage, and LocalAuthentication for biometric verification (Face ID and Touch ID). These hardware-backed security mechanisms guarantee that credentials and biometric data never leave the device, aligning with Apple’s privacy-first standards.
+
+- **SwiftUI Runtime Optimization:**
+Built natively with SwiftUI and accelerated by Metal, the runtime delivers high frame-rate rendering and energy efficiency. The use of reactive state management (@StateObject, @Published, Combine) minimizes unnecessary re-renders, ensuring smooth user experiences and predictable UI updates.
+
+- **Cloud and External Integrations:**
+Core backend operations are powered by Google Firebase Cloud, including:
+
+-Firestore Database for real-time data synchronization.
+
+-Firebase Auth for secure user authentication.
+
+-Cloud Functions for backend automation.
+
+-Firebase Storage for managing files and media.
+External APIs such as Nager.Date provide supplemental data (holiday information) via HTTPS/REST requests, ensuring modular and scalable integrations.
+
+- **Security-First Architecture:**
+All communications between the iOS app, Firebase, and external APIs use ATS-enforced HTTPS/TLS. Tokens and keys are securely stored in the Keychain with restricted accessibility (kSecAttrAccessibleWhenUnlockedThisDeviceOnly). Face/Touch ID provides an extra authentication layer for protected areas of the app.
+
+- **Performance and Reliability:**
+Real-time updates use WebSockets for efficient data flow with Firebase. Background synchronization and caching mechanisms reduce redundant network calls, ensuring consistent performance even under limited connectivity.
+
+- **Privacy and Compliance:**
+The design adheres to Apple’s App Store Privacy Guidelines. Sensitive data remains encrypted at rest and in transit, with minimal personal data collection. All analytics and crash reporting respect user consent and transparency requirements.
+
+- **Continuous Delivery and Maintenance:**
+Deployment pipelines through Xcode Cloud or CI/CD workflows ensure signed, validated builds are automatically distributed to TestFlight for QA testing before release. This streamlines version control, code signing, and production rollout, maintaining a stable deployment lifecycle.
+
+
+<details>
+<summary><h1> Implemented Features (IF) </h1></summary>
+<be>
+
+
 The following features are implemented in our app, organised by screen.
 
 Firebase Authentication: Email/password login and signup integrated with Flutter. 
