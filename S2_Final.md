@@ -46,10 +46,22 @@ The following are the BQs we decided to implement in our analytics pipeline for 
 
 # Analytics Pipeline (AP)
 
-[IMAGEN]
+![APipeline](https://github.com/user-attachments/assets/f8d8e618-4016-4703-b889-4a08ba401186)
 
-[DESCRIPCIÓN]
+### Source layer.
+Data originates from the AceUP iOS app (events like assignment_completed, grade_recorded, login_success, and timing markers such as *_started/*_completed), the operational Firestore database (users, courses, assignments, grades), external APIs used for enrichment (e.g., calendars/holidays), and periodic backfills via CSV. For the web login page, Supabase captures front-end performance signals such as Time to First Paint. All user identifiers are pseudonymized into a userKey before leaving the client so that personally identifiable information is not propagated into the analytics store.
 
+### Ingestion layer.
+Events from the app are sent over HTTPS to a lightweight collector (Cloud Functions or Cloud Run). The collector performs basic schema checks, attaches metadata (app version, platform, timezone), and writes raw payloads. Changes in Firestore are mirrored through change triggers so that relevant deltas (e.g., an updated grade) reach analytics without coupling the OLTP path to reporting. Batch files arrive via SFTP or Cloud Storage and are queued for processing. Supabase data is exposed over its SDK/PostgREST and pulled through the same HTTPS path to keep a uniform contract.
+
+### Storage layer.
+The pipeline stores unmodified records in a “bronze” area as JSON/Parquet to preserve full fidelity and enable reprocessing. Curated “silver” tables model the domain in SQL: event facts, grade facts, and dimensions for users, courses, assignments, and calendars. Tables are partitioned by event date and clustered by keys like event and userKey for cost-efficient querying. Retention policies keep raw data for auditability while curated data is retained longer for trend analysis, and access is scoped by least privilege.
+
+### Processing layer.
+A streaming job (Dataflow/Apache Beam) cleans and types incoming events, enriches them with dimensions, and loads the curated tables with near-real-time freshness. Batch transformations run in SQL (and can be managed with dbt) to produce analytics marts and KPIs: weighted GPA by term, feature co-adoption (e.g., Grade Tracking vs. Task/Subtask), syllabus-import latency versus the ≤12-second target, and counts of tasks/exams completed versus pending for a given day. Small operational calculations are exposed as Cloud Function endpoints—for example, daysSinceLastProgress?userKey=… reads the per-user summary and returns the number of days since the last assignment_completed or grade_recorded.
+
+### Presentation layer.
+Insights are delivered where they matter. Product and academic stakeholders use dashboards (Looker Studio or Supabase Studio) for time-series trends and cohort comparisons. Students see in-app cards (SwiftUI) such as “Days since last progress,” color-coded with actionable tips. When thresholds are breached (e.g., ≥7 days of inactivity or workload spikes), notifications are sent via FCM or email. For broader distribution, simple web reports can be generated from the same curated tables, ensuring a single source of truth.
 
 # Architectural Design (AD)
 
