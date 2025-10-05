@@ -325,10 +325,6 @@ Credentials for quick login live in Keystore/Keychain via SecureStore; no plain 
 
 Biometric is opt-in and requires a secure screen lock.
 
-### iOS
-[PANTALLAZOS DE LA APP]
-
-[EXPLICACIÓN DE FEATURES]
 
 ## Shared/Group
 >*Answers to: 1 functionality that is context aware*
@@ -413,21 +409,11 @@ Benefits:
 - Consistent API across different platforms
 - Easy platform-specific optimizations
 
-### iOS
-[PANTALLAZOS DE LA APP]
-
-[EXPLICACIÓN DE FEATURES]
-
 
 ## Assignments
 
 >*Answers to: 1 functionality that is considered a smart feature*
 
-### Android
-[PANTALLAZOS DE LA APP]
-
-### iOS
-[PANTALLAZOS DE LA APP]
 
 [Add screenshots of: 1) Assignments list view, 2) Smart Planning recommendation card, 3) Multiple assignments showing]
 
