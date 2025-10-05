@@ -93,6 +93,7 @@ Here in Android includes new features to answer the BQ 1.1:
 <img width="396" height="781" alt="image" src="https://github.com/user-attachments/assets/5f57ddf3-1fc3-48b0-951d-8755bed4d821" />
 <img width="372" height="794" alt="image" src="https://github.com/user-attachments/assets/70e29fff-d737-4b08-8eed-ff53c030b475" />
 <img width="391" height="794" alt="image" src="https://github.com/user-attachments/assets/7ed48d79-4a31-4abc-9640-76eaaaa082bb" />
+<img width="294" height="650" alt="image" src="https://github.com/user-attachments/assets/e81f9076-9d8a-41a8-b9d7-6839fa40fca1" />
 
 **Feature description and pattern:**
 ***Design Patterns (feature + rationale)***
