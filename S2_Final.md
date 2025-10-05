@@ -494,4 +494,9 @@ The Holidays feature integrates with the Nager.Date REST API to fetch official p
 - Free tier with no rate limits
 
 
+### Ethic Video
+
+https://www.canva.com/design/DAG047I4w-Y/WakB3HuKpXmVrSESHaOq2w/edit?utm_content=DAG047I4w-Y&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton 
+
+
 
