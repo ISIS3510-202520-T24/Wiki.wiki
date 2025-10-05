@@ -415,7 +415,6 @@ Benefits:
 >*Answers to: 1 functionality that is considered a smart feature*
 
 
-[Add screenshots of: 1) Assignments list view, 2) Smart Planning recommendation card, 3) Multiple assignments showing]
 
 **Feature Description:**
 The Assignments feature includes intelligent workload analysis that detects scheduling conflicts and provides proactive recommendations to prevent student burnout. The system analyzes the next 7 days of assignments, identifies days with heavy workload (3+ assignments), and suggests optimal days to start work based on schedule availability.
@@ -481,11 +480,6 @@ AssignmentRepository → SwiftData
 ## Today
 >*Answers to: 1 functionality that answers a type 2 BQ 
 
-### Android
-[PANTALLAZOS DE LA APP]
-
-### iOS
-[PANTALLAZOS DE LA APP]
 
 ### Type 2 Question
 **Question:** "How many of today's tasks and exams has the student completed, and how many remain pending?"
@@ -530,10 +524,6 @@ AssignmentRepository → SwiftData
 ## Holidays
 >*Answers to: 1 functionality that uses external services*
 
-### Android
-[PANTALLAZOS DE LA APP]
-
-### iOS
 
 <img width="348" height="715" alt="Captura de pantalla 2025-10-04 a la(s) 6 46 49 a m" src="https://github.com/user-attachments/assets/32eba5f1-af12-428e-981a-a34732ef6347" />
 
