@@ -233,7 +233,81 @@ Biometric is opt-in and requires a secure screen lock.
 >*Answers to: 1 functionality that is context aware*
 
 ### Android
-[PANTALLAZOS DE LA APP]
+![noticapture](https://github.com/user-attachments/assets/5367c936-6e0b-4880-9187-80be390b0b75)
+
+Feature Description
+This feature enables automatic notifications to all members of a shared calendar group when a participant's schedule changes from "busy" to "free" status. The system monitors user events (exams, classes, assignments) and triggers notifications when these events end, allowing team members to coordinate activities in real-time.
+
+Notification System Implementation
+Core Notification Logic
+The notification system operates through Firebase Cloud Functions that monitor user event changes:
+<img width="751" height="170" alt="image" src="https://github.com/user-attachments/assets/9c78b594-297d-42d4-8d85-4ff38edf4098" />
+
+Event Monitoring
+- Real-time tracking: System monitors all user events (classes, exams, assignments)
+- Status detection: Automatically detects when events end and users become available
+- Group context: Only notifies members of the same shared calendar group
+
+Notification Delivery
+- Firebase Cloud Messaging: Delivers push notifications to group members
+- Real-time updates: Immediate notification when someone becomes available
+- Contextual information: Includes details about what event ended and who is now free
+- Design Patterns Implemented
+
+1. MVVM (Model-View-ViewModel) Pattern
+Shared Screen & Group Detail Screen
+
+- Models: GroupModel, EventModel, UserModel handle data structure
+- ViewModels: SharedViewModel, GroupDetailViewModel manage business logic
+- Views: SharedScreen, GroupDetailScreen handle UI presentation
+
+Benefits:
+
+- Clear separation of concerns
+- Testable business logic
+- Reactive UI updates
+
+2. Observer Pattern
+Implementation: Provider package for state management
+<img width="742" height="142" alt="image" src="https://github.com/user-attachments/assets/d65bb4a3-2632-448e-b175-58a637bf3b94" />
+
+Benefits:
+
+- Automatic UI updates when data changes
+- Efficient re-rendering of only affected widgets
+- Real-time notification display
+
+3. Repository Pattern
+Service Layer: GroupService, NotificationService, AuthBridgeService
+<img width="650" height="143" alt="image" src="https://github.com/user-attachments/assets/35d0f09f-3087-4bfa-bce1-660a37e36df7" />
+
+Benefits:
+
+- Abstraction of data sources
+- Easy testing with mock implementations
+- Centralized data access logic
+
+4. Factory Pattern
+
+Event Type Handling: Different event types (exam, class, assignment) with specific configurations
+<img width="667" height="212" alt="image" src="https://github.com/user-attachments/assets/3bded8bd-b45f-402a-8e5d-8ec8ed72af0f" />
+
+Benefits:
+
+- Consistent event styling
+- Easy addition of new event types
+- Centralized configuration management
+
+5. Strategy Pattern
+
+Platform-Specific Services: Different notification strategies for Android/iOS
+<img width="602" height="140" alt="image" src="https://github.com/user-attachments/assets/d4bbac4b-1e6e-4aa1-8bb3-34969659c5fd" />
+
+Benefits:
+
+- Platform adaptation without code duplication
+- Consistent API across different platforms
+- Easy platform-specific optimizations
 
 ### iOS
 [PANTALLAZOS DE LA APP]
