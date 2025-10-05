@@ -239,7 +239,9 @@ Feature Description
 This feature enables automatic notifications to all members of a shared calendar group when a participant's schedule changes from "busy" to "free" status. The system monitors user events (exams, classes, assignments) and triggers notifications when these events end, allowing team members to coordinate activities in real-time.
 
 Notification System Implementation
+
 Core Notification Logic
+
 The notification system operates through Firebase Cloud Functions that monitor user event changes:
 <img width="751" height="170" alt="image" src="https://github.com/user-attachments/assets/9c78b594-297d-42d4-8d85-4ff38edf4098" />
 
@@ -252,7 +254,8 @@ Notification Delivery
 - Firebase Cloud Messaging: Delivers push notifications to group members
 - Real-time updates: Immediate notification when someone becomes available
 - Contextual information: Includes details about what event ended and who is now free
-- Design Patterns Implemented
+
+Design Patterns Implemented
 
 1. MVVM (Model-View-ViewModel) Pattern
 Shared Screen & Group Detail Screen
