@@ -1,4 +1,7 @@
-# Business Questions (BQs)
+<details>
+<summary><h1> Business Questions (BQs) </h1></summary>
+<be>
+
 The following are the BQs we decided to implement in our analytics pipeline for this sprint.
 
 ## Type 1
