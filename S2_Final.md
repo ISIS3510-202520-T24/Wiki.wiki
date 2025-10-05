@@ -128,8 +128,12 @@ Here in Android includes new features to answer the BQ 1.1:
 <img width="294" height="650" alt="image" src="https://github.com/user-attachments/assets/e81f9076-9d8a-41a8-b9d7-6839fa40fca1" />
 
 **Feature description and pattern:**
-***Feature: Authentication, Registration & Supabase Startup Metrics***
-****What we built****
+
+
+- ***Feature: Authentication, Registration & Supabase Startup Metrics***
+
+
+- ****What we built****
 
 - Email/Password Authentication (sign-in + sign-out).
 
@@ -172,10 +176,10 @@ Here in Android includes new features to answer the BQ 1.1:
 
 - On success, we fetch encrypted (email, password) from SecureStore and call the same login path.
 
-- Requires device secure lock (PIN/Pattern/Biometric) and user opt-in.
+- Requires device secure lock (PIN/Pattern/Biometric) and user opt-in..
 
 
-***Design Patterns (feature + rationale)***
+**Design Patterns (feature + rationale)**
 
 ****Observer (ChangeNotifier + Provider)****
 
