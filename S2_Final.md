@@ -79,7 +79,7 @@ Biometric Authentication: Fingerprint/FaceID verification for faster re-login.
 
 ## Login/Sign Up
 >*Answers to: 1 functionality that uses at least one sensor in the phone - 1 functionality that allows user authentication*
-
+***Scope***: This view covers the parts we changed/implemented in this sprint: Authentication: email/password login & signup, optional biometric quick login with replace-prompt when switching accounts. Startup performance telemetry (TTFP): measure “time-to-first-paint of the Login screen” and persist it to Supabase. Out of scope: business features unrelated to sign-in or metrics.
 ### Android
 
 Here in Android includes new features to answer the BQ 1.1:
@@ -95,20 +95,31 @@ Here in Android includes new features to answer the BQ 1.1:
 <img width="391" height="794" alt="image" src="https://github.com/user-attachments/assets/7ed48d79-4a31-4abc-9640-76eaaaa082bb" />
 
 **Feature description and pattern:**
-***1) Observer (via ChangeNotifier + Provider)***
-- Where: LoginViewModel and SignUpViewModel extend ChangeNotifier; UI screens (LoginScreen, SignUpScreen) listen through context.watch()/Consumer.
+***Design Patterns (feature + rationale)***
 
-- What it does: When the view model changes (loading flag, form errors, auth result), it calls notifyListeners() and only the listening widgets rebuild.
+****Observer (ChangeNotifier + Provider)****
 
-- Why here: Auth screens are highly reactive (enable/disable buttons, show errors/spinners). Observer keeps the UI in sync with minimal boilerplate.
+Where: LoginViewModel, SignUpViewModel; screens use context.watch() / Consumer.
 
-***2) Facade (in AuthService)***
+What: Notifies the UI on state changes (loading, validation, auth result) to rebuild only what’s needed.
 
-- Where: AuthService wraps the underlying Firebase Auth/FCM calls (signIn, signUp, authStateChanges).
+Why: Auth screens are highly reactive; Observer gives minimal boilerplate and fine-grained rebuilds.
 
-- What it does: Presents a small, app-friendly API to the view models and hides vendor-specific details, error mapping, and token handling.
+****Facade (AuthService)****
 
-- Why here: Keeps LoginViewModel/SignUpViewModel simple and vendor-agnostic.
+Where: AuthService wraps Firebase Auth (signIn, signUp, authStateChanges, sendEmailVerification, etc.).
+
+What: Provides a small, app-friendly interface and maps vendor errors to app-level messages.
+
+Why: Keeps the ViewModels vendor-agnostic and easy to test/replace.
+
+****Adapter (BiometricService)****
+
+Where: Thin wrapper around local_auth with consistent error handling.
+
+What: Uniform interface for authenticate/capabilities regardless of Android/iOS differences.
+
+Why: Prevents platform details from leaking into UI/VM; enables mocking in tests.
 
 **Quality attribute tactics**
 1) Modifiability
