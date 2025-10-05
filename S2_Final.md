@@ -173,6 +173,8 @@ Here in Android includes new features to answer the BQ 1.1:
 - On success, we fetch encrypted (email, password) from SecureStore and call the same login path.
 
 - Requires device secure lock (PIN/Pattern/Biometric) and user opt-in.
+
+
 ***Design Patterns (feature + rationale)***
 
 ****Observer (ChangeNotifier + Provider)****
