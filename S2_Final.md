@@ -46,6 +46,7 @@ The following are the BQs we decided to implement in our analytics pipeline for 
 
 **Rationale:** With the information gathered by this question, the system can remind the student to keep their grades and tasks up to date if too many days have passed without an update. It improves user experience by presenting direct and personalised feedback that encourages the student to maintain consistent tracking of their academic progress, avoiding the risk of forgetting pending tasks or grades.
 
+</details>
 
 <details>
 <summary><h1> Analytics Pipeline (AP) </h1></summary>
@@ -68,6 +69,7 @@ A streaming job (Dataflow/Apache Beam) cleans and types incoming events, enriche
 ### Presentation layer.
 Insights are delivered where they matter. Product and academic stakeholders use dashboards (Looker Studio or Supabase Studio) for time-series trends and cohort comparisons. Students see in-app cards (SwiftUI) such as “Days since last progress,” color-coded with actionable tips. When thresholds are breached (e.g., ≥7 days of inactivity or workload spikes), notifications are sent via FCM or email. For broader distribution, simple web reports can be generated from the same curated tables, ensuring a single source of truth.
 
+</details>
 
 <details>
 <summary><h1> Architectural Design (AD) </h1></summary>
@@ -195,6 +197,7 @@ The design adheres to Apple’s App Store Privacy Guidelines. Sensitive data rem
 - **Continuous Delivery and Maintenance:**
 Deployment pipelines through Xcode Cloud or CI/CD workflows ensure signed, validated builds are automatically distributed to TestFlight for QA testing before release. This streamlines version control, code signing, and production rollout, maintaining a stable deployment lifecycle.
 
+</details>
 
 <details>
 <summary><h1> Implemented Features (IF) </h1></summary>
@@ -591,10 +594,14 @@ The Holidays feature integrates with the Nager.Date REST API to fetch official p
 - Returns JSON array of holiday objects
 - Free tier with no rate limits
 
+</details>
 
-### Ethic Video
+<details>
+<summary><h1> Ethic Video </h1></summary>
+<be>
 
 [Video Link](https://www.canva.com/design/DAG047I4w-Y/WakB3HuKpXmVrSESHaOq2w/edit?utm_content=DAG047I4w-Y&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
+</details>
 
 
