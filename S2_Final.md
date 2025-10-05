@@ -7,28 +7,39 @@ The following are the BQs we decided to implement in our analytics pipeline for 
 
 **Rationale:** Measuring the loading time helps ensure a smooth user experience, as delays in starting the app can negatively affect engagement and retention. This question focuses on performance metrics that are internally monitored by the development team to detect bottlenecks and maintain optimal performance.
 
-### BQ [NÚMERO]
-**Question:** [PREGUNTA]
-
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
 
 ## Type 2
 
 ### BQ 2.1
+*Author: Fabrizio Corzo*
+
+**Question:** For a student, what is the next assignment or exam in their calendar that carries the highest weight toward their final grade and is still marked as "Pending"?
+
+**Rationale:** This question identifies the single most impactful pending academic event for a user based on their own data (deadlines and grade weights). Its purpose is to provide the necessary input for the application to generate proactive, highly personalised, and context-aware reminders, directly addressing the user's need for guided prioritisation and stress reduction.
 
 
-### BQ 2.2 
+### BQ 2.2
+*Author: Ana M. Sánchez*
+
+**Question:** How many of today’s tasks and exams has the student completed, and how many remain pending?
+
+**Rationale:** The purpose of this question is to provide the student with a direct answer during their daily interaction with the app. Instead of only showing a generic list of pending tasks, the app can deliver a status notification of their improvement during the day. This motivates the student to finish remaining activities, creates a sense of progress, and strengthens the feedback loop. 
 
 
 ### BQ 2.3
+*Author: Laura Arias*
+
 **Question:** Which changes to a user’s schedule with shared calendars affect their time-slot availability?
 
 **Rationale:** With the information gathered by this question, the system can notify the people with whom the user has shared their calendar that shared availability has changed. This ensures collaborators are made aware of changes as soon as possible, improving coordination and the overall user experience.
 
-### BQ 2.4
-**Question:** [PREGUNTA]
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+### BQ 2.4
+*Author: Julian Parra*
+
+**Question:** How many days have passed since the student last updated their grades or marked an assignment as completed?
+
+**Rationale:** With the information gathered by this question, the system can remind the student to keep their grades and tasks up to date if too many days have passed without an update. It improves user experience by presenting direct and personalised feedback that encourages the student to maintain consistent tracking of their academic progress, avoiding the risk of forgetting pending tasks or grades.
 
 
 # Analytics Pipeline (AP)
