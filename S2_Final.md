@@ -43,7 +43,7 @@ This document presents the architectural design for the AceUp mobile application
 ### 1. Android Component Architecture
 
 **Diagram**  
-![componentes android _ Mermaid Chart-2025-10-05-025316](https://github.com/user-attachments/assets/93bba63c-7ad0-4614-bf34-327a552642b2)
+![componentes android _ Mermaid Chart-2025-10-05-025827](https://github.com/user-attachments/assets/132ed276-23a2-45e6-b5f0-84fe092be062)
 
 #### Rationale
 The Android component architecture implements the MVVM (Model-View-ViewModel) pattern with the following design decisions:
@@ -58,7 +58,7 @@ The Android component architecture implements the MVVM (Model-View-ViewModel) pa
 ### 2. Android Deployment Architecture
 
 **Diagram**
-![despliegue android _ Mermaid Chart-2025-10-05-025323](https://github.com/user-attachments/assets/292bef34-977e-418c-97f9-39d87ddd7b21)
+![despliegue android _ Mermaid Chart-2025-10-05-025832](https://github.com/user-attachments/assets/d012d228-03f9-4521-984b-5d0f96c6fdf8)
 
 #### Rationale
 The Android deployment architecture emphasizes:
