@@ -13,12 +13,19 @@ The following are the BQs we decided to implement in our analytics pipeline for 
 **Rationale:** [JUSTIFICACIÓN DEL TIPO]
 
 ## Type 2
+
+### BQ 2.1
+
+
+### BQ 2.2 
+
+
 ### BQ 2.3
 **Question:** Which changes to a user’s schedule with shared calendars affect their time-slot availability?
 
 **Rationale:** With the information gathered by this question, the system can notify the people with whom the user has shared their calendar that shared availability has changed. This ensures collaborators are made aware of changes as soon as possible, improving coordination and the overall user experience.
 
-### BQ [NÚMERO]
+### BQ 2.4
 **Question:** [PREGUNTA]
 
 **Rationale:** [JUSTIFICACIÓN DEL TIPO]
