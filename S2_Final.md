@@ -109,7 +109,7 @@ The Android deployment architecture emphasizes:
 ### 1. IOS Component Architecture
 
 **Diagram**  
-![componentes ios _ Mermaid Chart-2025-10-05-025827](<img width="3840" height="2977" alt="componentes" src="https://github.com/user-attachments/assets/18a14f79-74c8-4c96-9d65-3d2e6aa700ea" />)
+![componentes ios _ Mermaid Chart-2025-10-05-025827](https://github.com/user-attachments/assets/18a14f79-74c8-4c96-9d65-3d2e6aa700ea)
 
 
 #### Rationale
@@ -125,7 +125,7 @@ The Android component architecture implements the MVVM (Model-View-ViewModel) pa
 ### 2. IOS Deployment Architecture
 
 **Diagram**
-![despliegue ios _ Mermaid Chart-2025-10-05-025832](<img width="3840" height="3324" alt="despliegue" src="https://github.com/user-attachments/assets/2760b31f-a337-49f5-a6d5-21d8b23aa7f1" />)
+![despliegue ios _ Mermaid Chart-2025-10-05-025832](https://github.com/user-attachments/assets/2760b31f-a337-49f5-a6d5-21d8b23aa7f1)
 
 
 #### Rationale
