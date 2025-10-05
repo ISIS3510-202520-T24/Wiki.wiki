@@ -32,7 +32,43 @@ The following are the BQs we decided to implement in our analytics pipeline for 
 
 
 # Architectural Design (AD)
-[You should provide a complete architecture design that shows us the Architecture design, architecture, and design patterns and tactics that you are going to use. To show these architecture design choices use as many diagrams as needed. Remember that all the artifacts should have a rationale that helps the reader understand the diagram. A diagram without rationale will not be valid]
+
+## Overview
+This document presents the architectural design for the AceUp mobile application, implementing a cross-platform solution using Flutter. The architecture follows clean architecture principles with platform-specific adaptations for Android and iOS, ensuring optimal performance and native integration while maintaining code reusability.
+
+---
+
+## Android Architecture Design
+
+### 1. Android Component Architecture
+
+**Diagram**  
+<img width="3840" height="902" alt="componentes android _ Mermaid Chart-2025-10-05-023701" src="https://github.com/user-attachments/assets/be9b6189-316f-4ad6-b54f-5cf1486d524c" />
+
+#### Rationale
+The Android component architecture implements the MVVM (Model-View-ViewModel) pattern with the following design decisions:
+
+- **Presentation Layer Separation**: UI components are isolated from business logic, enabling easy testing and maintenance. Each screen has a dedicated widget that handles only UI rendering and user interactions.  
+- **ViewModel Pattern**: ViewModels act as intermediaries between UI and services, managing state and business logic. This approach follows Android's recommended architecture patterns and ensures lifecycle-aware data handling.  
+- **Service Layer Abstraction**: Services encapsulate external dependencies and platform-specific implementations. The `BiometricService` specifically uses Android's `BiometricManager` API for native fingerprint and face recognition.  
+- **Android-Specific Integrations**: Direct integration with Android Keystore for secure credential storage and Android Notification system for push notifications, ensuring optimal security and user experience.  
+
+---
+
+### 2. Android Deployment Architecture
+
+**Diagram**
+<img width="3840" height="1611" alt="despliegue android _ Mermaid Chart-2025-10-05-023903" src="https://github.com/user-attachments/assets/acd88cc6-644a-4e39-9694-c8a2182e7fd3" />
+
+#### Rationale
+The Android deployment architecture emphasizes:
+
+- **Google Play Distribution**: Uses Android App Bundle (AAB) format for optimized app delivery, reducing download size through dynamic delivery and asset optimization.  
+- **Native Android Integration**: Leverages Android's hardware security module through Keystore for cryptographic operations and `BiometricManager` for secure authentication, ensuring enterprise-grade security.  
+- **Flutter Runtime Optimization**: The Flutter engine provides high-performance rendering through Skia while maintaining native Android integration via JNI (Java Native Interface) calls.  
+- **Multi-Cloud Strategy**: Firebase handles core app functionality while Supabase specifically manages performance analytics, allowing specialized optimization for different concerns.  
+- **Security-First Approach**: All external communications use HTTPS, local data is encrypted through Android Keystore, and biometric authentication provides additional security layers.
+
 
 # Implemented Features (IF)
 The following features are implemented in our app, organised by screen.
