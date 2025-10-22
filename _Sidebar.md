@@ -11,6 +11,7 @@
 * [MS6 Deliverable](https://github.com/ISIS3510-202520-Team-24/Wiki/wiki/S2_MS6)
 * [MS7 Deliverable](https://github.com/ISIS3510-202520-Team-24/Wiki/wiki/S2_MS7)
 * [Sprint 2 Deliverable](https://github.com/ISIS3510-202520-Team-24/Wiki/wiki/S2_Final)
+* [Sprint 2 Viva Voce](https://github.com/ISIS3510-202520-Team-24/Wiki/wiki/S2_Viva_Voce)
 
 ## Sprint 3🌲
 * [Sprint 3 Deliverable](https://github.com/ISIS3510-202520-Team-24/Wiki/wiki/S3_Final)
