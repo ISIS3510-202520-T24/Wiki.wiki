@@ -2,7 +2,7 @@
 <img walt="Analytics Pipeline" src="https://github.com/user-attachments/assets/e53715b7-e846-4353-aacd-c5c8e4e75253" />
 
 ## Source Layer
-The entirety of the data we make us off comes from AceUp itself: user inputs, interactions, etc.
+With the exception of integration with a Holidays API and the phone's Calendar app, the entirety of the data we make us off comes from AceUp itself: user inputs, interactions, etc.
 
 ## Ingestion Layer
 AceUp's data is ingested with the help of Firebase and it's available tools.
