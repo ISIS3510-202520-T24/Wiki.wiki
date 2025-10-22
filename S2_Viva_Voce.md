@@ -14,6 +14,7 @@ Firestore databases store our app's data.
 For processing the data stored in Firestore in order to present it, we make use of two tools:
 
 ### Google BigQuery
+Google tool where the analytics processing for the dashboards occurs.
 
 ### Google Cloud Functions
 Cloud Functions are implemented in relation to results from data analysis that result in notifications or in-app displays. This data analysis makes use of the information already stored in the Firestore database.
