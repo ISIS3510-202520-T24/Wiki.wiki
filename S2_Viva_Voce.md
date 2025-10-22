@@ -5,13 +5,13 @@
 With the exception of integration with a Holidays API and the phone's Calendar app, the entirety of the data we make us off comes from AceUp itself: user inputs, interactions, etc.
 
 ## Ingestion Layer
-AceUp's data is ingested with the help of Firebase and it's available tools.
+AceUp's data is ingested with the help of Firebase and its available tools.
 
 ## Storage Layer
-Firestore is the
+Firestore databases store our app's data.
 
 ## Processing Layer
-For processing the data stored in Firestore in order to present it we make use of two tools:
+For processing the data stored in Firestore in order to present it, we make use of two tools:
 
 ### Google BigQuery
 
@@ -19,7 +19,7 @@ For processing the data stored in Firestore in order to present it we make use o
 Cloud Functions are implemented in relation to results from data analysis that result in notifications or in-app displays. This data analysis makes use of the information already stored in the Firestore database.
 
 ## Presentation Layer
-As for presentation, we deliver the results of the pipeline through two distinct platforms
+As for presentation, we deliver the results of the pipeline through two distinct platforms.
 
 ### Looker Studio
 The information previously processed through BigQuery gets displayed on Looker Studio dashboards.
