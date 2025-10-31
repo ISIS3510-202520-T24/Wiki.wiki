@@ -15,7 +15,7 @@
 **Rationale:** [JUSTIFICACIÓN DEL TIPO]
 
 
-## Type [4]
+## Type 4
 
 ### BQ [NÚEMRO]
 
