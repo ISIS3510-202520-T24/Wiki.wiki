@@ -61,19 +61,9 @@
 
 </details>
 
-
-# Eventual Connectivity
-## [PANTALLA/FEATURE]
-[Estrategias]
-
-## [PANTALLA/FEATURE]
-[Estrategias]
-
-## [PANTALLA/FEATURE]
-[Estrategias]
-
-
-# Local Storage
+<details>
+<summary><h1> Eventual Connectivity </h1></summary>
+<be>
 
 ## [PANTALLA/FEATURE]
 [Estrategias]
@@ -84,8 +74,43 @@
 ## [PANTALLA/FEATURE]
 [Estrategias]
 
+</details>
 
-# Multi-Threading
+<details>
+<summary><h1> Local Storage </h1></summary>
+<be>
+
+## [PANTALLA/FEATURE]
+[Estrategias]
+
+## [PANTALLA/FEATURE]
+[Estrategias]
+
+## [PANTALLA/FEATURE]
+[Estrategias]
+
+</details>
+
+
+<details>
+<summary><h1> Multi-Threading </h1></summary>
+<be>
+
+## [PANTALLA/FEATURE]
+[Estrategias]
+
+## [PANTALLA/FEATURE]
+[Estrategias]
+
+## [PANTALLA/FEATURE]
+[Estrategias]
+
+</details>
+
+
+<details>
+<summary><h1> Caching </h1></summary>
+<be>
 
 ## [PANTALLA/FEATURE]
 [Estrategias]
@@ -97,17 +122,10 @@
 [Estrategias]
 
 
-# Caching
-
-## [PANTALLA/FEATURE]
-[Estrategias]
-
-## [PANTALLA/FEATURE]
-[Estrategias]
-
-## [PANTALLA/FEATURE]
-[Estrategias]
+</details>
 
 
-# Ethics Video
+<details>
+<summary><h1> Ethics Video </h1></summary>
+<be>
 [LINK AL VIDEO]
