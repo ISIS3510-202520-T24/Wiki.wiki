@@ -75,22 +75,6 @@
 
 ## iOS
 
-### [PANTALLA/FEATURE]
-[Estrategias]
-
-</details>
-
-<details>
-<summary><h1> Local Storage </h1></summary>
-<be>
-
-## Android
-
-### [PANTALLA/FEATURE]
-[Estrategias]
-
-## iOS
-
 ### Term / Create Course
 We implement one simple, cohesive EC strategy around Courses → Add Course and the Course List. It covers write (offline create) and read (list) flows with minimal code, while aligning to the class “RECAP of data caching + retrieving strategies” and “Data fetching strategies.” 
 
@@ -113,11 +97,11 @@ We implement one simple, cohesive EC strategy around Courses → Add Course and 
 * **Expiration policy:** cached courses are considered stale after 30–60 minutes; if expired, we silently fetch in the background and update. (Expiration is part of the recommended strategies.)
 
 
-# EC Scenarios (what we manage & how the app behaves)
+## EC Scenarios (what we manage & how the app behaves)
 
 ---
 
-## EC-S1 — “Add Course while Offline”
+### EC-S1 — “Add Course while Offline”
 **Context change:** The user taps **Add Course** with no internet.
 
 **System reaction:**
@@ -131,27 +115,40 @@ We implement one simple, cohesive EC strategy around Courses → Add Course and 
 
 ---
 
-## EC-S2 — “Open Course List with Connection”
+### EC-S2 — “Open Course List with Connection”
 **Context change:** The user opens the list with internet available.
 
 **System reaction:** **#5 Cache-then-Network** → show cached list immediately; fetch from network; update cache + UI when the response arrives.
 
 ---
 
-## EC-S3 — “Open Course List without Connection”
+### EC-S3 — “Open Course List without Connection”
 **Context change:** The user is offline.
 
 **System reaction:** **#3 Network-falling-back-to-Cache** → serve cached list; schedule a background refresh for when connectivity returns. Show a **clear, informative banner** explaining we’re offline (avoid anti-pattern **#3**).
 
 ---
 
-## EC-S4 — “First Launch, No Cache”
+### EC-S4 — “First Launch, No Cache”
 **Context change:** First ever app open, no data cached, and no internet.
 
 **System reaction:** **#6 Generic Fallback** → show a **minimal placeholder** and a **Retry** button (not a blocked or empty app). When online, fetch and fill the cache.
 
 ### [PANTALLA/FEATURE]
 [Estrategias]
+
+<details>
+<summary><h1> Local Storage </h1></summary>
+<be>
+
+## Android
+
+### [PANTALLA/FEATURE]
+[Estrategias]
+
+## iOS
+
+
 
 </details>
 
