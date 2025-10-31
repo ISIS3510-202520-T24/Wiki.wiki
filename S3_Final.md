@@ -65,13 +65,17 @@
 <summary><h1> Eventual Connectivity </h1></summary>
 <be>
 
-## [PANTALLA/FEATURE]
+## Android
+
+### [PANTALLA/FEATURE]
 [Estrategias]
 
-## [PANTALLA/FEATURE]
+### [PANTALLA/FEATURE]
 [Estrategias]
 
-## [PANTALLA/FEATURE]
+## iOS
+
+### [PANTALLA/FEATURE]
 [Estrategias]
 
 </details>
@@ -80,13 +84,17 @@
 <summary><h1> Local Storage </h1></summary>
 <be>
 
-## [PANTALLA/FEATURE]
+## Android
+
+### [PANTALLA/FEATURE]
 [Estrategias]
 
-## [PANTALLA/FEATURE]
+## iOS
+
+### [PANTALLA/FEATURE]
 [Estrategias]
 
-## [PANTALLA/FEATURE]
+### [PANTALLA/FEATURE]
 [Estrategias]
 
 </details>
@@ -96,13 +104,17 @@
 <summary><h1> Multi-Threading </h1></summary>
 <be>
 
-## [PANTALLA/FEATURE]
+## Android
+
+### [PANTALLA/FEATURE]
 [Estrategias]
 
-## [PANTALLA/FEATURE]
+### [PANTALLA/FEATURE]
 [Estrategias]
 
-## [PANTALLA/FEATURE]
+## iOS
+
+### [PANTALLA/FEATURE]
 [Estrategias]
 
 </details>
@@ -112,13 +124,17 @@
 <summary><h1> Caching </h1></summary>
 <be>
 
-## [PANTALLA/FEATURE]
+## Android
+
+### [PANTALLA/FEATURE]
 [Estrategias]
 
-## [PANTALLA/FEATURE]
+## iOS
+
+### [PANTALLA/FEATURE]
 [Estrategias]
 
-## [PANTALLA/FEATURE]
+### [PANTALLA/FEATURE]
 [Estrategias]
 
 
