@@ -1,4 +1,6 @@
-# Business Questions (BQs)
+<details>
+<summary><h1> Business Questions (BQs) </h1></summary>
+<be>
 
 ## Type [NÚMERO]
 
@@ -23,6 +25,7 @@
 
 **Rationale:** [JUSTIFICACIÓN DEL TIPO]
 
+</details>
 
 # Features
 
