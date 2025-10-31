@@ -91,8 +91,64 @@
 
 ## iOS
 
-### [PANTALLA/FEATURE]
-[Estrategias]
+### Term / Create Course
+We implement one simple, cohesive EC strategy around Courses → Add Course and the Course List. It covers write (offline create) and read (list) flows with minimal code, while aligning to the class “RECAP of data caching + retrieving strategies” and “Data fetching strategies.” 
+
+**Chosen Patterns (mapped to the RECAP)**
+
+* **Reads (Course List):** #5 Cache-then-Network — show cached courses immediately, then refresh from network and update both cache and UI when the response arrives. This gives fast perceived performance and still converges to fresh data.  the slide deck recommends #5 as a standard “show cached first, then refresh” approach used by Facebook/Instagram. It avoids empty screens and reduces user wait. 
+
+* **If offline when opening the list:** #3 Network-falling-back-to-Cache — when the network is unavailable, we serve the most recent cached list, then retry the network later. 
+
+* **If we cannot serve anything (first ever launch without cache):** #6 Generic Fallback — show a skeletal/placeholder list with a clear explanation and a Retry action (no “blocked app” or stuck loaders). 
+
+* **Writes (Add Course while offline):** Write-behind + Optimistic UI (store-and-forward). This is the minimal, practical way to support offline creation: we insert locally, mark Pending, enqueue the op, and on reconnect we sync and clear the badge. (This complements the read strategies above.) The course document uses a client ID (UUID) to make retries idempotent.
+
+**Data Fetching Strategies (how and when we refresh)**
+
+* **At launch (background fetch):** when the app starts, we refresh courses in the background (no blocking splash) and merge into cache/UI if newer. 
+
+* **Pull (on user demand):** Pull-to-refresh on the course list triggers a network fetch that also writes back to cache (#4 “cached on network response”). 
+
+* **Expiration policy:** cached courses are considered stale after 30–60 minutes; if expired, we silently fetch in the background and update. (Expiration is part of the recommended strategies.)
+
+
+# EC Scenarios (what we manage & how the app behaves)
+
+---
+
+## EC-S1 — “Add Course while Offline”
+**Context change:** The user taps **Add Course** with no internet.
+
+**System reaction:**
+- Create locally with **Optimistic UI** and mark **⏳ Pending**.
+- Persist a **pending operation** in Files (store-and-forward).
+- On reconnect, a small worker **drains the queue** (retry with backoff), writes to backend, clears the badge, and updates `updatedAt`.
+
+**Why it’s safe:** client-chosen document ID (**UUID**) ⇒ retries are **idempotent**.
+
+**Avoided anti-patterns:** no app freeze (**#1**), no stuck spinners (**#2**), no generic “error” (**#3**), no **lost work** (**#4**).
+
+---
+
+## EC-S2 — “Open Course List with Connection”
+**Context change:** The user opens the list with internet available.
+
+**System reaction:** **#5 Cache-then-Network** → show cached list immediately; fetch from network; update cache + UI when the response arrives.
+
+---
+
+## EC-S3 — “Open Course List without Connection”
+**Context change:** The user is offline.
+
+**System reaction:** **#3 Network-falling-back-to-Cache** → serve cached list; schedule a background refresh for when connectivity returns. Show a **clear, informative banner** explaining we’re offline (avoid anti-pattern **#3**).
+
+---
+
+## EC-S4 — “First Launch, No Cache”
+**Context change:** First ever app open, no data cached, and no internet.
+
+**System reaction:** **#6 Generic Fallback** → show a **minimal placeholder** and a **Retry** button (not a blocked or empty app). When online, fetch and fill the cache.
 
 ### [PANTALLA/FEATURE]
 [Estrategias]
