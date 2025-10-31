@@ -21,11 +21,15 @@
 
 ### BQ [NÚEMRO]
 
-**Question:** [PREGUNTA]
+**Question:** During which periods of the semester do students experience the highest workload peaks across courses?
 
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+**Rationale:** This is a Type 4 question because the aggregated insights can be monetised or strategically leveraged. By identifying workload peaks (e.g., exam weeks, assignment-heavy periods), we create valuable data for universities, publishers, and student service providers. For instance, universities can use this information to better distribute assessments and reduce student stress; bookstores or tutoring services can plan targeted promotions; and food delivery or wellness partners can align offers during high-demand academic weeks. This transforms behavioural data into a potential revenue stream while also positioning our app as an indispensable partner for both students and institutional stakeholders.
 
 </details>
+
+<details>
+<summary><h1> Features </h1></summary>
+<be>
 
 # Features
 
@@ -54,6 +58,8 @@
 * [Feature]
 * [Feature]
 * [Feature]
+
+</details>
 
 
 # Eventual Connectivity
