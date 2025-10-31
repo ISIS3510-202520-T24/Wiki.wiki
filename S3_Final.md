@@ -131,7 +131,7 @@ We implement one simple, cohesive EC strategy around Courses → Add Course and 
 
 ---
 
-** EC-S4 — “First Launch, No Cache”**
+**EC-S4 — “First Launch, No Cache”**
 **Context change:** First ever app open, no data cached, and no internet.
 
 **System reaction:** **#6 Generic Fallback** → show a **minimal placeholder** and a **Retry** button (not a blocked or empty app). When online, fetch and fill the cache.
