@@ -19,7 +19,7 @@
 
 ## Type 4
 
-### BQ [NÚEMRO]
+### BQ 4.2
 
 **Question:** During which periods of the semester do students experience the highest workload peaks across courses?
 
