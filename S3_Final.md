@@ -105,7 +105,7 @@ We implement one simple, cohesive EC strategy around Courses → Add Course and 
 **Context change:** The user taps **Add Course** with no internet.
 
 **System reaction:**
-- Create locally with **Optimistic UI** and mark **⏳ Pending**.
+- Create locally and mark ** Pending**.
 - Persist a **pending operation** in Files (store-and-forward).
 - On reconnect, a small worker **drains the queue** (retry with backoff), writes to backend, clears the badge, and updates `updatedAt`.
 
