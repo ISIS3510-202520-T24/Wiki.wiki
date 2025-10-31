@@ -115,7 +115,7 @@ We implement one simple, cohesive EC strategy around Courses → Add Course and 
 
 ---
 
-** EC-S2 — “Open Course List with Connection”**
+**EC-S2 — “Open Course List with Connection”**
 
 **Context change:** The user opens the list with internet available.
 
