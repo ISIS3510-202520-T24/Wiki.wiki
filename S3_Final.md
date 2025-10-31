@@ -137,6 +137,8 @@ We implement one simple, cohesive EC strategy around Courses → Add Course and 
 ### [PANTALLA/FEATURE]
 [Estrategias]
 
+</details>
+
 <details>
 <summary><h1> Local Storage </h1></summary>
 <be>
