@@ -389,7 +389,7 @@ Scenarios:
 
 ## iOS
 
-### Login/ Sign Up
+### Login/ Sign Up (Julian)
 We implement one cohesive EC approach around Login (session bootstrap + profile) and Signup (account creation). It covers read-like flows (cached session/profile) and write flows (credential verification, account create), aligned to the deck’s “RECAP of data caching + retrieving strategies” and “Data fetching strategies.”
 **Chosen patterns**
 
@@ -426,7 +426,7 @@ System reaction: #2 Network-only for actual verification → we don’t authenti
 **System reaction:** #2 Network-only to create the account; on success, immediately fetch the initial profile and #4 Cached-on-network-response so the next screens render instantly.
 
 ---
-### Term / Create Course
+### Term / Create Course (Ana)
 We implement one simple, cohesive EC strategy around Courses → Add Course and the Course List. It covers write (offline create) and read (list) flows with minimal code, while aligning to the class “RECAP of data caching + retrieving strategies” and “Data fetching strategies.” 
 
 **Chosen Patterns (mapped to the RECAP)**
@@ -483,6 +483,7 @@ We implement one simple, cohesive EC strategy around Courses → Add Course and 
 ---
 
 **EC-S4 — “First Launch, No Cache”**
+
 **Context change:** First ever app open, no data cached, and no internet.
 
 **System reaction:** **#6 Generic Fallback** → show a **minimal placeholder** and a **Retry** button (not a blocked or empty app). When online, fetch and fill the cache.
@@ -518,12 +519,6 @@ Strategies: The NotificationService implements sophisticated queue management fo
 
 Strategies: The main app initialization process implements graceful startup strategies that handle various connectivity scenarios during launch. The system includes timeout mechanisms to prevent hanging during network-dependent initialization tasks and continues app launch even if some initialization steps fail. When users are logged in and online, the app proactively prepares offline data and starts background sync services, but when offline, it gracefully degrades to cached data without blocking the user interface. The initialization process is designed to be resilient, ensuring users can always access the app regardless of their connectivity state at launch time.
 
-### [PANTALLA/FEATURE]
-[Estrategias]
-
-
-### [PANTALLA/FEATURE]
-[Estrategias]
 
 </details>
 
