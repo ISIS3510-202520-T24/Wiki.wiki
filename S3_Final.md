@@ -32,6 +32,17 @@
 
 **Rationale:** This is a Type 4 question because the aggregated insights can be monetised or strategically leveraged. By identifying workload peaks (e.g., exam weeks, assignment-heavy periods), we create valuable data for universities, publishers, and student service providers. For instance, universities can use this information to better distribute assessments and reduce student stress; bookstores or tutoring services can plan targeted promotions; and food delivery or wellness partners can align offers during high-demand academic weeks. This transforms behavioural data into a potential revenue stream while also positioning our app as an indispensable partner for both students and institutional stakeholders.
 
+## Type 5        
+                                                                                                                                                            
+### BQ 5.1
+
+
+**Question:** How much time do users typically take to update their availability, schedules, or personal information within the app?
+
+**Rationale:** This question is relevant because it combines aspects of Type 2 (improving the user experience) and Type 3 (improving the User Interface and deciding whether to implement, remove or update features). On one hand, it helps us understand whether users face difficulties when updating key information such as availability, class schedules, work hours, or events. If users are spending too much time or abandoning the process, this may indicate usability issues in the app’s design. Moreover, it could help us know if we need to send notifications to the User in case it hasn't updated their availability, schedules, or personal information. On the other hand, analysing these update times provides insight into whether we should redesign the interface, simplify workflows, or add new features that reduce friction. Ultimately, by identifying and addressing these bottlenecks, we can enhance the overall usability and engagement of the platform.
+
+
+
 </details>
 
 <details>
