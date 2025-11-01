@@ -155,7 +155,16 @@ Assigned: Ángel Farfán Arcila
 ### Login / Sign-up
 We keep auth flows simple and predictible: first-time actions are network-bound, returning users benefit from cached session bootstrap, snd both screens show clear fallbacks when offline.
 **Chosen patterns**
+
 #### Login screen
+* First sign-in (no prior session): Network only — credentials must be verified remotely (non-idempotent). No offline sign-in without a previously established session.
+* Returning user (cached session): Cache-then-Network — open instantly using the cached session/token; revalidate in the background and update UI if the server reports changes.
+* Opening login while offline:  Network falling back to cache — if a valid local session exists, enter limited offline mode using last known data; if not, show a clear offline notice and #6 Generic fallback (disabled submit + “Retry” action).
+* After a successful sign-in: Cached on network response — persist profile/session metadata locally so subsequent launches can start fast.
+#### Sign-up screen
+* Account creation submit: Network only — avoid queueing account creation offline (non-idempotent, uniqueness checks). Show a clear error and do not create accounts in the background later.
+* 
+
 
 ### Term / Create Course
 We implement one simple, cohesive EC strategy around Courses → Add Course and the Course List. It covers write (offline create) and read (list) flows with minimal code, while aligning to the class “RECAP of data caching + retrieving strategies” and “Data fetching strategies.” 
