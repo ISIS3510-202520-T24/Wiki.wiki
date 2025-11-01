@@ -401,12 +401,11 @@ Strategies: The HolidayViewModel implements a multi-tier caching strategy that f
 
 Strategies: The DataSynchronizationManager maintains a persistent queue of pending synchronization operations using UserDefaults with JSON encoding for cross-session persistence. The cache includes comprehensive metadata for each pending operation including creation timestamps, operation types, and payload data. This strategy ensures that user actions are preserved even when the app is terminated or crashes, allowing for proper synchronization when connectivity is restored. The system provides detailed diagnostics about pending operations and implements efficient batch processing for optimal network usage.
 
-### [PANTALLA/FEATURE]
+### Terms / ListCourses
 
 we’ll use NSCache as an in-memory cache for two small but high-impact artifacts: (1) the sorted IDs array for each (termKey, filter, sort) so switching filters/tabs feels instant, and (2) small rendered badges (color dot + “Credits/Grade”) reused across rows to avoid re-drawing on every cell. NSCache fits perfectly here because it’s fast and simple (O(1) lookups), provides LRU-like auto-eviction under memory pressure that we can tune with countLimit and totalCostLimit, is thread-safe and less crash-prone than a plain dictionary, and doesn’t persist to disk (these are ephemeral UI derivatives). It also plays cleanly with our SQLite SWR flow—SQLite remains the source of truth and NSCache merely removes redundant computation and rendering between interactions.
 
-**Define simple keys Sorted IDs:** 
-*subjects.sorted|<termKey>|filter=<f>|sort=<s>|v1 Badges: subjects.badge|<courseId>|color=<hex>|cred=<n>|grade=<g>|v1
+**Define simple keys Sorted IDs**
 
 **Create one shared cache per type**
 
