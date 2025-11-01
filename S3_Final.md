@@ -78,6 +78,27 @@ Assigned: Ángel Farfán Arcila
 * [Feature]
 * [Feature]
 
+### Shared/Group (Ángel)
+**Shared Calendars*
+* [Feature]
+* [Feature]
+* [Feature]
+
+**Groups**
+* [Feature]
+* [Feature]
+* [Feature]
+
+### Assignments (Ángel)
+* [Feature]
+* [Feature]
+* [Feature]
+
+### Today/Insights (Ángel)
+* [Feature]
+* [Feature]
+* [Feature]
+
 </details>
 
 <details>
