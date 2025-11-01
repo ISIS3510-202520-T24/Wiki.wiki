@@ -150,7 +150,7 @@ Assigned: Ángel Farfán Arcila
 
 ## Android
 
-### Login / Registration
+### Login / Registration (Sebastián Contreras Salazar)
 Chosen strategies:
 * First ever login / sign-up: Network-only (must be online).
 
