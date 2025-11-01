@@ -152,7 +152,25 @@ We implement one simple, cohesive EC strategy around Courses → Add Course and 
 
 ## iOS
 
+### Courses / List Courses
 
+We make this screen offline-first by using SQLite/GRDB as the local source of truth and a SWR flow: the VM renders immediately from SQLite when the view appears, then refreshes in the background from Firestore and merges the results back into SQLite in a single transaction. The UI observes the DB, not the network, so it updates automatically when rows change. We’ll index queries by (userId, termKey). Data stored per course is the minimal set needed for listing: id, userId, termKey, name, code, credits, instructor, color, semester, year, createdAt, updatedAt. When we fetch the entire term, we “mirror” it locally. 
+
+This approach guarantees the list works and feels instant even without internet, which improves perceived performance and resilience. By centralizing rendering on SQLite, the UI gets consistent ordering and smooth scrolling regardless of network latency. If we add “Add Course offline” later, the list updates automatically because it already listens to local data.
+
+**Steps**
+
+1. Define the table courses(...) and create the index on (userId, termKey); wire GRDB with a migration.
+
+2. Implement a LocalRepo with fetchCourses(termKey), upsertCourses(batch), and (for full-term fetch) deleteMissing(termKey, keepIds).
+
+3. In the VM’s onAppear(termKey): read from SQLite and render; if the TTL for that term is stale (or on pull-to-refresh), call refreshCourses(termKey) in the background.
+
+4. The RemoteRepo queries Firestore by user + term, maps to local models (converting timestamps), and returns a batch.
+
+5. The LocalRepo upserts that batch in one transaction and, if we fetched the whole term, deletes rows not returned by the server; update the term’s lastSyncAt in UserDefaults.
+
+6. The view uses a GRDB ValueObservation to auto-re-render when rows change. If refresh fails, we keep the local list and show a small, actionable banner (“Couldn’t update — Retry”).
 
 </details>
 
