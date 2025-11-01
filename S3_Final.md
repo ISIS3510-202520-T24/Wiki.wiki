@@ -88,25 +88,38 @@ Assigned: Ángel Farfán Arcila
 * [Feature]
 
 ### Shared/Group (Ángel)
+
 **Shared Calendars**
-* [Feature]
-* [Feature]
-* [Feature]
+
+* Group Management Features - The Shared Calendars screen provides comprehensive group management capabilities including creating new calendar groups with customizable names, descriptions, and color themes, joining existing groups through unique invite codes, and displaying group statistics showing total groups, active members, and smart suggestions. Users can view all their calendar groups in an organized list with member counts and quick access to group details.
+
+* Sharing and Collaboration Features - The platform implements advanced sharing functionality through QR code generation for easy group invitations, deep linking support for seamless group joining via aceup://join/[code] URLs, and comprehensive sharing options including invite codes, group details, and QR codes through the native iOS share sheet. Users can copy invite codes to clipboard and share group information across multiple platforms with customized activity item providers.
+
+* Smart Suggestions and Analytics Features - The system provides intelligent recommendations based on group collaboration patterns, analyzes optimal meeting times for group members, tracks group productivity metrics including meeting frequency and availability rates, and offers smart insights about collaboration opportunities. The interface displays confidence scores for suggestions and provides actionable recommendations for improving group coordination.
 
 **Groups**
-* [Feature]
-* [Feature]
-* [Feature]
+
+* Group Calendar Visualization Features - Each group has a dedicated calendar view showing weekly schedules with member availability, common free time slots highlighted for easy meeting scheduling, and conflict detection to identify scheduling overlaps. The calendar supports date navigation with intuitive controls and displays member availability in an easy-to-understand visual format with color-coded time slots.
+
+* Event Creation and Management Features - Users can create group events by selecting available time slots, add detailed event descriptions and categorize by type (meeting, study session, project work), and view event details with participant information. The system automatically detects common free slots among group members and suggests optimal meeting times based on everyone's availability.
+
+* Member Management and Communication Features - Group administrators can view detailed member lists with roles and permissions, manage group membership including adding or removing participants, and access member availability patterns for better scheduling. The interface provides member profile information and allows for role-based access control within calendar groups.
 
 ### Assignments (Ángel)
-* [Feature]
-* [Feature]
-* [Feature]
+
+* Assignment Creation and Management Features - The assignments system provides comprehensive CRUD operations allowing users to create assignments with detailed information including title, course, due date, weight percentage, priority levels, and estimated completion hours. Users can add tags for better organization, set custom descriptions, and categorize assignments by course with automatic course management. The system supports assignment editing, deletion, and status updates with real-time synchronization across devices.
+
+* Smart Assignment Analytics and Recommendations Features - The platform implements intelligent workload analysis that predicts upcoming busy periods, analyzes assignment distribution across time, and provides personalized recommendations for time management. The system generates smart suggestions for early task completion, identifies potential scheduling conflicts, and offers workload distribution insights to help students balance their academic responsibilities effectively.
+
+* Progress Tracking and Completion Features - Users can track assignment progress through subtask management, mark assignments as completed with optional grade recording, and view completion percentages with visual progress indicators. The system provides filtering options by status (pending, in-progress, completed, overdue), supports assignment search functionality, and offers priority-based sorting to help students focus on the most critical tasks first.
 
 ### Today/Insights (Ángel)
-* [Feature]
-* [Feature]
-* [Feature]
+
+* Daily Progress Analytics Features - The Today view implements Business Question 2.2 analytics showing how many of today's assignments and exams have been completed versus those remaining pending. Users receive real-time progress summaries with completion percentages, motivational messages based on their progress, and visual progress indicators. The system tracks daily productivity patterns and provides insights into task completion rates throughout different times of the day.
+
+* Smart Insights and Productivity Scoring Features - The platform generates personalized productivity scores based on task completion rates, assignment quality, and consistency patterns. Users receive smart reminders about upcoming high-priority assignments, workload predictions for the next 7 days, and motivational messages tailored to their current academic performance. The system identifies collaboration opportunities and suggests optimal study times based on historical productivity data.
+
+* Predictive Analytics and Workload Management Features - The insights system provides advanced workload prediction capabilities that identify peak assignment periods, analyze upcoming deadline clusters, and suggest proactive time management strategies. Users receive early warning notifications about heavy workload days, recommendations for task distribution, and smart suggestions for maintaining academic momentum. The system tracks long-term productivity trends and provides actionable insights for improving study habits and assignment completion rates.
 
 </details>
 
