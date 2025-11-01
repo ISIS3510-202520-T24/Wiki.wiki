@@ -34,8 +34,9 @@
 
 ## Type 5        
                                                                                                                                                             
-### BQ 5.1
+### BQ 5.1  
 
+Assigned: Ángel Farfán Arcila
 
 **Question:** How much time do users typically take to update their availability, schedules, or personal information within the app?
 
