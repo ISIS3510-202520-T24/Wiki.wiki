@@ -17,7 +17,14 @@
 **Rationale:** [JUSTIFICACIÓN DEL TIPO]
 
 
-## Type 4
+## Type 4        
+                                                                                                                                                            
+### BQ 4.1
+
+
+**Question:** What are the most common free-time slots shared by students?
+
+**Rationale:** This question fits under Type 4 because the insights generated can be monetised or strategically leveraged. By identifying overlapping free-time periods across students’ calendars, we produce valuable internal data that can be shared with or sold to third parties such as universities, campus event organisers, restaurants, or cafeterias. For instance, understanding when the majority of students are available enables partners to optimise operations, tailor marketing strategies, and schedule events or promotions during peak engagement windows. In doing so, behavioural insights are transformed into a revenue-generating asset, while also fostering partnerships that create value for both students and stakeholders.
 
 ### BQ 4.2
 
