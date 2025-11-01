@@ -152,6 +152,11 @@ Assigned: Ángel Farfán Arcila
 
 ## iOS
 
+### Login / Sign-up
+We keep auth flows simple and predictible: first-time actions are network-bound, returning users benefit from cached session bootstrap, snd both screens show clear fallbacks when offline.
+**Chosen patterns**
+#### Login screen
+
 ### Term / Create Course
 We implement one simple, cohesive EC strategy around Courses → Add Course and the Course List. It covers write (offline create) and read (list) flows with minimal code, while aligning to the class “RECAP of data caching + retrieving strategies” and “Data fetching strategies.” 
 
