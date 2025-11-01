@@ -2,20 +2,6 @@
 <summary><h1> Business Questions (BQs) </h1></summary>
 <be>
 
-## Type [NÚMERO]
-
-### BQ [NÚEMRO]
-
-**Question:** [PREGUNTA]
-
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
-
-### BQ [NÚEMRO]
-
-**Question:** [PREGUNTA]
-
-**Rationale:** [JUSTIFICACIÓN DEL TIPO]
-
 ## Type 1
 
 ### BQ 1.1 for Swift
@@ -58,7 +44,6 @@ Assigned: Ángel Farfán Arcila
 **Question:** How much time do users typically take to update their availability, schedules, or personal information within the app?
 
 **Rationale:** This question is relevant because it combines aspects of Type 2 (improving the user experience) and Type 3 (improving the User Interface and deciding whether to implement, remove or update features). On one hand, it helps us understand whether users face difficulties when updating key information such as availability, class schedules, work hours, or events. If users are spending too much time or abandoning the process, this may indicate usability issues in the app’s design. Moreover, it could help us know if we need to send notifications to the User in case it hasn't updated their availability, schedules, or personal information. On the other hand, analysing these update times provides insight into whether we should redesign the interface, simplify workflows, or add new features that reduce friction. Ultimately, by identifying and addressing these bottlenecks, we can enhance the overall usability and engagement of the platform.
-
 
 
 </details>
@@ -169,6 +154,48 @@ Assigned: Ángel Farfán Arcila
 * App Preferences and Customization Features - The platform offers extensive customization options including country selection for localized content and holidays, theme selection with light, dark, and system-adaptive modes, and language preferences supporting multiple languages with system integration. Users can configure notification settings with customizable default times, enable or disable various app features, and set personal preferences for optimal user experience with real-time preference synchronization.
 
 * Data Synchronization and Connectivity Management Features - The settings include sophisticated data management capabilities with real-time sync status monitoring, manual and automatic synchronization options, and configurable sync frequency settings (manual, hourly, daily, automatic). Users can access offline settings for managing cached data, view sync diagnostics with detailed connection information and pending sync counts, and control data management including cache size monitoring and selective data clearing with comprehensive offline functionality controls.
+
+### Holidays (Ana)
+
+* Change country: tap the world icon to switch country; the list updates immediately.
+* See Holidays: fetch the year’s holidays from the API and store locally for quick re-opens.
+* Offline-first: show last downloaded holidays if you’re offline; retry quietly when you’re back online.
+* Quick actions: open holiday details.
+
+### Planner/Terms (Ana)
+
+* Pick a term: see your semesters with quick KPIs (credits / avg grade).
+* Offline-first: instant open from SQLite; background refresh updates quietly.
+* Search & pull-to-refresh; tap a term to enter its subjects.
+* Caching: tiny KPIs cached in memory for smooth scrolling.
+
+### Term / Subjects list (Ana)
+
+* View courses for the selected term with filters/sorting (by name/code).
+* Badges show color, credits and current grade; optional avatar for the course/teacher.
+* Offline-first: list renders from SQLite; background refresh merges updates.
+** Caching: NSCache for sorted IDs per (term, filter, sort) and small badge renders; Kingfisher for avatars (downsampled).
+
+### Subject / Assignments (Ana)
+
+* See assignments for this class only with status filters (pending/in-progress/completed/overdue) and sort (due date/weight).
+* Open details, attachments, and quick actions (mark done, edit).
+* Offline-first: reads from SQLite; silent refresh when online.
+* Caching: NSCache for per-filter sorted IDs; image/file thumbnails via Kingfisher (if shown).
+
+### Subject / Timetable (Ana)
+
+* Weekly view of class sessions and exams; detect overlaps at a glance.
+* Offline-first: timetable opens from SQLite; syncs changes later.
+* Caching: NSCache for precomputed weekly layout so navigation feels instant.
+
+### Subject / Grades (Ana)
+
+* Weight breakdown and current/target grade; quick “what-if” check.
+* Offline-first: local data shows immediately; refresh on demand or in background.
+* Caching: small rendered summaries (labels/badges) kept in memory for snappy re-entry.
+* Clear context: show last sync time and course color.
+
 
 </details>
 
@@ -452,8 +479,40 @@ Strategies: The main app initialization implements sophisticated timeout managem
 
 Strategies: Core Data operations use dedicated background context management through PersistenceController's performBackgroundTask method wrapped in async/await using withCheckedContinuation. The system isolates database writes to background contexts while ensuring thread-safe data access patterns. Batch operations and complex queries are performed on background threads with results marshaled back to the main context for UI consumption. The providers implement async protocols that abstract away the threading complexity while ensuring data consistency across context boundaries.
 
-### [PANTALLA/FEATURE]
-[Estrategias]
+### Planner / Coroutine with a dispatcher (Ana)
+
+**What we’ll do:** For the Subjects list screen, we start a short-lived task tied to the screen’s lifecycle that (a) paints from SQLite without leaving the main thread blocked, then (b) hops to a background QoS for I/O refresh, and finally (c) returns to main to update the view. This maps the “dispatcher” concept to iOS as main vs. background QoS queues.
+
+**Why:** The slides emphasize that long work must leave the main thread to prevent GUI lag; we use worker threads for the heavy parts and keep UI work on main.
+
+**Decisions:** UI changes only on main; network/DB on utility/background; short tasks, no orphan work; errors surfaced non-blocking (banner/toast). 
+
+
+
+### Planner / Multiple coroutines nested with Input/Output (Ana)
+
+**What we’ll do:** We run a small pipeline: I/O (fetch) → CPU (normalize/sort) → I/O (upsert) → UI update. Each stage clearly defines its input (previous stage’s result) and output (data for the next stage). All non-UI stages execute off-main; only the final paint touches the main queue.
+
+**Why:** The deck’s “general strategy” is to keep lengthy tasks off the main thread and to use background workers for I/O/CPU. This staged pipeline prevents the main queue from stalling while still making progress and reporting results back to UI at the end. 
+
+**Decisions:** Explicit stage boundaries; background QoS for I/O/CPU; propagate errors forward; if a stage fails, we keep last known local data and show an action to retry. 
+
+
+### Planner/ One input/output and one on main (Ana)
+
+**What we’ll do:** We use the canonical pattern: do the heavy work off-main (e.g., compute small “badge” summaries or read a batch from SQLite), then update the view on main. No step blocks the main queue.
+
+**Why:** This is the simplest and most robust split endorsed by the slides: worker threads handle the heavy lifting; the main thread is reserved for UI updates. It ensures responsiveness even on slow devices or poor networks. 
+
+**Decisions:** Background QoS for the worker; only minimal, atomic state changes on main; cancel or ignore results if the screen is no longer visible (to avoid leaked work). 
+
+### Planner / Task results (Ana)
+
+**What we’ll do:** We run local and remote work in parallel—for example, read SQLite and fetch Firestore concurrently—then combine results once both finish. If the remote fails, we keep the local data and show a non-blocking notice; if both succeed, we merge and refresh the screen.
+
+**Why:** The slides present asynchronous execution and futures/promises to avoid blocking and to aggregate results; running independent tasks concurrently reduces perceived latency and aligns with the “don’t block main” rule. 
+
+**Decisions:** Parallel work only for independent operations; bounded lifetimes (scoped to the screen); deterministic merge policy; timeouts and graceful degradation when one branch fails.
 
 </details>
 
@@ -495,7 +554,7 @@ Strategies: The HolidayViewModel implements a multi-tier caching strategy that f
 
 Strategies: The DataSynchronizationManager maintains a persistent queue of pending synchronization operations using UserDefaults with JSON encoding for cross-session persistence. The cache includes comprehensive metadata for each pending operation including creation timestamps, operation types, and payload data. This strategy ensures that user actions are preserved even when the app is terminated or crashes, allowing for proper synchronization when connectivity is restored. The system provides detailed diagnostics about pending operations and implements efficient batch processing for optimal network usage.
 
-### Terms / ListCourses
+### Terms / ListCourses (Ana)
 
 we’ll use NSCache as an in-memory cache for two small but high-impact artifacts: (1) the sorted IDs array for each (termKey, filter, sort) so switching filters/tabs feels instant, and (2) small rendered badges (color dot + “Credits/Grade”) reused across rows to avoid re-drawing on every cell. NSCache fits perfectly here because it’s fast and simple (O(1) lookups), provides LRU-like auto-eviction under memory pressure that we can tune with countLimit and totalCostLimit, is thread-safe and less crash-prone than a plain dictionary, and doesn’t persist to disk (these are ephemeral UI derivatives). It also plays cleanly with our SQLite SWR flow—SQLite remains the source of truth and NSCache merely removes redundant computation and rendering between interactions.
 
