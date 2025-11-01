@@ -220,8 +220,172 @@ Scenarios:
 * EC-A2: “Sign-up with flaky network” Context: image chosen, network jitters. Reaction: image is already compressed & cached; upload retries with backoff; UI remains responsive; if final failure, the cached image persists for next attempt.
 * EC-A3: “Password changed online” Context: user changed password on server. Reaction: next online contact invalidates local verifier; user must re-authenticate online; offline login fails with clear copy.
 
-### [PANTALLA/FEATURE]
-[Estrategias]
+### Shared Calendars & Group Detail (Fabrizio)
+
+**Chosen Patterns**
+
+* **Reads (Group List & Details):** #5 Cache-then-Network — show cached groups and member data immediately from SQLite, then refresh from Firestore in the background and update both cache and UI when the response arrives. This provides instant perceived performance while converging to fresh data without blocking the UI.
+
+* **Reads (Member Schedules):** #3 Network-falling-back-to-Cache — when fetching member schedules for free block calculation, attempt Firestore first, but gracefully fall back to cached schedule data if offline. This ensures group availability analysis works even without connectivity.
+
+* **Writes (Group CRUD Operations):** Write-behind + Optimistic UI (store-and-forward) — when creating, updating, or deleting groups offline, insert the operation into a local sync queue table with operation type, document ID, and payload. The UI updates immediately with optimistic state, and a background SyncService drains the queue with exponential backoff when connectivity returns.
+
+* **Background Sync:** Timer-based periodic sync (every 30 seconds when online) + connectivity-triggered sync (immediate sync when network is restored) + manual sync button in AppBar. The SyncService constructor initializes pending operations count and triggers immediate sync if items exist. The periodic sync includes manual connectivity verification before each attempt. Users can force sync by tapping the cloud icon in the AppBar. The SyncService extends ChangeNotifier to provide reactive UI updates about sync status (isSyncing, pendingOperationsCount).
+
+* **First Launch Without Cache:** #6 Generic Fallback — show empty state with clear explanation "No hay grupos aún" and "Crear grupo" action button, not a blocked or stuck screen. When online, fetch and populate cache automatically.
+
+* **Free Block Calculation:** Computed locally from cached data using static method `SharedRepository.calculateGroupFreeBlocks()` with configurable parameters (intervals, weekdays, hours). Results are cached in local database with automatic invalidation when member schedules change.
+
+**EC Scenarios (what we manage & how the app behaves)**
+
+---
+
+**EC-SH1 — "Create/Update Group Operations Offline"**
+
+**Context change:** User creates a new group or edits an existing group (name, member list) while offline or with flaky network that drops mid-operation.
+
+**System reaction:**
+- **Validate locally:** Check non-empty name, valid email formats (no server round-trip).
+- **Generate client UUID** (for CREATE) to ensure idempotent retries.
+- **Write immediately to SQLite:** Insert/update `groups` table with `synced = false` (optimistic UI).
+- **Queue operation:** Insert into `sync_queue` table: `{type: 'CREATE'|'UPDATE', collection: 'groups', docId: UUID, payload: {name, members, updatedAt}, createdAt: timestamp}`.
+- **Update UI instantly:** New/updated group appears in list immediately (optimistic update).
+- **Show status:** ConnectivityIndicator displays "No connection - 1 pending change" with yellow background.
+- **Auto-sync on reconnect:** When ConnectivityManager detects network restoration:
+  - SyncService constructor listener triggers sync immediately if pending items exist.
+  - Periodic sync (30s) re-verifies connectivity manually before each sync attempt.
+  - SyncService drains queue (FIFO order).
+  - Executes Firestore operation with 10s timeout.
+  - Retry with exponential backoff (1s, 2s, 4s, 8s, max 30s) if timeout.
+  - On success: update `synced = true`, delete from queue, notifyListeners().
+  - Show "All synced" or "X operations in queue" in real-time.
+- **Manual sync:** Users can tap the cloud icon in AppBar to force immediate synchronization.
+- **Undo for DELETE:** If deleting a group, show 5-second snackbar "Group deleted. Undo" to prevent accidental data loss.
+
+**Why it's safe:** Client-chosen UUID + Firestore set-with-merge = idempotent retries. Soft-deletes (`deleted = true`) allow undo before final purge.
+
+**Avoided anti-patterns:** No app freeze (#1 Blocked app), no stuck spinner (#2 Stuck progress), clear offline message (#3 Non-informative message), no lost work (#4 Lost content), success feedback when synced (#5 Non-existent result notification).
+
+---
+
+**EC-SH2 — "Open Shared Screen (Cache-then-Network Pattern)"**
+
+**Context change:** User navigates to Shared Calendars screen with or without internet connection.
+
+**System reaction:**
+- **#5 Cache-then-Network:** Immediately render group list from SQLite cache (instant UI, ~5-10ms).
+- **Background refresh (if online):**
+  - Fetch groups from Firestore using `_fetchGroupsFromFirestore(userId)` (non-blocking).
+  - Merge results into SQLite (upsert existing, insert new, mark `synced = true`).
+  - UI auto-updates via ChangeNotifier when local data changes (reactive).
+  - Trigger SyncService if pending operations exist (drain queue).
+  - ConnectivityIndicator shows "Todo sincronizado" when complete.
+- **Offline fallback (#3 Network-falling-back-to-Cache):**
+  - Serve cached group list from SQLite immediately.
+  - Display OfflineBanner: "Offline mode - Changes will sync when connection is restored" (persistent, full-width).
+  - Schedule background refresh for when connectivity returns (via ConnectivityManager listener).
+  - Show pending operations count: "No connection - X pending changes".
+  - User can browse, view details, create groups (all queued for sync).
+- **First launch without cache (#6 Generic Fallback):**
+  - Show empty state: "No groups yet" with "Create Group" FAB.
+  - When online, fetch and populate cache automatically.
+  - Never show stuck loader or blank screen.
+
+**Why it's instant:** SQLite reads ~1-5ms (L2 cache), Firestore ~100-500ms. Cache-first keeps UI at 60 FPS.
+
+**Avoided anti-patterns:** No blank screen (#6 Generic fallback with actionable UI), informative offline banner (#3), no blocking network requests.
+
+---
+
+**EC-SH3 — "View Group Details & Calculate Free Blocks Offline"**
+
+**Context change:** User taps a group from the list while offline, views member availability, and system calculates common free time slots.
+
+**System reaction:**
+- **Fetch from local cache:**
+  - Group data: `_db.groupDao.getGroupById(groupId)` (SQLite).
+  - Member list: `_db.groupMemberDao.getMembersForGroup(groupId)`.
+  - Member schedules: `_db.memberScheduleDao.getScheduleForUser(userId)` (30-min TTL cache).
+- **Render immediately:** Group Detail screen appears instantly with cached data (~5-10ms).
+- **Display staleness warning:** OfflineBanner shows "Offline - data may be outdated".
+- **Calculate free blocks (local computation):**
+  - Call static method `SharedRepository.calculateGroupFreeBlocks(memberEvents, ...)` with params:
+    - `intervalMinutes`: 30 (configurable)
+    - `weekdays`: [1,2,3,4,5] (Mon-Fri)
+    - `startHour`: 6, `endHour`: 21 (6 AM - 9 PM)
+  - If >10 members, spawn background isolate via `compute()` (avoid UI jank, ~50-100ms).
+  - Perform overlap detection using `_overlaps()` helper (N × D × H × I comparisons).
+  - Return `List<Map<String, dynamic>>`: `{weekday, startHour, startMinute, endHour, endMinute, freeMembers}`.
+  - Convert to `FreeBlock` models with `TimeOfDay` for UI.
+- **Cache results:** Store in `free_blocks` table with `calculatedAt` timestamp (L3 cache).
+- **Render availability grid:** Color-coded calendar cells show free/busy slots (instant, no network).
+- **Invalidation:** Recalculate if cache >30 min old or member schedule changes.
+
+**Why it works offline:** All computation is local; member schedules pre-cached from previous online sessions. Background isolate keeps UI at 60 FPS.
+
+**Avoided anti-patterns:** No blocked UI (#1), instant calculation with shimmer skeleton during compute, clear staleness warning (#3).
+
+---
+
+**EC-SH4 — "Member Selection with User Lookup (Hybrid Online/Offline)"**
+
+**Context change:** User taps "Agregar miembros" in group creation/edit form, system needs to show available users for selection.
+
+**System reaction:**
+- **Call `SharedRepository.getAllUsers()`:**
+  - **If online:** Fetch from Firestore `users` collection (~200-500ms), cache in local `cached_users` table (1-hour TTL) using batch insert, return list.
+  - **If offline:** Serve from cached `cached_users` table (populated during previous online sessions, ~5ms).
+  - **If no cache (first run offline):** #6 Generic Fallback → show "Connect to internet to search users" with Retry button (no blank/stuck screen).
+- **Display user picker:** Search/filter functionality works entirely from cache (instant).
+- **Email→UID conversion:** When saving group:
+  - `_emailsToUids()` helper uses cached users: `users.firstWhere((u) => u.email == email).id`.
+  - Conversion happens in ViewModel before repository call (no network latency).
+  - Firestore groups store member UIDs (internal), but UI shows emails (user-friendly).
+- **Cache refresh:** User list automatically cached when fetched, refreshed every time getAllUsers() is called online. Cache has 1-hour TTL managed by UserDao.
+- **Member name resolution:** When creating/updating groups offline, system uses 3-tier lookup:
+  1. Check CachedUsers table first (fast, ~5ms)
+  2. If not cached and online, fetch from Firestore and cache
+  3. If offline and not cached, use "User" placeholder
+  This prevents "User, User, User" display issues when working offline after previous online sessions.
+
+**Why hybrid approach:** First interaction requires network (user data is dynamic), but subsequent operations use fast local cache. Graceful fallback with clear actionable message.
+
+**Avoided anti-patterns:** No stuck loader (#2), clear "needs connection" message (#3), instant search after cache population.
+
+---
+
+**EC-SH5 — "Background Sync Queue Processing on Reconnect"**
+
+**Context change:** App detects network is back online after period of offline usage with accumulated pending operations (multiple creates/updates/deletes).
+
+**System reaction:**
+- **Connectivity detection:** ConnectivityManager fires `onConnectivityChanged` event (using connectivity_plus package).
+- **Trigger sync:** SyncService constructor listener calls `syncPendingOperations()` automatically when detecting reconnection with pending items.
+- **Startup sync:** On service initialization, if pending operations exist and device is online, immediate sync is triggered.
+- **Periodic verification:** Timer-based sync manually re-checks connectivity status before each sync attempt.
+- **Fetch pending ops:** Query `sync_queue` table ordered by `createdAt` (FIFO processing ensures causality).
+- **Process each operation:**
+  - Check `operationType`: 'CREATE', 'UPDATE', or 'DELETE'.
+  - Execute corresponding Firestore operation:
+    - CREATE: `_firestore.collection('groups').doc(op.documentId).set(payload)`.
+    - UPDATE: `_firestore.collection('groups').doc(op.documentId).update(payload)`.
+    - DELETE: `_firestore.collection('groups').doc(op.documentId).delete()`.
+  - Wrap in `Future.timeout(Duration(seconds: 10))` to prevent hanging.
+  - **On success:** Mark local row `synced = true`, delete from `sync_queue`, decrement `pendingOperationsCount`, call `notifyListeners()`.
+  - **On failure:** Log error, increment `retryCount`, re-queue with exponential backoff (1s, 2s, 4s, 8s, max 30s, max 10 retries).
+- **Real-time UI updates:** ConnectivityIndicator shows progression:
+  - "Syncing changes..." (with spinner) → "X operations in queue" → "All synced" (checkmark).
+- **Success feedback:** Show snackbar: "X changes synced successfully".
+- **Multiple recovery paths:** 
+  - Timer-based sync (every 30s when online, with manual connectivity check)
+  - Event-based sync (on reconnect via connectivity listener)
+  - Startup sync (on service initialization if pending items exist)
+  - Manual sync (tap cloud icon in AppBar to force sync)
+- **Idempotency:** Client UUIDs + Firestore merge semantics ensure retry safety (no duplicates).
+
+**Why it's robust:** Queue persists across app restarts (SQLite ACID), multiple trigger mechanisms, bounded retries with backoff prevent infinite loops, real-time progress feedback.
+
+**Avoided anti-patterns:** No silent failures (#5 Non-existent result notification), clear progress (#2 Stuck progress), user can trigger manual sync (control), queue survives crashes (#4 Lost content).
 
 ## iOS
 
