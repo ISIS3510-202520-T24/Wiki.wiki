@@ -528,4 +528,4 @@ On screen appear or when filter/sort changes:
 <details>
 <summary><h1> Ethics Video </h1></summary>
 <be>
-[LINK AL VIDEO]
+[YouTube](https://youtu.be/TBWh2EV3AY0)
