@@ -88,6 +88,26 @@ Assigned: Ángel Farfán Arcila
 * Secure bootstrap: on successful sign-up, seeds SecureStorage so biometric and offline login work on the next launch.
 * Session completion and routing to the app after sign-up
 
+### Shared Calendars & Group Detail (Fabrizio)
+**Shared Calendars Screen**
+
+* **Group Management with Offline-First Architecture** - The Shared Calendars screen implements a comprehensive offline-first pattern using SQLite (Drift) as the local source of truth with Firestore synchronization. Users can create new calendar groups with customizable names and member lists, view all their groups in an organized list with member counts, and access group details instantly from local cache. The system supports full CRUD operations on groups with automatic background synchronization when connectivity is available.
+
+* **Real-Time Connectivity Indicators** - The interface provides visual feedback about connectivity status through dedicated UI components: ConnectivityIndicator shows online/offline status with pending operation counts, OfflineBanner displays persistent warnings when working offline, and sync progress indicators show real-time synchronization status. The system tracks pending operations and displays clear messages like "Sin conexión - X cambio(s) pendiente(s)" or "Todo sincronizado" based on current state.
+
+* **Offline Group Creation and Management** - Users can create and manage groups while offline with immediate UI feedback through optimistic updates. Changes are queued in a local sync table with operation type, target document, and payload data, then automatically synchronized when connectivity returns. The system uses exponential backoff for retries and provides detailed sync diagnostics including pending operation counts and last sync timestamps.
+
+**Group Detail Screen**
+
+* **Member Schedule Visualization** - Each group has a dedicated view showing member availability with a weekly calendar grid displaying time slots from configurable hours (default 6 AM - 9 PM). The interface uses color-coded cells to indicate member availability status, supports horizontal scrolling for viewing different days of the week, and provides member profile information with role indicators. The calendar grid is responsive and adapts to different screen sizes while maintaining readability.
+
+* **Free Block Calculation and Scheduling** - The system implements intelligent free block detection using the `calculateGroupFreeBlocks()` static method that analyzes all group members' schedules to identify common available time slots. Users can configure analysis parameters including time intervals (default 30 minutes), weekday ranges (Monday-Friday), and hour ranges (6 AM - 9 PM). The algorithm performs overlap detection using time range comparison and returns blocks with detailed information including weekday, start/end times, and free member lists. Calculated blocks are cached locally for instant retrieval and recalculated when member schedules change.
+
+* **Automatic Notification System** - The feature enables automatic notifications to all members of a shared calendar group when a participant's schedule changes from "busy" to "free" status. The system monitors calendar events and triggers notifications when classes end, allowing team members to coordinate meetings in real-time. Notifications are queued locally when offline and delivered when connectivity is restored, ensuring no coordination opportunities are missed.
+
+* **User Lookup and Member Management** - The group detail screen includes comprehensive member management through the `getAllUsers()` repository method that fetches all available users from Firestore for member selection. The system implements email-to-UID conversion using the `_emailsToUids()` helper function that resolves email addresses to user IDs before creating or updating groups. Members can be added or removed with immediate local updates and background synchronization, and the interface provides visual feedback about member status and availability patterns.
+
+
 ## Swift (iOS)
 
 ### Authentication (Julian)
