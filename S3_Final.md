@@ -409,24 +409,24 @@ we’ll use NSCache as an in-memory cache for two small but high-impact artifact
 
 **Create one shared cache per type**
 
-*Sorted IDs cache: small countLimit (≈ 50 combos).
-*Badges cache: countLimit (≈ 256) and a totalCostLimit (≈ 8 MB).
+* Sorted IDs cache: small countLimit (≈ 50 combos).
+* Badges cache: countLimit (≈ 256) and a totalCostLimit (≈ 8 MB).
 For images, use a simple “cost” proportional to size (e.g., width × height × 4).
 
 **Use on interaction**
 On screen appear or when filter/sort changes:
 
-*Hit → render immediately from cache.
-*Miss → read/order from SQLite or draw the badge, store in cache, then render.
+* Hit → render immediately from cache.
+* Miss → read/order from SQLite or draw the badge, store in cache, then render.
 
-**Invalidate when data changes**
+** Invalidate when data changes**
 
-*If subjects for the term are added/edited, drop entries for that termKey (or bump key version from v1 to v2).
-*If you change the ordering logic, bump the version to refresh all.
+* If subjects for the term are added/edited, drop entries for that termKey (or bump key version from v1 to v2).
+* If you change the ordering logic, bump the version to refresh all.
 
 **Keep it observable**
 
-*Log a tiny hit/miss counter to verify the effect during viva (you should see near-instant toggles after the first computation).
+* Log a tiny hit/miss counter to verify the effect during viva (you should see near-instant toggles after the first computation).
 
 </details>
 
