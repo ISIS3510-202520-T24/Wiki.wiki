@@ -381,23 +381,23 @@ Strategies: Core Data operations use dedicated background context management thr
 
 ## iOS
 
-### Offline Manager / PROACTIVE DATA CACHING
+### Offline Manager / PROACTIVE DATA CACHING (Ángel)
 
 Strategies: The OfflineManager implements a sophisticated proactive caching strategy that automatically prepares essential data for offline usage when the user is logged in and online. The system caches assignments, holidays for the current year based on user's selected country, and course information using CoreData as the persistent storage layer. The cache includes intelligent data age validation with a 7-day freshness threshold, automatic size calculation for cached data, and selective cache clearing capabilities. The strategy includes network state monitoring to trigger cache updates when connectivity is restored and provides users with detailed cache status information including data size, age, and availability metrics.
 
-### Assignment Repository / IN-MEMORY CACHE WITH PERSISTENCE FALLBACK
+### Assignment Repository / IN-MEMORY CACHE WITH PERSISTENCE FALLBACK (Ángel)
 
 Strategies: The AssignmentRepository employs a multi-layered caching approach with an in-memory cache as the primary fast-access layer and persistent storage as fallback. When fetching assignments by ID, the system first checks the local in-memory assignments array for immediate retrieval before falling back to the data provider layer. This strategy provides instant UI responsiveness while maintaining data consistency through background synchronization. The cache is automatically updated when assignments are created, modified, or deleted, ensuring the in-memory state stays synchronized with the persistent storage layer.
 
-### User Preferences / LIGHTWEIGHT PERSISTENT STORAGE
+### User Preferences / LIGHTWEIGHT PERSISTENT STORAGE (Ángel)
 
 Strategies: The UserPreferencesManager implements a lightweight caching strategy using UserDefaults for storing user configuration and application state. Each preference change is immediately persisted using property observers, ensuring data consistency across app launches. The system includes comprehensive preference management with export/import capabilities for backup and migration scenarios. The caching strategy supports both simple data types and complex objects through JSON serialization, with automatic fallback to default values when cached data is unavailable or corrupted.
 
-### Holiday Data / API RESPONSE CACHING WITH FALLBACK
+### Holiday Data / API RESPONSE CACHING WITH FALLBACK (Ángel)
 
 Strategies: The HolidayViewModel implements a multi-tier caching strategy that first attempts to fetch fresh data from external APIs, immediately caches successful responses to CoreData for offline access, and provides intelligent fallback to cached data when APIs are unavailable. The system includes background saving operations to avoid blocking the UI thread, comprehensive error handling with graceful degradation, and automatic cache validation based on country and year parameters. The caching strategy ensures users always have access to holiday information regardless of network conditions while maintaining data freshness when possible.
 
-### Data Synchronization Manager / PENDING OPERATIONS CACHE
+### Data Synchronization Manager / PENDING OPERATIONS CACHE (Ángel)
 
 Strategies: The DataSynchronizationManager maintains a persistent queue of pending synchronization operations using UserDefaults with JSON encoding for cross-session persistence. The cache includes comprehensive metadata for each pending operation including creation timestamps, operation types, and payload data. This strategy ensures that user actions are preserved even when the app is terminated or crashes, allowing for proper synchronization when connectivity is restored. The system provides detailed diagnostics about pending operations and implements efficient batch processing for optimal network usage.
 
