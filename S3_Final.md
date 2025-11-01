@@ -121,6 +121,15 @@ Assigned: Ángel Farfán Arcila
 
 * Predictive Analytics and Workload Management Features - The insights system provides advanced workload prediction capabilities that identify peak assignment periods, analyze upcoming deadline clusters, and suggest proactive time management strategies. Users receive early warning notifications about heavy workload days, recommendations for task distribution, and smart suggestions for maintaining academic momentum. The system tracks long-term productivity trends and provides actionable insights for improving study habits and assignment completion rates.
 
+
+### Settings (Ángel)
+
+* User Profile and Account Management Features - The Settings view provides comprehensive user profile management with avatar display, account information editing, and connection status indicators showing online/offline state. Users can view their profile details including name and email, with visual indicators for account status and data synchronization state. The interface includes a clean profile section with circular avatar display and hierarchical information layout.
+
+* App Preferences and Customization Features - The platform offers extensive customization options including country selection for localized content and holidays, theme selection with light, dark, and system-adaptive modes, and language preferences supporting multiple languages with system integration. Users can configure notification settings with customizable default times, enable or disable various app features, and set personal preferences for optimal user experience with real-time preference synchronization.
+
+* Data Synchronization and Connectivity Management Features - The settings include sophisticated data management capabilities with real-time sync status monitoring, manual and automatic synchronization options, and configurable sync frequency settings (manual, hourly, daily, automatic). Users can access offline settings for managing cached data, view sync diagnostics with detailed connection information and pending sync counts, and control data management including cache size monitoring and selective data clearing with comprehensive offline functionality controls.
+
 </details>
 
 <details>
