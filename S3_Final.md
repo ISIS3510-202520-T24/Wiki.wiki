@@ -24,7 +24,13 @@
 
 **Rationale:** Measuring the loading time helps ensure a smooth user experience, as delays in starting the app can negatively affect engagement and retention. This question focuses on performance metrics that are internally monitored by the development team to detect bottlenecks and maintain optimal performance.
 
+## Type 3
 
+### BQ 3.1
+
+**Question:** What percentage of academic subjects created by users have all the necessary data fields (i.e., total credits and individual assignment weights) filled out to enable automatic GPA calculation?
+
+**Rationale:** This question measures the rate of "successful feature adoption," going beyond simple usage clicks to determine if users are engaging deeply enough to unlock the feature’s core value (automatic GPA calculation). The purpose is to identify potential friction points or a lack of perceived value in the grade-tracking workflow, providing a clear metric to guide UX improvements or user education efforts for this key feature.
 
 ## Type 4        
                                                                                                                                                             
