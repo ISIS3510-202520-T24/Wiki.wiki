@@ -170,12 +170,43 @@ Scenarios:
 
 ## iOS
 
-### Login
-We keep auth flows simple and predictible: first-time actions are network-bound, returning users benefit from cached session bootstrap, snd both screens show clear fallbacks when offline.
+### Login/ Sign Up
+We implement one cohesive EC approach around Login (session bootstrap + profile) and Signup (account creation). It covers read-like flows (cached session/profile) and write flows (credential verification, account create), aligned to the deck’s “RECAP of data caching + retrieving strategies” and “Data fetching strategies.”
 **Chosen patterns**
 
+* Login - Session profie: #5 Cache-then-Network, show cached session/profile instantly (e.g., last user/email/avatar), then validate the token with the backend and update both cache and UI when the response arrives. This yields fast perceived performance and converges to fresh data
+* Login - Session: #3 Network-falling-back-to-Cache — if the device is offline or the validation times out, we keep the last known local state and schedule a re-validation when connectivity returns (avoid blank screens).
+* Login - Session: #6 Generic Fallback (first run) — if there’s no cache (first app open on a device), render a clear skeleton with “Retry,” not an empty or blocked view.
+* Login - Auth operations: #2 Network-only — verifying credentials requires a server round-trip; we don’t “fake-login” offline. If offline, keep inputs, explain the state, and let the user retry when online.
+* Sign up- Account creation: #2 Network-only — creating accounts is non-idempotent and needs server consensus; we preserve the filled form locally and surface a #6 Generic Fallback when offline (no silent failures). After success, fetch profile and #4 Cached-on-network-response to make subsequent screens instant.
 
+**EC Scenarios (what we manage & how the app behaves)**
+---
+**EC-L1 — “Attempt Login while Offline”**
+**Context change:** The user taps Login with no internet.
+System reaction: #2 Network-only for actual verification → we don’t authenticate offline. If biometrics + cached profile exist, we can unlock a limited offline UI (read-only cached content) while queueing a background session validation for when connectivity returns. Clear message + Retry; no stuck loaders. (avoid anti-patterns: Blocked app, Stuck progress and Non-informative message).
+---
+**EC-L2 — “Open Login with Connection”**
+**Context change:** The user opens login with internet available.
+**System reaction:** #5 Cache-then-Network → show cached session/profile immediately; validate token; update cache + UI on response.
+---
+**EC-L3 — “Open Login without Connection”**
+**Context change:** The user is offline.
+**System reaction:** #3 Network-falling-back-to-Cache → show cached session/profile; schedule re-validation when back online; display an informative offline banner (avoid anti-pattern  Non-informative message).
+---
+**EC-L4 — “First Launch, No Cache”**
+**Context change:** First app open on a device, no cached identity/profile, and no internet.
+**System reaction:** #6 Generic Fallback → show a minimal placeholder and a Retry button (not a blocked or empty app). When online, fetch and fill the cache. (Avoid anti-pattern Lost content).
+---
+**EC-SU1 — “Attempt Signup while Offline”**
+**Context change:** The user fills the signup form but has no internet.
+**System reaction:** #2 Network-only → do not attempt local account creation. Preserve the draft locally and surface #6 Generic Fallback with a clear explanation + Retry. (Avoid anti-patterns Blocked app, Stuck progress, Non-informative messag and Non-existent result notification).
+---
+**EC-SU2 — “Signup with Connection”**
+**Context change:** The user submits the form with internet available.
+**System reaction:** #2 Network-only to create the account; on success, immediately fetch the initial profile and #4 Cached-on-network-response so the next screens render instantly.
 
+---
 ### Term / Create Course
 We implement one simple, cohesive EC strategy around Courses → Add Course and the Course List. It covers write (offline create) and read (list) flows with minimal code, while aligning to the class “RECAP of data caching + retrieving strategies” and “Data fetching strategies.” 
 
