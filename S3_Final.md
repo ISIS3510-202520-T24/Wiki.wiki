@@ -259,28 +259,28 @@ Strategies: The main app initialization process implements graceful startup stra
 ## iOS
 
 
-### Settings / USER PREFERENCES MANAGEMENT
+### Settings / USER PREFERENCES MANAGEMENT (Ángel)
 
 Strategies: The Settings implementation utilizes UserDefaults as the primary local storage mechanism for user preferences, employing a reactive @Published property pattern that automatically persists changes to disk upon value modification. The system stores configuration data including theme preferences, notification settings, country selection, sync frequency, and feature toggles using strongly-typed keys with fallback default values. Export and import functionality is implemented through JSON serialization to the device's documents directory, allowing users to backup and restore their complete preference configurations across app installations.
 
-### Assignments / CORE DATA PERSISTENCE
+### Assignments / CORE DATA PERSISTENCE (Ángel)
 
 Strategies: The Assignments feature implements a sophisticated Core Data persistence layer using NSPersistentContainer with automatic merging and conflict resolution through NSMergeByPropertyObjectTrumpMergePolicy. The system employs NSFetchRequest with predicates for user-specific data isolation, NSBatchDeleteRequest for efficient bulk operations, and maintains referential integrity through Core Data relationships between AssignmentEntity, SubtaskEntity, and AttachmentEntity. Entity mapping is handled through extension methods that convert between Core Data entities and domain models, ensuring data consistency across persistence boundaries.
 
-### Shared Calendars / HYBRID STORAGE APPROACH
+### Shared Calendars / HYBRID STORAGE APPROACH (Ángel)
 
 Strategies: The Shared Calendars feature utilizes a hybrid storage strategy combining CoreDataSharedCalendarDataProvider for local persistence with Firebase synchronization capabilities. The system maintains local copies of calendar groups using SharedCalendarEntity and GroupMemberEntity with automatic fallback to local storage when offline. Data synchronization employs optimistic updates with rollback mechanisms on save failures, and implements cascade deletion for related entities while preserving data integrity through context.save() operations with error handling.
 
 
-### Holidays / BACKGROUND PERSISTENCE
+### Holidays / BACKGROUND PERSISTENCE (Ángel)
 
 Strategies: The Holidays feature implements background persistence strategies where API-fetched holiday data is automatically cached to local Core Data storage using CoreDataHolidayDataProvider. The system employs asynchronous save operations that don't block the UI, implements country and year-based data organization using NSPredicate filtering, and provides automatic fallback to cached data when external APIs fail. Data freshness is maintained through user preference synchronization and intelligent cache invalidation based on country selection changes.
 
-### Migration Service / VERSION-AWARE DATA MANAGEMENT
+### Migration Service / VERSION-AWARE DATA MANAGEMENT (Ángel)
 
 Strategies: The Migration Service implements version-aware local storage management using UserDefaults for tracking app version history and migration states. The system performs automatic data consistency checks, implements progressive migration strategies for Core Data schema evolution, and maintains backward compatibility through version-specific migration handlers. Corrupted data cleanup is achieved through NSFetchRequest queries with orphaned entity detection, and the system provides sample data population for fresh installations while preserving user data integrity across updates.
 
-### Courses / List Courses
+### Courses / List Courses 
 
 We make this screen offline-first by using SQLite as the local source of truth and a SWR flow: the VM renders immediately from SQLite when the view appears, then refreshes in the background from Firestore and merges the results back into SQLite in a single transaction. The UI observes the DB, not the network, so it updates automatically when rows change. We’ll index queries by (userId, termKey). Data stored per course is the minimal set needed for listing: id, userId, termKey, name, code, credits, instructor, color, semester, year, createdAt, updatedAt. When we fetch the entire term, we “mirror” it locally. 
 
