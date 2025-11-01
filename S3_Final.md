@@ -76,7 +76,7 @@ Assigned: Ángel Farfán Arcila
 **Login Screen**
 * Email + password sign-in via Firebase Authentication.
 * Biometric quick login (Fingerprint/Face) backed by Android Keystore via local_auth
-* Offline login (EC) after first online success: Stores salted PBKDF2-HMAC-SHA256 verifier (no plaintext) + salt + iterations in SecureStorage. When offline, password is verified locally; on success, we bootstrap a local session and navigate to Today. TTL for the offline verifier (~90 days) and automatic invalidation on logout/online password change.
+* Offline login (EC) after first online success: Stores salted PBKDF2-HMAC-SHA256 verifier (no plaintext) + salt + iterations in SecureStorage. When offline, the password is verified locally; on success, we bootstrap a local session and navigate to Today. TTL for the offline verifier (~90 days) and automatic invalidation on logout/online password change.
 * Auto-cache of user settings in SharedPreferences (local/private) post sign-in (no prompts).
 * Error handling: friendly messages for invalid credentials, network failures, and biometric fallback to password.
 * Connectivity-safe UX: friendly errors, no blocking spinners, offline banner on failures.
@@ -528,4 +528,7 @@ On screen appear or when filter/sort changes:
 <details>
 <summary><h1> Ethics Video </h1></summary>
 <be>
+
 [YouTube](https://youtu.be/TBWh2EV3AY0)
+
+</details>
