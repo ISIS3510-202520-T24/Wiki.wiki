@@ -419,7 +419,7 @@ On screen appear or when filter/sort changes:
 * Hit → render immediately from cache.
 * Miss → read/order from SQLite or draw the badge, store in cache, then render.
 
-** Invalidate when data changes**
+**Invalidate when data changes**
 
 * If subjects for the term are added/edited, drop entries for that termKey (or bump key version from v1 to v2).
 * If you change the ordering logic, bump the version to refresh all.
