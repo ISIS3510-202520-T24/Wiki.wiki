@@ -160,11 +160,11 @@ This approach guarantees the list works and feels instant even without internet,
 
 **Steps**
 
-1. Define the table courses and create the index on (userId, termKey).
+1. Define the table courses and create an index.
 
-2. Implement a LocalRepo with fetchCourses, upsertCourses, and for full-term fetch deleteMissing(termKey, keepIds).
+2. Implement a LocalRepo with fetchCourses, upsertCourses, and for full-term fetch deleteMissing.
 
-3. In the VM’s onAppear: read from SQLite and render; if the TTL for that term is stale (or on pull-to-refresh), call refreshCourses in the background.
+3. In the VM’s onAppear: read from SQLite and render, call refreshCourses in the background.
 
 4. The RemoteRepo queries Firestore by user + term, maps to local models, and returns a batch.
 
