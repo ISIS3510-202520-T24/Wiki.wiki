@@ -63,16 +63,22 @@ Assigned: Ángel Farfán Arcila
 
 ## Dart (Android)
 
-### Authentication
+
+###  Authentication (Sebastián Contreras Salazar)
 **Login Screen**
-* [Feature]
-* [Feature]
-* [Feature]
+* Email + password sign-in via Firebase Authentication.
+* Biometric quick login (Fingerprint/Face) backed by Android Keystore via local_auth
+* Offline login (EC) after first online success: Stores salted PBKDF2-HMAC-SHA256 verifier (no plaintext) + salt + iterations in SecureStorage. When offline, password is verified locally; on success, we bootstrap a local session and navigate to Today. TTL for the offline verifier (~90 days) and automatic invalidation on logout/online password change.
+* Auto-cache of user settings in SharedPreferences (local/private) post sign-in (no prompts).
+* Error handling: friendly messages for invalid credentials, network failures, and biometric fallback to password.
+* Connectivity-safe UX: friendly errors, no blocking spinners, offline banner on failures.
 
 **Register Screen**
-* [Feature]
-* [Feature]
-* [Feature]
+* Account creation with Firebase Authentication (email + password).
+* Client-side validation: required fields, email format, and basic password checks.
+* Profile image support with on-device compression + cache for fast preview and low upload time.
+* Secure bootstrap: on successful sign-up, seeds SecureStorage so biometric and offline login work on the next launch.
+* Session completion and routing to the app after sign-up
 
 ## Swift (iOS)
 
@@ -144,8 +150,20 @@ Assigned: Ángel Farfán Arcila
 
 ## Android
 
-### [PANTALLA/FEATURE]
-[Estrategias]
+### Login / Registration
+Chosen strategies:
+* First ever login / sign-up: Network-only (must be online).
+
+* Returning login (after first success): Cache-then-Network for session bootstrap + local password verification (PBKDF2) when offline.
+
+* Settings/user preferences: Cached on network response; stored in SharedPreferences.
+
+* Generic fallback: no “stuck loader”—we show cached state or clear guidance and allow retry.
+
+Scenarios:
+* EC-A1: “Login offline (returning user)” Context: user is offline. Reaction: verify locally (PBKDF2), start local session, go to Today, queue analytics; clear banner when network returns.
+* EC-A2: “Sign-up with flaky network” Context: image chosen, network jitters. Reaction: image is already compressed & cached; upload retries with backoff; UI remains responsive; if final failure, the cached image persists for next attempt.
+* EC-A3: “Password changed online” Context: user changed password on server. Reaction: next online contact invalidates local verifier; user must re-authenticate online; offline login fails with clear copy.
 
 ### [PANTALLA/FEATURE]
 [Estrategias]
@@ -273,8 +291,8 @@ Strategies: The main app initialization process implements graceful startup stra
 
 ## Android
 
-### [PANTALLA/FEATURE]
-[Estrategias]
+### Sign-in/ local Storage (Sebastián Contreras Salazar):
+On Android we followed a storage memory tree by separating sensitive secrets from lightweight preferences: the offline-auth verifier (salted PBKDF2-HMAC-SHA256 + salt + iterations + last-online timestamp) is stored in SecureStorage (Android Keystore → Local › Private › App-specific), while user settings (theme, toggles, etc.) live in SharedPreferences (Local › Private › Preferences). Our domain data continues in Drift/SQLite (Local › Private › DB) and identity/data truth remains in Firebase remotely. This layout keeps secrets in the secure bucket, preferences fast and private, and the DB as the local source of truth—fully aligned with the course storage diagram.
 
 ## iOS
 
@@ -329,8 +347,8 @@ This approach guarantees the list works and feels instant even without internet,
 
 ## Android
 
-### [PANTALLA/FEATURE]
-[Estrategias]
+### Login/Registration (Sebastián Contreras Salazar)
+All heavy work runs off the main isolate: PBKDF2 hashing, image decode/compression, and analytics/event flush happen in background tasks (with exponential backoff for uploads), while only navigation and UI binding stay on the main thread. This keeps login/sign-up jank-free, makes retries resilient under flaky networks, and preserves responsiveness even when doing crypto or image processing.
 
 ### [PANTALLA/FEATURE]
 [Estrategias]
@@ -385,8 +403,8 @@ Strategies: Core Data operations use dedicated background context management thr
 
 ## Android
 
-### [PANTALLA/FEATURE]
-[Estrategias]
+### Registration, avatars, and settings(Sebastián Contreras Salazar)
+The registration flow now caches avatars: selected images are down-scaled, compressed, and cached so previews are instant and retries don’t re-encode/re-upload; Settings reuses the same cached bitmap for sub-50 ms re-renders. After a successful online sign-in we also persist user settings to SharedPreferences to bootstrap the UI offline without prompts. Cache entries are refreshed on successful network responses and cleaned on logout/password change so the view always converges to fresh data when connectivity returns. Also, the burger menu includes a new Settings entry that shows the user avatar loaded from the image cache (with a graceful placeholder and offline tolerance); tapping opens profile/preferences where changes are written atomically to SharedPreferences and reflected immediately in the UI. This gives a snappy, consistent experience on revisits and during poor connectivity, with the avatar and settings always available from local storage.
 
 ## iOS
 
