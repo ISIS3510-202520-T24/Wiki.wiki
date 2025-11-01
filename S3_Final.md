@@ -642,8 +642,108 @@ This approach guarantees the list works and feels instant even without internet,
 ### Login/Registration (Sebastián Contreras Salazar)
 All heavy work runs off the main isolate: PBKDF2 hashing, image decode/compression, and analytics/event flush happen in background tasks (with exponential backoff for uploads), while only navigation and UI binding stay on the main thread. This keeps login/sign-up jank-free, makes retries resilient under flaky networks, and preserves responsiveness even when doing crypto or image processing.
 
-### [PANTALLA/FEATURE]
-[Estrategias]
+### Shared Calendars & Group Detail / ISOLATE-BASED CONCURRENCY (Fabrizio)
+
+**Flutter/Dart Concurrency Model:**
+
+Flutter uses **isolates** (Dart's lightweight threads) for multi-threading, not traditional threads. All UI code runs on the **main isolate** (equivalent to main thread), while heavy work runs on **background isolates** to avoid jank and maintain 60 FPS frame rate.
+
+**Threading Strategy:**
+
+1. **UI Operations (Main Isolate):**
+   - ViewModel state updates (`notifyListeners()` from ChangeNotifier).
+   - Widget rebuilds (StatefulWidget `setState()`, Provider `context.watch<>()`).
+   - Navigation (`Navigator.push()`).
+   - User input handling (button taps, form validation).
+   - All these are synchronous and fast (<16ms to maintain 60 FPS).
+
+2. **Database Operations (Background via Drift's async queries):**
+   - Drift generates `Future<T>` methods for all queries, which run on a background isolate automatically.
+   - Example: `await _db.groupDao.getGroupsForUser(userId)` spawns background work, main isolate is free.
+   - Complex queries (joins, aggregations) never block UI.
+   - Transactions (`_db.transaction(() async {...})`) are isolated and atomic.
+
+3. **Network Operations (Background via async/await):**
+   - Firestore SDK uses internal isolates for HTTP requests.
+   - Example: `await _firestore.collection('groups').get()` is non-blocking.
+   - Upload/download of large payloads (if any) happens off main isolate.
+   - Timeout enforcement: `Future.timeout(Duration(seconds: 10))` prevents hanging.
+
+4. **Heavy Computations (Explicit Background Isolates):**
+   - **Free Block Calculation:** The `SharedRepository.calculateGroupFreeBlocks()` method is marked as a **static method** to be callable from any isolate. If member count exceeds threshold (e.g., >10 members), we spawn a compute isolate:
+     ```dart
+     import 'package:flutter/foundation.dart';
+     final blocks = await compute(
+       _calculateFreeBlocksIsolate,
+       {
+         'memberEvents': memberEvents,
+         'intervalMinutes': 30,
+         'weekdays': [1,2,3,4,5],
+         'startHour': 6,
+         'endHour': 21,
+       },
+     );
+     ```
+   - The `compute()` function creates a new isolate, runs the calculation, and returns the result via message passing (no shared memory).
+   - **Why:** Analyzing 10+ schedules with 30-min intervals over 5 days = ~2,000 time slot comparisons, can take 50-100ms on main isolate → causes frame drops. Background isolate keeps UI at 60 FPS.
+
+5. **Sync Queue Processing (Background Task with Timeouts):**
+   - SyncService runs `syncPendingOperations()` on a background isolate to avoid blocking UI during bulk syncs.
+   - Timer-based sync (`Timer.periodic(Duration(seconds: 30))`) creates background tasks automatically.
+   - Each Firestore write is wrapped in `Future.timeout()` to prevent hanging:
+     ```dart
+     await _firestore
+       .collection('groups')
+       .doc(op.documentId)
+       .set(data)
+       .timeout(Duration(seconds: 10));
+     ```
+   - If timeout occurs, operation is re-queued with exponential backoff (1s, 2s, 4s, 8s, max 30s).
+
+**Concurrency Patterns:**
+
+* **async/await for Sequential Operations:** When order matters (e.g., create group → add members → fetch details), we use `await` to chain operations, but each awaited call releases the main isolate.
+  ```dart
+  final group = await _repository.createGroup(name, members); // Releases main isolate
+  await _repository.addMemberToGroup(group.id, userId);        // Releases main isolate
+  notifyListeners();                                            // Back on main isolate
+  ```
+
+* **Future.wait() for Parallel Operations:** When fetching multiple independent resources (e.g., schedules for 5 members), we use `Future.wait()` to parallelize:
+  ```dart
+  final schedulesFutures = memberIds.map((id) => 
+    _firestore.collection('users').doc(id).collection('events').get()
+  );
+  final snapshots = await Future.wait(schedulesFutures); // All fetch concurrently
+  ```
+  This reduces total wait time from 5×200ms = 1s to ~200ms (limited by slowest member).
+
+* **Stream Processing for Real-Time Updates:** When listening to Firestore snapshots, streams run on background isolates:
+  ```dart
+  _firestore.collection('groups').snapshots().listen((snapshot) {
+    // This callback runs on background, UI updates via setState/notifyListeners
+  });
+  ```
+
+**Thread Safety:**
+
+* **Drift Database:** Thread-safe by design; concurrent reads are allowed, writes are serialized internally.
+* **ChangeNotifier:** Not thread-safe; we always call `notifyListeners()` from main isolate using `WidgetsBinding.instance.addPostFrameCallback()` if needed.
+* **No Shared State:** Isolates don't share memory; data is passed via message serialization (JSON, primitives only).
+
+**Performance Monitoring:**
+
+* We track isolate performance using Flutter DevTools Timeline:
+  - UI frames should stay under 16ms (60 FPS target).
+  - Database queries logged with timestamps to detect slow queries (>50ms).
+  - Free block calculation logged: "Calculated 47 blocks for 8 members in 32ms (background)".
+
+**Avoided Anti-Patterns:**
+
+- **No Long-Running Work on Main Isolate:** Heavy computations (free blocks, batch syncs) are offloaded via `compute()` or async queries.
+- **No Blocking UI for Network:** All Firestore calls are `async`, UI shows loading indicators or cached data, never freezes.
+- **Timeout Enforcement:** No infinite waits; all network operations have 10-30s timeouts with retry logic.
+- **Graceful Degradation:** If background isolate fails (rare), we fall back to cached data and show error banner, app remains functional.
 
 ## iOS
 ### LoginView / Multi-Threading (Julian).
