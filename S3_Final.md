@@ -79,7 +79,7 @@ Assigned: Ángel Farfán Arcila
 * [Feature]
 
 ### Shared/Group (Ángel)
-**Shared Calendars*
+**Shared Calendars**
 * [Feature]
 * [Feature]
 * [Feature]
