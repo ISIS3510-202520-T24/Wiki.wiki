@@ -244,7 +244,7 @@
 
 ## Android
 
-### Login / Registration (Sebastián Contreras Salazar)
+### Login / Registration
 Chosen strategies:
 * First ever login / sign-up: Network-only (must be online).
 
@@ -259,7 +259,7 @@ Scenarios:
 * EC-A2: “Sign-up with flaky network” Context: image chosen, network jitters. Reaction: image is already compressed & cached; upload retries with backoff; UI remains responsive; if final failure, the cached image persists for next attempt.
 * EC-A3: “Password changed online” Context: user changed password on server. Reaction: next online contact invalidates local verifier; user must re-authenticate online; offline login fails with clear copy.
 
-### Shared Calendars & Group Detail (Fabrizio)
+### Shared Calendars & Group Detail
 
 **Chosen Patterns**
 
@@ -567,10 +567,10 @@ Strategies: The main app initialization process implements graceful startup stra
 
 ## Android
 
-### Sign-in/ local Storage (Sebastián Contreras Salazar):
+### Sign-in/ local Storage:
 On Android we followed a storage memory tree by separating sensitive secrets from lightweight preferences: the offline-auth verifier (salted PBKDF2-HMAC-SHA256 + salt + iterations + last-online timestamp) is stored in SecureStorage (Android Keystore → Local › Private › App-specific), while user settings (theme, toggles, etc.) live in SharedPreferences (Local › Private › Preferences). Our domain data continues in Drift/SQLite (Local › Private › DB) and identity/data truth remains in Firebase remotely. This layout keeps secrets in the secure bucket, preferences fast and private, and the DB as the local source of truth—fully aligned with the course storage diagram.
 
-### Shared Calendars & Group Detail / LOCAL-FIRST WITH DRIFT (Fabrizio)
+### Shared Calendars & Group Detail / LOCAL-FIRST WITH DRIFT
 
 **Storage Architecture:**
 
@@ -678,10 +678,10 @@ This approach guarantees the list works and feels instant even without internet,
 
 ## Android
 
-### Login/Registration (Sebastián Contreras Salazar)
+### Login/Registration
 All heavy work runs off the main isolate: PBKDF2 hashing, image decode/compression, and analytics/event flush happen in background tasks (with exponential backoff for uploads), while only navigation and UI binding stay on the main thread. This keeps login/sign-up jank-free, makes retries resilient under flaky networks, and preserves responsiveness even when doing crypto or image processing.
 
-### Shared Calendars & Group Detail / ISOLATE-BASED CONCURRENCY (Fabrizio)
+### Shared Calendars & Group Detail / ISOLATE-BASED CONCURRENCY
 
 **Flutter/Dart Concurrency Model:**
 
@@ -871,11 +871,10 @@ Strategies: Core Data operations use dedicated background context management thr
 
 ## Android
 
-### Registration, avatars, and settings(Sebastián Contreras Salazar)
+### Registration, avatars, and settings
 The registration flow now caches avatars: selected images are down-scaled, compressed, and cached so previews are instant and retries don’t re-encode/re-upload; Settings reuses the same cached bitmap for sub-50 ms re-renders. After a successful online sign-in we also persist user settings to SharedPreferences to bootstrap the UI offline without prompts. Cache entries are refreshed on successful network responses and cleaned on logout/password change so the view always converges to fresh data when connectivity returns. Also, the burger menu includes a new Settings entry that shows the user avatar loaded from the image cache (with a graceful placeholder and offline tolerance); tapping opens profile/preferences where changes are written atomically to SharedPreferences and reflected immediately in the UI. This gives a snappy, consistent experience on revisits and during poor connectivity, with the avatar and settings always available from local storage.
 
-### Shared Calendars & Group Detail / MULTI-LAYER CACHING STRATEGY (Fabrizio)
-
+### Shared Calendars & Group Detail / MULTI-LAYER CACHING STRATEGY
 **Caching Architecture:**
 
 We implement a **3-tier caching strategy** combining in-memory, persistent, and computed caches for optimal performance:
