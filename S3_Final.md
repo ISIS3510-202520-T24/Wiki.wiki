@@ -76,16 +76,22 @@ Assigned: Ángel Farfán Arcila
 
 ## Swift (iOS)
 
-### Authentication
+### Authentication (Julian)
 **Login Screen**
-* [Feature]
-* [Feature]
-* [Feature]
+* Email + password sign-in via Firebase Authentication.
+* Biometric quick login (Face ID / Touch ID) that reads credentials from Keychain; never stored in UserDefaults.
+* Session persistence, reuses currentUser across launches; Firebase refreshes tokens.
+* Offline tolerance (post-login): if a valid local session exists, the app opens with cached data; remote actions surface connectivity errors instead of blocking UI.
+* Error handling: friendly messages for invalid credentials, network failures, and biometric fallback to password.
+* Connectivity feedback: offline banner + graceful retries during sign-in attempts.
 
 **Register Screen**
-* [Feature]
-* [Feature]
-* [Feature]
+* Account creation with Firebase Authentication (email + password).
+* Client-side validation: required fields, email format, and basic password checks.
+* Secure bootstrap, on successful sign-up, seeds Keychain so biometric login works next time.
+* Session completion and routing, user ends signed-in and is routed to the app; token lifecycle handled by Firebase.
+* Error handling, clear messages for duplicate email, weak password, and network issues.
+
 
 ### Shared/Group (Ángel)
 
