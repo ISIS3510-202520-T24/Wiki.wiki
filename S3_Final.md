@@ -835,6 +835,158 @@ Strategies: Core Data operations use dedicated background context management thr
 ### Registration, avatars, and settings(Sebastián Contreras Salazar)
 The registration flow now caches avatars: selected images are down-scaled, compressed, and cached so previews are instant and retries don’t re-encode/re-upload; Settings reuses the same cached bitmap for sub-50 ms re-renders. After a successful online sign-in we also persist user settings to SharedPreferences to bootstrap the UI offline without prompts. Cache entries are refreshed on successful network responses and cleaned on logout/password change so the view always converges to fresh data when connectivity returns. Also, the burger menu includes a new Settings entry that shows the user avatar loaded from the image cache (with a graceful placeholder and offline tolerance); tapping opens profile/preferences where changes are written atomically to SharedPreferences and reflected immediately in the UI. This gives a snappy, consistent experience on revisits and during poor connectivity, with the avatar and settings always available from local storage.
 
+### Shared Calendars & Group Detail / MULTI-LAYER CACHING STRATEGY (Fabrizio)
+
+**Caching Architecture:**
+
+We implement a **3-tier caching strategy** combining in-memory, persistent, and computed caches for optimal performance:
+
+1. **L1 Cache (In-Memory):** Fast access, volatile (cleared on app restart).
+2. **L2 Cache (SQLite):** Persistent, survives restarts, queryable.
+3. **L3 Cache (Computed Results):** Expensive calculations stored in L2, invalidated on data changes.
+
+**Tier 1 - In-Memory Caching (ViewModel Layer):**
+
+* **Purpose:** Avoid redundant database queries within the same session for frequently accessed data.
+
+* **Implementation:**
+  - `SharedViewModel` maintains a `List<models.Group> _cachedGroups` field.
+  - On first `fetchGroups()`, we query SQLite, populate `_cachedGroups`, and return.
+  - On subsequent calls within the same session, we return `_cachedGroups` immediately (~0ms).
+  - Cache is invalidated on any write operation (`addGroup()`, `updateGroup()`, etc.) by setting `_cachedGroups = null`.
+
+* **Example:**
+  ```dart
+  class SharedViewModel extends ChangeNotifier {
+    List<models.Group>? _cachedGroups;
+    
+    Future<void> fetchGroups() async {
+      if (_cachedGroups != null) {
+        print('📦 Returning in-memory cached groups (${_cachedGroups!.length})');
+        return; // UI already has data via notifyListeners
+      }
+      
+      _cachedGroups = await _repository.getGroupsForUser(userId);
+      notifyListeners();
+    }
+    
+    Future<void> addGroup(String name, List<String> memberEmails) async {
+      await _repository.createGroup(name, memberEmails);
+      _cachedGroups = null; // Invalidate cache
+      await fetchGroups();   // Refresh from L2 (SQLite)
+    }
+  }
+  ```
+
+* **Why:** Screen transitions (e.g., Shared → Group Detail → back to Shared) don't re-query SQLite, instant UI.
+
+**Tier 2 - SQLite Persistent Caching (Repository Layer):**
+
+* **Purpose:** Long-term storage of Firestore data for offline access and fast queries.
+
+* **Tables:**
+  - `groups`: Caches group documents with sync status (`synced` flag).
+  - `group_members`: Caches membership relationships.
+  - `member_schedules`: Caches user calendar events with 30-minute TTL.
+  - `free_blocks`: Caches computed availability results (see Tier 3).
+
+* **Cache Population:**
+  - On successful Firestore fetch, we `upsert` (insert or replace) rows in SQLite:
+    ```dart
+    Future<void> _cacheGroup(models.Group group) async {
+      await _db.groupDao.insertGroup(
+        db.GroupsCompanion.insert(
+          id: group.id,
+          name: group.name,
+          ownerId: group.ownerId,
+          memberIds: jsonEncode(group.memberIds),
+          createdAt: group.createdAt.millisecondsSinceEpoch,
+          updatedAt: group.updatedAt.millisecondsSinceEpoch,
+          synced: true,
+        ),
+      );
+    }
+    ```
+  - Drift's `insertGroup()` uses `INSERT OR REPLACE` SQL, ensuring no duplicates.
+
+* **Cache Reads:**
+  - Repository always reads from SQLite first (`_db.groupDao.getGroupsForUser(userId)`).
+  - If empty and online, fetch from Firestore, populate cache, return results.
+  - If offline, return cached data (may be stale, indicated by UI banner).
+
+* **Cache Freshness:**
+  - Each row has `updatedAt` timestamp (Unix millis).
+  - Background refresh triggered every 5 minutes when online: `if (now - cachedAt > 5min) { backgroundFetch(); }`.
+  - Manual refresh via pull-to-refresh gesture: clears cache, fetches fresh, re-populates.
+
+* **Cache Size Management:**
+  - Old cache entries (>7 days) purged on app startup: `DELETE FROM member_schedules WHERE cachedAt < ?`.
+  - User-initiated cache clear in Settings: truncates all tables except `sync_queue`.
+
+**Tier 3 - Computed Result Caching (Free Blocks):**
+
+* **Purpose:** Avoid recalculating expensive group availability on every screen visit.
+
+* **Algorithm Cost:** For N members, D days, H hours, I intervals: `O(N × D × H × I)` comparisons.
+  - Example: 10 members × 5 days × 15 hours × 2 intervals/hour = 1,500 comparisons (~50-100ms).
+
+* **Caching Strategy:**
+  1. Calculate free blocks using `SharedRepository.calculateGroupFreeBlocks()` (see Multi-Threading section for background isolate).
+  2. Store results in `free_blocks` table: `(groupId, weekday, startHour, startMinute, endHour, endMinute, freeMembers, calculatedAt)`.
+  3. On subsequent visits, check if cache exists and is fresh:
+     ```dart
+     final cached = await _db.freeBlockDao.getBlocksForGroup(groupId);
+     if (cached.isNotEmpty && (now - cached.first.calculatedAt < 30.minutes)) {
+       return cached; // Use cached results
+     }
+     ```
+  4. Recalculate if:
+     - Cache is older than 30 minutes.
+     - Any member's schedule changed (detected via `member_schedules.updatedAt` comparison).
+     - User manually refreshes.
+
+* **Cache Invalidation:**
+  - When a member's schedule updates (new event, edit, delete), we delete cached blocks:
+    ```dart
+    await _db.freeBlockDao.deleteBlocksForGroup(groupId);
+    ```
+  - GroupDetailViewModel detects invalidation and triggers background recalculation.
+
+* **UI Feedback:**
+  - While recalculating, show shimmer skeleton for availability grid.
+  - When cached results load, grid renders instantly (~5ms).
+
+**Caching for User Lookup (getAllUsers):**
+
+* **Problem:** Fetching all users from Firestore on every group creation is slow (200-500ms) and member names show as "User" when offline.
+* **Solution:** Cache user list in SQLite `cached_users` table with 3-tier lookup pattern:
+  - Columns: `uid`, `nick`, `email`, `avatarPath`, `cachedAt`.
+  - **Tier 1 (Cache-first):** When creating/updating groups, check `CachedUsers` table first via `UserDao.getCachedUser(uid)`.
+  - **Tier 2 (Firestore):** If not cached and online, fetch from Firestore and cache via `UserDao.cacheUser()`.
+  - **Tier 3 (Placeholder):** If offline and not cached, use "User" placeholder.
+  - Populated when `getAllUsers()` is called, batch-cached using `UserDao.cacheUsersBatch()` for efficiency.
+  - Search/filter operations work entirely from cache (instant).
+  - 1-hour TTL managed by UserDao, automatically invalidated on expiration.
+
+* **Email→UID Conversion:**
+  - `_emailsToUids()` helper function uses cached users: `users.firstWhere((u) => u.email == email).id`.
+  - No network calls during group creation/editing (except initial cache population).
+
+**User Caching Flow:**
+```
+First time (online):
+1. User opens member picker → getAllUsers() called
+2. Fetch from Firestore → Batch cache via UserDao.cacheUsersBatch()
+3. All users cached with 1-hour TTL
+
+Group creation/update (offline):
+1. createGroup()/updateGroup() called with member UIDs
+2. For each member: UserDao.getCachedUser(uid)
+3. If found: Use cached nick/email ✓
+4. If not found: Use "User" placeholder (rare if picker was used)
+5. Display correct names in UI even offline
+```
+
 ## iOS
 
 ### LoginView / Caching (Julian).
