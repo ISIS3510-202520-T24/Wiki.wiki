@@ -16,6 +16,15 @@
 
 **Rationale:** [JUSTIFICACIÓN DEL TIPO]
 
+## Type 1
+
+### BQ 1.1 for Swift
+
+**Question:** [PREGUNTA]
+
+**Rationale:** [JUSTIFICACIÓN DEL TIPO]
+
+
 
 ## Type 4        
                                                                                                                                                             
