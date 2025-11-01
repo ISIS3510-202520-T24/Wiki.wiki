@@ -176,6 +176,41 @@ We implement one simple, cohesive EC strategy around Courses → Add Course and 
 
 **System reaction:** **#6 Generic Fallback** → show a **minimal placeholder** and a **Retry** button (not a blocked or empty app). When online, fetch and fill the cache.
 
+
+### Settings View / OFFLINE MANAGEMENT (Ángel)
+
+Strategies: The Settings View implements comprehensive offline management through a dedicated OfflineManager that monitors network connectivity using NWPathMonitor and provides real-time feedback to users about their connection status. The system automatically caches essential data (assignments, holidays, courses) when online and validates data age to ensure users can work offline for up to 7 days with fresh data. Users can manually trigger cache refresh, view offline data size and age, and clear cached data when needed. The interface provides visual indicators showing whether the app can function offline and displays sync diagnostics including last sync time and pending sync operations.
+
+### Data Synchronization Manager / BACKGROUND SYNC (Ángel)
+
+Strategies: The DataSynchronizationManager implements a sophisticated background synchronization system that automatically detects network connectivity changes and triggers appropriate sync operations. When connectivity is restored, it performs a full sync to ensure data consistency, while background timers execute light syncs every 30 minutes to keep data current. The system maintains a persistent queue of pending sync operations stored in UserDefaults, allowing operations to be retried when connectivity returns. Error handling is graceful, logging failures without breaking the user interface, and the system provides real-time sync status updates to inform users of ongoing operations.
+
+### Hybrid Data Providers / SEAMLESS FALLBACK (Ángel)
+
+Strategies: The HybridDataProviders (Assignment, Course, Holiday) implement a seamless fallback strategy that automatically switches between remote Firebase and local CoreData providers based on user authentication status and network connectivity. When users are logged in and online, data flows through Firebase for real-time synchronization, but when offline or unauthenticated, the system transparently falls back to local storage without requiring any changes to the consuming code. This hybrid approach ensures data availability regardless of connectivity state while maintaining eventual consistency when the network is restored.
+
+
+### Offline Manager / SMART CACHING (Ángel)
+
+Strategies: The OfflineManager provides intelligent caching capabilities that proactively prepare the app for offline usage by downloading and storing essential data locally. The system continuously monitors network status and data freshness, calculating whether the app can function effectively offline based on cached data age and availability. When going offline, it automatically updates UI elements to inform users of their capabilities, and when connectivity returns, it triggers background data refresh. The manager maintains detailed offline status information including data size estimation, age tracking, and capability assessment to provide users with transparent feedback about offline functionality.
+
+### Assignment Repository / LOCAL-FIRST OPERATIONS (Ángel)
+
+Strategies: The AssignmentRepository implements a local-first approach where operations are cached in memory for immediate UI responsiveness while background synchronization ensures data persistence. The system maintains a local assignments array that serves as a fast-access cache, reducing the need for repeated network calls during user interactions. When fetching assignments, it first checks the local cache before falling back to network requests, and all CRUD operations update both local state and remote storage. The repository includes intelligent sorting and filtering mechanisms that work entirely from cached data, ensuring smooth user experience even during network interruptions.
+
+### Notification Service / QUEUE MANAGEMENT (Ángel)
+
+Strategies: The NotificationService implements sophisticated queue management for scheduling and tracking notifications across different connectivity states. The system maintains debouncing mechanisms to prevent duplicate notifications and stores notification scheduling state in UserDefaults for persistence across app launches. Notifications are scheduled based on pending assignments and sync status, with automatic cleanup when conditions change. The service includes fallback strategies for when notifications cannot be delivered immediately, queuing them for later delivery when system conditions improve.
+
+
+### App Initialization / GRACEFUL STARTUP (Ángel)
+
+Strategies: The main app initialization process implements graceful startup strategies that handle various connectivity scenarios during launch. The system includes timeout mechanisms to prevent hanging during network-dependent initialization tasks and continues app launch even if some initialization steps fail. When users are logged in and online, the app proactively prepares offline data and starts background sync services, but when offline, it gracefully degrades to cached data without blocking the user interface. The initialization process is designed to be resilient, ensuring users can always access the app regardless of their connectivity state at launch time.
+
+### [PANTALLA/FEATURE]
+[Estrategias]
+
+
 ### [PANTALLA/FEATURE]
 [Estrategias]
 
