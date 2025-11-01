@@ -20,7 +20,7 @@
 
 ### BQ 1.1 for Swift
 
-**Question:** [PREGUNTA]
+**Question:** What is the average app loading time across iOS and Android devices, and is it within the target performance threshold of under 1 second?
 
 **Rationale:** [JUSTIFICACIÓN DEL TIPO]
 
