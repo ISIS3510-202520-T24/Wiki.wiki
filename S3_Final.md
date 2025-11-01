@@ -319,6 +319,11 @@ On Android we followed a storage memory tree by separating sensitive secrets fro
 
 ## iOS
 
+### Login / Local Storage (Julian).
+In the AceUp-Swift project, login state is persisted with a clear split of responsibilities: UserDefaults holds only non-sensitive session context for instant UI boot (the last signed-in email, a “remember me”/biometrics flag), while the Keychain—accessed through the project’s biometric store—keeps sensitive material (the refresh/session token or, in the current build, the credential bundle gated by Face ID/Touch ID). A reactive published view model reads these hints at cold start to render the screen immediately and writes safe fields back to UserDefaults via strongly typed keys and default fallbacks whenever properties change. On successful authentication (or token refresh), the secure store updates the Keychain entry; on profile refresh, the lightweight snapshot in UserDefaults is updated so subsequent launches feel instant. Plaintext passwords are never written to UserDefaults, and Keychain reads require local authentication when biometrics are enabled. Logging out clears in-memory session state; if the user disables biometrics or chooses “Forget this device,” the app removes the Keychain entry alongside the related UserDefaults flags so the next launch starts clean.
+
+### Signup / Local Storage (AceUp-Swift).
+Signup uses local storage only to preserve non-sensitive form progress and keep onboarding resilient under flaky connectivity. The SignUpViewModel binds inputs with published and persists a minimal set of fields to UserDefaults—for example the email, country/locale choice, Terms-of-Service acceptance, and the current step index—using strongly typed keys and safe defaults so the user can resume without retyping if the app is backgrounded or the network drops. Secrets are not persisted during signup: the password remains in memory until submission, and nothing sensitive is exported or written outside the app sandbox. On successful account creation the flow clears the signup.* keys, while cancellations offer a clean slate on the next open. This approach gives the form instant, reliable state restoration on device, yet keeps server-verified creation authoritative and secure once connectivity is available.
 
 ### Settings / USER PREFERENCES MANAGEMENT (Ángel)
 
