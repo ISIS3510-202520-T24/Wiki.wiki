@@ -323,6 +323,42 @@ This approach guarantees the list works and feels instant even without internet,
 
 ## iOS
 
+### Data Synchronization Manager / ASYNC COORDINATION (Ángel)
+
+Strategies: The DataSynchronizationManager implements sophisticated multi-threading coordination using @MainActor for UI-safe state management combined with dedicated background queues for network operations. It employs a custom DispatchQueue labeled "DataSyncNetworkMonitor" for network monitoring operations while ensuring all UI updates happen on the main thread through Task { @MainActor in } blocks. The system uses Timer-based background scheduling that creates async Tasks for periodic synchronization, allowing network operations to run concurrently without blocking the user interface. Network state changes trigger automatic background sync operations using Task blocks that maintain thread safety while performing data synchronization tasks.
+
+### Today Insights Analytics / STRUCTURED CONCURRENCY (Ángel)
+
+Strategies: The TodayInsightsAnalytics service leverages Swift's structured concurrency using withTaskGroup to perform multiple analytics calculations concurrently. The system creates child tasks for different analytics operations (progress analysis, workload prediction, productivity scoring, collaboration opportunities) that run simultaneously while maintaining proper error handling and resource management. All tasks are coordinated under a single parent task group, ensuring that the insights generation completes efficiently while allowing individual analytics components to execute in parallel without blocking each other.
+
+### Assignment Repository / MAIN ACTOR ISOLATION (Ángel)
+
+Strategies: The AssignmentRepository uses @MainActor class-level isolation to ensure all repository operations maintain thread safety for UI updates while allowing async database operations to run on background threads. The repository implements async/await patterns for all CRUD operations, enabling non-blocking data access while automatically marshaling results back to the main thread for UI consumption. The system uses local caching strategies where database operations are performed asynchronously but UI state updates are immediately available through published properties that automatically notify SwiftUI views of data changes.
+
+
+### Offline Manager / NETWORK MONITORING CONCURRENCY (Ángel)
+
+Strategies: The OfflineManager implements dual-threaded architecture with network monitoring on a dedicated background queue ("OfflineManagerNetwork") while maintaining UI state on the main actor. It uses NWPathMonitor with custom queue isolation for network status detection, ensuring network operations don't block the UI thread. When network status changes are detected, the system uses Task { @MainActor in } blocks to safely update published properties and trigger UI updates. The manager coordinates background data caching operations with foreground UI feedback through careful thread boundary management.
+
+
+### Assignment ViewModels / ASYNC TASK COORDINATION (Ángel)
+
+Strategies: Assignment-related ViewModels employ Task-based async coordination for all data operations while maintaining @MainActor conformance for UI safety. The system uses async method chains where repository calls are made asynchronously but UI state updates are immediately reflected through published properties. Background operations like workload analysis and notification scheduling are coordinated through Task blocks that ensure proper completion ordering without blocking user interactions. Error handling is managed through async/await patterns that allow graceful failure recovery while maintaining UI responsiveness.
+
+### UI Integration / DISPATCH QUEUE COORDINATION (Ángel)
+
+Strategies: UI components use strategic DispatchQueue.main.asyncAfter coordination for user interaction debouncing and delayed state updates. Button interactions and notification scheduling employ guard statements and temporary state flags to prevent race conditions during async operations. The system uses defer blocks within Task contexts to ensure proper cleanup and state reset regardless of operation success or failure. UI feedback operations are carefully timed using background queue scheduling while maintaining main thread safety for all UI updates and user interaction handling.
+
+
+### App Initialization / TIMEOUT AND TASK GROUP MANAGEMENT (Ángel)
+
+Strategies: The main app initialization implements sophisticated timeout management using withThrowingTaskGroup for coordinated startup operations. The system creates multiple concurrent initialization tasks (authentication check, migration services, offline data preparation) with a timeout mechanism that prevents hanging during app launch. Background processes are properly managed with task cancellation and resource cleanup, while UI initialization is carefully coordinated to prevent race conditions during app startup. Memory warning monitoring is implemented as a separate background task that runs concurrently with other initialization operations.
+
+
+### Core Data Providers / BACKGROUND CONTEXT ISOLATION (Ángel)
+
+Strategies: Core Data operations use dedicated background context management through PersistenceController's performBackgroundTask method wrapped in async/await using withCheckedContinuation. The system isolates database writes to background contexts while ensuring thread-safe data access patterns. Batch operations and complex queries are performed on background threads with results marshaled back to the main context for UI consumption. The providers implement async protocols that abstract away the threading complexity while ensuring data consistency across context boundaries.
+
 ### [PANTALLA/FEATURE]
 [Estrategias]
 
