@@ -277,5 +277,7 @@
 <details>
 <summary><h1>Ethics Video</h1></summary>
 <be>
+
 > Link al video
+
 </details>
