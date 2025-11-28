@@ -255,7 +255,7 @@
 </details>
 
 <details>
-<summary><h1>Milti-Threading</h1></summary>
+<summary><h1>Multi-Threading</h1></summary>
 <be>
 
 ## Android
