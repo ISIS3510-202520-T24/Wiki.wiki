@@ -327,18 +327,18 @@ Future<List<CalendarEvent>> getCalendarEventsForUser(User user, Color color) asy
         .collection('terms')
         .get();
     
-    // ❌ Sequential loop - blocks for each term
+    // Sequential loop - blocks for each term
     for (var termDoc in termsSnap.docs) {
       
-      // ❌ Sequential query for subjects
+      // Sequential query for subjects
       final subjectsSnap = await termDoc.reference.collection('subjects').get();
       
-      // ❌ Sequential loop - blocks for each subject
+      // Sequential loop - blocks for each subject
       for (var subjectDoc in subjectsSnap.docs) {
         final subjectData = subjectDoc.data();
         final subjectName = subjectData['name'] ?? 'Unknown Subject';
         
-        // ❌ Sequential query for exams
+        // Sequential query for exams
         final examsSnap = await subjectDoc.reference.collection('exams').get();
         allEvents.addAll(examsSnap.docs.map((doc) {
           final data = doc.data();
@@ -354,7 +354,7 @@ Future<List<CalendarEvent>> getCalendarEventsForUser(User user, Color color) asy
           );
         }));
         
-        // ❌ Sequential query for assignments
+        // Sequential query for assignments
         final assignmentsSnap = await subjectDoc.reference.collection('assignments').get();
         allEvents.addAll(assignmentsSnap.docs.map((doc) {
           final data = doc.data();
@@ -371,7 +371,7 @@ Future<List<CalendarEvent>> getCalendarEventsForUser(User user, Color color) asy
           );
         }));
 
-        // ❌ Sequential query for classes
+        // Sequential query for classes
         final classesSnap = await subjectDoc.reference.collection('classes').get();
         for (var classDoc in classesSnap.docs) {
           final data = classDoc.data();
@@ -440,7 +440,7 @@ Future<List<CalendarEvent>> getCalendarEventsForUser(User user, Color color) asy
 
 ```dart
 Future<List<CalendarEvent>> getCalendarEventsForUser(User user, Color color) async {
-  // ⏱️ Start performance measurement
+  // Start performance measurement
   final stopwatch = Stopwatch()..start();
   
   List<CalendarEvent> allEvents = [];
@@ -479,18 +479,18 @@ Future<List<CalendarEvent>> getCalendarEventsForUser(User user, Color color) asy
         .collection('terms')
         .get();
     
-    // ✅ Parallel execution: Process all terms simultaneously
+    //Parallel execution: Process all terms simultaneously
     final termEventLists = await Future.wait(
       termsSnap.docs.map((termDoc) async {
         final subjectsSnap = await termDoc.reference.collection('subjects').get();
         
-        // ✅ Parallel execution: Process all subjects in this term simultaneously
+        //Parallel execution: Process all subjects in this term simultaneously
         final subjectEventLists = await Future.wait(
           subjectsSnap.docs.map((subjectDoc) async {
             final subjectData = subjectDoc.data();
             final subjectName = subjectData['name'] ?? 'Unknown Subject';
             
-            // ✅ Parallel execution: Load exams, assignments, and classes simultaneously
+            //Parallel execution: Load exams, assignments, and classes simultaneously
             final results = await Future.wait([
               subjectDoc.reference.collection('exams').get(),
               subjectDoc.reference.collection('assignments').get(),
@@ -574,8 +574,8 @@ Future<List<CalendarEvent>> getCalendarEventsForUser(User user, Color color) asy
     
     // ⏱️ Stop measurement and log result
     stopwatch.stop();
-    print('⏱️ [METRIC] getCalendarEventsForUser completed in ${stopwatch.elapsedMilliseconds}ms');
-    print('📊 [METRIC] Total events loaded: ${allEvents.length}');
+    print('[METRIC] getCalendarEventsForUser completed in ${stopwatch.elapsedMilliseconds}ms');
+    print('[METRIC] Total events loaded: ${allEvents.length}');
 ## Metrics
   |--Sub2--|    ← All execute simultaneously
   |--Sub3--|
@@ -610,12 +610,12 @@ Total: 1150ms
 
 | Metric | Value | Improvement |
 |--------|-------|-------------|
-| **Avg. event loading time** | **1,150ms** | **-82%** ⚡ |
+| **Avg. event loading time** | **1,150ms** | **-82%** |
 | Query execution pattern | Parallel batches | - |
 | Peak network requests/sec | 18-22 | +600% |
 | Time to first event display | 1,280ms | **-80%** |
 | DevTools Timeline duration | 1.2s (green) | **-81%** |
-| User-perceived loading | Smooth transition | ✅ |
+| User-perceived loading | Smooth transition | OK |
 | Battery impact | Low (radio active 1.2s) | **-81%** |
 
 **DevTools Screenshot Analysis (After):**
@@ -624,64 +624,10 @@ Total: 1150ms
 - Timeline Events: `getCalendarEventsForUser` duration = 1150ms
 - Log Output Example:
   ```
-  ⏱️ [METRIC] getCalendarEventsForUser completed in 1142ms
-  📊 [METRIC] Total events loaded: 387
+  [METRIC] getCalendarEventsForUser completed in 1142ms
+  [METRIC] Total events loaded: 387
   ```
-
 ---
-
-## 4. How to Measure (DevTools Guide)
-
-### Step 1: Prepare Baseline Measurement
-
-1. **Connect Device & Open DevTools:**
-   ```bash
-   flutter run --profile -d <device-id>
-   ```
-   - Profile mode enables performance profiling
-### Before Optimization
-
-| Metric | Value |
-|--------|-------|
-| Avg. event loading time | ~6,100–6,500 ms |
-| Query execution pattern | Sequential waterfall |
-| Time to first event display | 6,500 ms |
-| DevTools Timeline duration | 6.3 s |
-| Worst frame build | 18 ms |
-| Network requests (concurrent) | 2–3 |
-
-### After Optimization
-
-| Metric | Value |
-|--------|-------|
-| Avg. event loading time | ~1,100–1,200 ms |
-| Query execution pattern | Parallel batches |
-| Time to first event display | 1,280 ms |
-| DevTools Timeline duration | 1.2 s |
-| Worst frame build | 17 ms |
-| Network requests (concurrent) | 18–22 |
-   R  # Capital R for full restart
-   ```
-
-2. **Repeat Test Scenario:**
-   - Same navigation: Shared → Group Detail → Back
-   - Record timeline again
-
-3. **Compare Metrics:**
-   - Timeline duration: Should drop to ~1100-1300ms
-   - Network Tab: Should show parallel request bars
-   - LogCat: Check `[METRIC]` log output
-
-### Step 5: Verify Network Parallelization
-
-**DevTools Network Tab Analysis:**
-
-**Before:** 
-```
-Request Timeline:
-|----terms----|
-              |----subjects----|
-                              |----exams----|
 
 
 ## iOS
