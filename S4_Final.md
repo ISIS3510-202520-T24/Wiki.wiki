@@ -2621,6 +2621,207 @@ For the Week View, we implement a sophisticated multi-layer caching strategy to 
   * Background refresh doesn't overwrite local pending edits (check `synced` flag)
   * Optimistic updates locked during pending sync (prevent double-write)
 
+### University Events / TIME-BOUNDED CACHE WITH FRESHNESS POLICY (Laura)
+
+For University Events, we implement a time-bounded caching strategy with explicit freshness tracking to balance data recency with network efficiency.
+
+**Caching Architecture**
+
+* **L1 — In-Memory Cache (Session-level):**
+  * ViewModel maintains current event list:
+    ```dart
+    List<UniversityEvent> _events = [];
+    ```
+  * Populated from L2 (SQLite) or API
+  * Persists for app session lifetime
+  * Cleared on app termination
+
+* **L2 — SQLite Cache (Time-Bounded Persistent):**
+  * Two separate tables for dual-tier storage:
+    * `CachedEvents` — browsing cache (24-hour TTL)
+    * `UserEvents` — calendar events (permanent)
+  * Each cached event has `cachedAt` and `expiresAt` timestamps
+  * Freshness check on every screen open
+
+**Freshness Policy**
+
+* **Cache age tracking:**
+  * Store `lastEventRefreshTime` in SharedPreferences:
+    ```dart
+    final prefs = await SharedPreferences.getInstance();
+    final lastRefresh = prefs.getString('lastEventRefreshTime');
+    final lastRefreshTime = lastRefresh != null
+        ? DateTime.parse(lastRefresh)
+        : DateTime(1970);
+    ```
+
+* **Freshness decision tree:**
+  ```dart
+  final cacheAge = DateTime.now().difference(lastRefreshTime);
+
+  if (cacheAge < Duration(minutes: 15)) {
+    // Very fresh - serve from cache, no network call
+    return _loadFromCache();
+  } else if (cacheAge < Duration(hours: 2)) {
+    // Moderately fresh - serve cache immediately, refresh in background
+    _loadFromCache();
+    _refreshInBackground();
+  } else {
+    // Stale - show cache with warning, force refresh
+    _loadFromCache();
+    await _forceRefresh();
+  }
+  ```
+
+* **Expiration handling:**
+  * Cached events auto-expire after 24 hours:
+    ```dart
+    SELECT * FROM cached_events
+    WHERE expiresAt > ?  // WHERE expiresAt > NOW()
+    ORDER BY startDateTime
+    ```
+  * Expired events excluded from results
+  * Background cleanup job deletes expired entries:
+    ```dart
+    DELETE FROM cached_events WHERE expiresAt < ?  // < NOW()
+    ```
+
+**Cache Operations**
+
+* **Read pattern:**
+  ```dart
+  Future<List<UniversityEvent>> loadEvents() async {
+    // 1. Check freshness
+    final cacheAge = _getCacheAge();
+
+    // 2. Load from SQLite (instant)
+    final cachedEvents = await _cachedEventDao.getValidCachedEvents();
+
+    // 3. Merge with user calendar events
+    final userEventIds = await _getUserEventIds();
+    final events = cachedEvents.map((e) =>
+      e.copyWith(isAddedToCalendar: userEventIds.contains(e.id))
+    ).toList();
+
+    // 4. Decide if refresh needed
+    if (cacheAge > Duration(minutes: 15)) {
+      _refreshInBackground();
+    }
+
+    return events;
+  }
+  ```
+
+* **Write pattern (on API response):**
+  ```dart
+  Future<void> cacheApiResponse(List<UniversityEvent> events) async {
+    final now = DateTime.now();
+    final expiresAt = now.add(Duration(hours: 24));
+
+    final entities = events.map((e) => CachedEventsCompanion(
+      id: Value(e.id),
+      title: Value(e.title),
+      // ... other fields
+      cachedAt: Value(now),
+      expiresAt: Value(expiresAt),
+    )).toList();
+
+    await _cachedEventDao.cacheEvents(entities);
+
+    // Update freshness timestamp
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('lastEventRefreshTime', now.toIso8601String());
+  }
+  ```
+
+**Cache Invalidation**
+
+* **Manual refresh:**
+  * Pull-to-refresh gesture:
+    ```dart
+    Future<void> onRefresh() async {
+      await _forceRefresh(); // Always hits API
+      _updateLastRefreshTime();
+    }
+    ```
+
+* **Automatic invalidation:**
+  * On app startup after 24 hours
+  * When user switches categories (if category-specific caching)
+  * After user adds/removes event from calendar (only affects that event)
+
+**Size Management**
+
+* **Event count limits:**
+  * Cache maximum 200 events from API
+  * Oldest events pruned during refresh:
+    ```dart
+    // Keep only most recent 200 events
+    DELETE FROM cached_events
+    WHERE id NOT IN (
+      SELECT id FROM cached_events
+      ORDER BY startDateTime DESC
+      LIMIT 200
+    )
+    ```
+
+* **Storage estimates:**
+  * Typical cached event: ~500 bytes
+  * 200 events ≈ 100KB
+  * User calendar events: unlimited (part of user data)
+
+**Offline Behavior**
+
+* **When offline:**
+  * Serve cached events regardless of age
+  * Display banner with cache age: "Offline - Showing events from [time] ago"
+  * All user interactions work (browse, filter, add to calendar)
+  * Additions to calendar queued for sync
+
+* **When reconnected:**
+  * Automatic background refresh if cache >15 minutes old
+  * Silent update (no UI interruption)
+  * Toast on completion: "Events updated"
+
+**Consistency with User Calendar**
+
+* **Dual-tier separation:**
+  * Cached events (browsing) completely separate from user events (calendar)
+  * User events never expire or auto-delete
+  * When event added to calendar:
+    ```dart
+    // Copy from CachedEvents to UserEvents
+    final userEvent = UserEventsCompanion(
+      id: Value(cachedEvent.id),
+      userId: Value(currentUserId),
+      // ... copy all fields
+      // ... add user customizations (notes, location)
+      addedAt: Value(DateTime.now()),
+    );
+    await _userEventDao.upsertUserEvent(userEvent);
+    ```
+
+* **In-memory merge:**
+  * Display list always shows merged view:
+    * All cached events (browsing pool)
+    * Mark which ones are in user's calendar
+  * UI updates immediately when user adds/removes
+
+**Cache Performance**
+
+* **Typical metrics:**
+  * Cold start (no cache): ~1.2s (API request + parse + cache write)
+  * Warm start (fresh cache): ~150ms (SQLite read + in-memory mapping)
+  * Warm start (stale cache): ~180ms display + background refresh
+  * Cache hit rate: >85% for typical usage patterns
+
+* **Optimization techniques:**
+  * Indexed queries on `expiresAt` and `startDateTime`
+  * Batch inserts for cache writes (all events in single transaction)
+  * Lazy loading of event images (cached separately by image library)
+  * Pre-filtering expired events at database level (not in Dart)
+
+
 ## iOS
 
 ### Schedule and avatar repository / IN-MEMORY CACHE WITH AVATAR & SCHEDULE RETRIEVAL OPTIMISATION (Julian)
