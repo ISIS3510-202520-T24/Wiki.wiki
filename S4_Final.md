@@ -827,6 +827,9 @@ The Schedules feature uses Flutter’s isolate-based concurrency model to keep t
 
 ## iOS
 
+### Schedule (Julian Parra)
+* Strategies: AceUp employs Swift’s structured concurrency model (async/await, Task, and @MainActor) to ensure all network-bound and database-heavy operations execute off the main thread. Authentication, schedule loading, and avatar retrieval are dispatched to background tasks, allowing the UI to remain fully responsive during login, data parsing, or timetable reconstruction. By isolating network requests (e.g., Firestore queries and avatar downloads) to background worker threads, AceUp prevents UI stalls and eliminates frame drops during user interactions.
+
 ### Teacher (Ángel)
 
 * The TeacherRepository uses multi-threading by performing all network and database operations on background threads using Swift’s concurrency model (async/await and Task). Fetching, saving, or updating teacher data is dispatched to a background queue, ensuring the main UI thread remains responsive. Results are returned to the main thread for UI updates via @MainActor. This prevents UI freezes during long-running operations, enables parallel data fetching (e.g., loading multiple teacher profiles simultaneously), and improves overall app performance.
