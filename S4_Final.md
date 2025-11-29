@@ -16,9 +16,9 @@
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Performance Optimization: Avatar Registration &amp; Offline Login</h1>
+<!--StartFragment--><html><head></head><body>
 <hr>
-<h1>1. Registration: Avatar Compression</h1>
+<h1>1. Registration: Avatar Compression (Sebastián Contreras Salazar)</h1>
 <p>When a user selects an avatar, the app must decode, resize/compress, and prepare the image to be uploaded. These operations are CPU-intensive (image decoding, pixel manipulation, encoding), and if executed on the <strong>main isolate</strong>, they compete directly with UI rendering. This results in dropped frames and visible freezes.</p>
 <h2>Problem</h2>
 <h3>What was happening</h3>
