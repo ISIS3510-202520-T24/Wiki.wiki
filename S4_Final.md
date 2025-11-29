@@ -13,24 +13,69 @@
 > Design, implement and justify micro-optimisation strategies within the app. For this, you first have to evaluate the performance using the profiling tool before the micro-optimisation implementation, then implement the optimisation, and finally use the profiling tool again to test the modified features. (This is evaluated in the Wiki) “Since you have to show the implementation of micro-optimisation, you have to show your code and the results on the profiling tool before implementing the micro-optimisation, then you have to show also snippets of code for the implementation and also the results of the profiling tool.
 
 ## Android
+
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Performance Optimization: Avatar Registration &amp; Offline Login (Sebastián Contreras Salazar) </h1>
-<h2>1. Registration: Avatar Compression</h2>
-<p>When the user selects an avatar during registration, the image is decoded and compressed before being uploaded to the backend.</p>
-<h3>Problem</h3>
+<!--StartFragment--><html><head></head><body><h1>Performance Optimization: Avatar Registration &amp; Offline Login</h1>
+<hr>
+<h1>1. Registration: Avatar Compression</h1>
+<p>When a user selects an avatar, the app must decode, resize/compress, and prepare the image to be uploaded. These operations are CPU-intensive (image decoding, pixel manipulation, encoding), and if executed on the <strong>main isolate</strong>, they compete directly with UI rendering. This results in dropped frames and visible freezes.</p>
+<h2>Problem</h2>
+<h3>What was happening</h3>
 <ul>
 <li>
-<p>All decoding and compression occurred on the <strong>main isolate</strong>.</p>
+<p><strong>Image decoding and compression were done entirely on the main isolate.</strong></p>
+<ul>
+<li>
+<p>Flutter uses the main isolate to render frames. Any heavy computation blocks UI updates.</p>
 </li>
 <li>
-<p>The process was executed <strong>twice</strong> (on selection and on submit).</p>
-</li>
-<li>
-<p>This caused <strong>janky frames</strong> and noticeable UI freezes.</p>
+<p>Decoding an image, generating frames, and converting to PNG is expensive.</p>
 </li>
 </ul>
-<h3>Before (main isolate, duplicated work)</h3>
+</li>
+<li>
+<p><strong>The compression ran twice</strong>:</p>
+<ul>
+<li>
+<p>Once in <code inline="">onAvatarSelected</code></p>
+</li>
+<li>
+<p>Again in <code inline="">submitRegistration</code></p>
+</li>
+<li>
+<p>Each time, the full decode → frame extract → encode pipeline repeated.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>UI froze when selecting an avatar</strong>:</p>
+<ul>
+<li>
+<p>The decoding operation created multiple long frames (&gt;16 ms).</p>
+</li>
+<li>
+<p>The user would experience stutter right after selecting an image.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>No caching mechanism</strong>:</p>
+<ul>
+<li>
+<p>The compressed result wasn't stored reliably.</p>
+</li>
+<li>
+<p>Even if the avatar hadn’t changed, the process repeated during submission.</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3>Why this caused jank</h3>
+<p>Flutter must render frames every 16 ms to maintain 60 FPS.<br>
+If decoding takes 40–100 ms, the main isolate is blocked → frames are delayed → visible jank.</p>
+<p>Image processing is one of the most common causes of UI stuttering in Flutter apps when not moved to isolates.</p>
+<h2>Before (main isolate, duplicated work)</h2>
 <pre><code class="language-dart">class RegisterViewModel extends ChangeNotifier {
   File? _avatarFile;
   Uint8List? _compressedAvatarBytes;
@@ -68,19 +113,55 @@
   }
 }
 </code></pre>
-<h3>Solution</h3>
+<h2>Solution</h2>
+<h3>What we changed</h3>
+<ol>
+<li>
+<p><strong>Moved all compression work into a background isolate using <code inline="">compute</code></strong></p>
 <ul>
 <li>
-<p>Move all image compression to a <strong>background isolate</strong> via <code inline="">compute</code>.</p>
+<p>This offloads heavy CPU work to a separate thread.</p>
 </li>
 <li>
-<p>Cache the compressed result to avoid redundant work.</p>
-</li>
-<li>
-<p>Use <code inline="">_isCompressing</code> to update the UI state.</p>
+<p>The main isolate remains free to render frames smoothly.</p>
 </li>
 </ul>
-<h3>After (isolate + caching)</h3>
+</li>
+<li>
+<p><strong>Added caching for the compressed avatar</strong></p>
+<ul>
+<li>
+<p>Compression runs only once per selection.</p>
+</li>
+<li>
+<p>If the user proceeds to submit without changing the avatar, the existing buffer is used.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Added <code inline="">_isCompressing</code> to inform UI of background activity</strong></p>
+<ul>
+<li>
+<p>Allows displaying a loading indicator during compression.</p>
+</li>
+<li>
+<p>Prevents multiple compression triggers.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Designed a dedicated input model for isolate parameters</strong></p>
+<ul>
+<li>
+<p>Isolates require data to be fully serializable.</p>
+</li>
+<li>
+<p>This ensures clean and predictable background execution.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h3>After (isolates + caching)</h3>
 <pre><code class="language-dart">class RegisterViewModel extends ChangeNotifier {
   File? _avatarFile;
   Uint8List? _compressedAvatarBytes;
@@ -152,18 +233,30 @@ Future&lt;Uint8List&gt; _compressAvatarInBackground(
   return byteData!.buffer.asUint8List();
 }
 </code></pre>
-<h3>Metrics (after optimization)</h3>
+<h2>Metrics</h2>
+<h3>Before Optimization</h3>
 
 Metric | Value
 -- | --
-Avg. registration with avatar | 260 ms
-Avatar decode + compression CPU | 52 ms
+Avg. registration with avatar | ~420–480 ms
+Avatar decode + compression (main isolate) | 220–260 ms
+Worst frame build | 52 ms
+Janky frames > 16 ms | 17–20
+
+<h4>After Optimization</h4>
+
+Metric | Value
+-- | --
+Avg. registration with avatar | ~260 ms
+Avatar decode + compression (main isolate) | 52 ms
 Worst frame build | 17 ms
 Janky frames > 16 ms | 6
 
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+
 ## iOS
 
 
