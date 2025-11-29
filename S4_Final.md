@@ -438,6 +438,12 @@ Assigned: Ángel Farfán Arcila
 
 ## iOS
 
+
+### Teacher Repository (Ángel)
+
+The TeacherRepository implements an eventual connectivity strategy by queuing all changes (add, update, delete) to teacher data when the device is offline. These operations are stored locally in a persistent queue (e.g., using UserDefaults or Core Data). When network connectivity is restored, the repository automatically synchronises all pending changes with the remote Firestore database, ensuring data consistency across devices. The system provides immediate feedback in the UI, reflecting local changes instantly, and transparently resolves conflicts during sync. This approach guarantees robust offline support and seamless data recovery, allowing users to manage teacher information without interruption regardless of connectivity.
+
+
 </details>
 
 <details>
