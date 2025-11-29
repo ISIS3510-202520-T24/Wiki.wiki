@@ -41,6 +41,7 @@ Assigned: Ángel Farfán Arcila
 
 **Rationale:** By testing the impact of a simplified task creation feature, the app can assess whether current friction requires not just optimisation but a new solution. If students strongly prefer a quick-create option, this signals the need to update the product with faster input methods that better support real student workflows.
 
+## Type 4
 ### BQ 4.2
 
 *Author: Sebastián Contreras Salazar*
