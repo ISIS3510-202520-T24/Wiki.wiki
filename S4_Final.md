@@ -40,7 +40,6 @@ High-res avatars were decoded and compressed on the **main isolate**, and recomp
 
 #### Code (Before – main isolate, duplicated work)
 
-```dart
 class RegisterViewModel extends ChangeNotifier {
   File? _avatarFile;
   Uint8List? _compressedAvatarBytes;
