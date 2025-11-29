@@ -33,13 +33,14 @@
 **Rationale:** [JUSTIFICACIÓN]
 
 ## Type 3
-### BQ 3.1
+### BQ 3.4
 
 Assigned: Ángel Farfán Arcila
 
-**Question:** What percentage of academic subjects created by users have all the necessary data fields (i.e., total credits and individual assignment weights) filled out to enable automatic GPA calculation?
+**Question:** Would adding a “quick task creation” feature (e.g., one-tap tasks, voice input, or templates) reduce the effort students spend creating tasks and increase adoption?
 
-**Rationale:** This question measures the rate of "successful feature adoption," going beyond simple usage clicks to determine if users are engaging deeply enough to unlock the feature’s core value (automatic GPA calculation). The purpose is to identify potential friction points or a lack of perceived value in the grade-tracking workflow, providing a clear metric to guide UX improvements or user education efforts for this key feature.
+**Rationale:** By testing the impact of a simplified task creation feature, the app can assess whether current friction requires not just optimisation but a new solution. If students strongly prefer a quick-create option, this signals the need to update the product with faster input methods that better support real student workflows.
+
 
 
 ### BQ [NÚMERO]
