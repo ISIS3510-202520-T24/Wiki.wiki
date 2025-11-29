@@ -724,13 +724,20 @@ final class HybridDataProviders {
 **Rationale:** [JUSTIFICACIÓN]
 
 ## Type 3
+### BQ 3.2
+
+Assigned: Fabrizio Corzo
+
+**Question:** Among users who actively use the 'Grade Tracking' feature, what percentage also adopt the 'Task and Subtask Management' features?
+
+**Rationale:** This is a Type 3 question because it analyses the relationship and overlap in the usage of two core, but distinct, feature sets. The purpose is to understand user workflows and identify potential 'power user' profiles. A high correlation would suggest that users see these features as part of a single, integrated academic management loop. This insight is crucial for product strategy, informing decisions on how to cross-promote features within the app or whether to build more integrated workflows between them.
+
 ### BQ 3.3
 
 **Question:** Which scheduling feature is being used less than twice a week by most students?
 
 **Rationale:** With the information gathered by this question, the business can evaluate whether certain features are not being actively used by students. This helps decide if the feature should be improved, redesigned for better visibility, or removed altogether. It improves user experience by ensuring that the app only offers functionalities that provide real value to students, while eliminating unused or confusing options.
 
-## Type 3
 ### BQ 3.4
 
 Assigned: Ángel Farfán Arcila
