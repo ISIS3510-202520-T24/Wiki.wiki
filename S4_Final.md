@@ -759,6 +759,9 @@ For the Schedules feature on Android/Flutter we extend the local storage tree by
 
 ## iOS
 
+### Local Storage / PERSISTENT ON-DEVICE DATA WITH LRU CACHING AND OFFLINE-FIRST STRATEGY (Julian Parra)
+* Strategies: AceUp uses a local persistent storage layer to ensure that key user data—such as the authenticated session, schedule information, and previously loaded profile attributes—remains available even without network connectivity. Session metadata and lightweight user information are stored using a compact relational structure on-device (e.g., SQLite/SwiftData), enabling the app to restore the user’s state instantly on launch without re-authenticating or re-fetching remote data. This guarantees immediate access to the calendar and reduces dependency on network calls during startup.
+
 ### Week View / RELATIONAL DATABASE WITH INDEXED TIME QUERIES (Ángel)
 
 * Strategies: The WeekView relies on a local relational database (such as SwiftData) to store events, assignments, and classes, with indexed date/time fields for efficient weekly queries. When displaying the week, the system performs a single indexed query to retrieve all relevant events within the selected date range, enabling fast UI rendering and smooth navigation. The schema supports joins for contextual displays (e.g., linking events to teachers or courses). Background sync keeps the local database consistent with remote sources, and all changes are committed transactionally for data integrity and offline access.
