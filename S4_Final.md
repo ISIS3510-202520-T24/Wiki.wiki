@@ -331,7 +331,7 @@ final class HybridDataProviders {
 | In-Memory Access (ms) | 10     | 2     | 80% faster       |
 
 
-### Micro-optimisation of the Authentication and Avatar Loading Pipeline 
+### Micro-optimisation of the Authentication and Avatar Loading Pipeline (Julian Parra)
 
 * The micro-optimisation refactors the authentication flow by moving all login and sign-up logic from the view layer into a dedicated AuthViewModel annotated with @MainActor, where asynchronous operations are coordinated through Task and async/await. This design decouples UI events from network and database work, allowing authentication, profile loading, and avatar retrieval to execute in parallel without blocking the main thread. As a result, the login button now triggers a lightweight state update while the heavy work runs off the UI thread, improving perceived responsiveness and reducing UI jank.
 
