@@ -51,11 +51,13 @@ Assigned: Ángel Farfán Arcila
 **Rationale:** This is a Type 4 question because the aggregated insights can be monetised or strategically leveraged. By identifying workload peaks (e.g., exam weeks, assignment-heavy periods), we create valuable data for universities, publishers, and student service providers. For instance, universities can use this information to better distribute assessments and reduce student stress; bookstores or tutoring services can plan targeted promotions; and food delivery or wellness partners can align offers during high-demand academic weeks. This transforms behavioural data into a potential revenue stream while also positioning our app as an indispensable partner for both students and institutional stakeholders.
 
 
-### BQ [NÚMERO]
+### BQ 5.2
 
-**Question:** [PREGUNTA]
+*Author: Ana M. Sánchez*
 
-**Rationale:** [JUSTIFICACIÓN]
+**Question:** Which are the most frequently used features during high-stress academic periods, such as the two weeks leading up to final exams?
+
+**Rationale:** This is a Type 5 question because its answer provides distinct value for both internal product strategy (Type 3) and external strategic partnerships (Type 4). It is Type 3 because the answer reveals which features are mission-critical during the most intense part of the user journey. It's Type 4 because this data is highly valuable for monetisation.
 
 </details>
 
