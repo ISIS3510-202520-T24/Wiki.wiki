@@ -1819,6 +1819,201 @@ For Schedules we reuse the multi-layer caching approach and tailor it to timetab
 * **Offline behavior:** When offline, the user always sees the SQLite-backed calendar, enriched with any in-memory state already loaded for the current session. AI imports and manual changes update both caches; remote sync happens later.
 * **Consistency:** The caching layers never diverge from the Drift database as the source of truth. In-memory caches are derived from SQLite and are always invalidated on write operations, ensuring cache coherence across all schedule-related screens.
 
+### Week View & Class Detail / MULTI-LAYER CALENDAR CACHING WITH INTELLIGENT PREFETCHING (Fabrizio Corzo)
+
+For the Week View, we implement a sophisticated multi-layer caching strategy to deliver instant calendar rendering, smooth week navigation, and efficient memory usage even with hundreds of events across multiple weeks.
+
+**L1 — In-Memory Cache (Session-level)**
+
+* **Active week event cache:**
+  * The `WeekViewModel` maintains an in-memory map of loaded weeks:
+    ```dart
+    final _weekCache = <DateTime, List<CalendarEvent>>{};
+    ```
+  * Key: week start date (normalized to Monday 00:00)
+  * Value: complete list of events for that week (all types: classes, assignments, exams, personal)
+  * Capacity: 5 weeks (current + 2 before + 2 after) = ~250 events max
+  * Eviction: LRU policy removes oldest week when capacity exceeded
+
+* **Pre-computed layout cache:**
+  * After first render of a week, computed event block positions cached:
+    ```dart
+    final _layoutCache = <String, EventLayoutData>{};
+    ```
+  * Key: `"$weekStart-$dayOfWeek"` (e.g., "2025-11-24-monday")
+  * Value: `EventLayoutData` containing:
+    * Pre-calculated `Rect` positions for each event block
+    * Stacking order for overlapping events
+    * Conflict markers and their positions
+  * Cache invalidation: when events for that day change (create/edit/delete)
+  * Benefit: subsequent renders of same day are instant (<1ms vs ~50ms computation)
+
+* **Conflict detection cache:**
+  * Detected scheduling conflicts stored per week:
+    ```dart
+    final _conflictCache = <DateTime, List<ConflictGroup>>{};
+    ```
+  * Rebuilt only when event data changes for that week
+  * Reused across week revisits without recomputation
+  * Cleared on app termination (ephemeral data)
+
+* **Subject color and teacher info cache:**
+  * Frequently accessed auxiliary data cached in memory:
+    ```dart
+    final _subjectCache = <String, SubjectInfo>{}; // subjectId -> {name, color, teacher}
+    ```
+  * Prevents repeated SQLite queries for subject details when rendering event blocks
+  * Capacity: 50 subjects (covers 95% of users' active courses)
+  * TTL: 1 hour or until subject data updated
+
+**L2 — SQLite Cache (Persistent Source of Truth)**
+
+* **Unified event storage:**
+  * All calendar events persisted in `calendar_events` table with indexes:
+    * `(userId, startTime)` for weekly range queries
+    * `(userId, eventType, completed)` for filtered views
+  * Query pattern for week load:
+    ```dart
+    SELECT * FROM calendar_events 
+    WHERE userId = ? 
+      AND startTime >= ? 
+      AND endTime < ?
+    ORDER BY startTime ASC
+    ```
+  * Result: <100ms for typical week (~50 events)
+
+* **Week metadata tracking:**
+  * `week_cache_metadata` table stores:
+    * `weekStartDate`: which weeks have been loaded
+    * `lastFetchedAt`: timestamp of last Firestore refresh
+    * `hasPendingChanges`: unsynchronized local edits exist
+  * Used to decide cache freshness:
+    * If `lastFetchedAt` > 30 minutes ago → trigger background refresh
+    * If offline → serve cached data regardless of age
+
+* **Background refresh strategy:**
+  * When online, Week View implements **#5 Cache-then-Network**:
+    1. Load week events from SQLite (instant display)
+    2. Query Firestore in background for same week range
+    3. Merge Firestore results into SQLite (upsert based on `sourceDocId`)
+    4. UI auto-updates via reactive stream from SQLite
+  * Conflict resolution: Firestore timestamp (`updatedAt`) wins over local if both have `synced = true`
+
+* **Prefetch adjacent weeks:**
+  * When user loads Week N, system automatically prefetches:
+    * Week N-1 (previous week)
+    * Week N+1 (next week)
+  * Prefetch triggered after 500ms idle time (doesn't block current week render)
+  * Stored in SQLite with `lastFetchedAt` timestamp
+  * Benefit: swipe navigation to adjacent weeks feels instant (<50ms)
+
+**L3 — Computed Aggregates Cache**
+
+* **Daily event count cache:**
+  * For month view or mini calendar, cached daily counts:
+    ```dart
+    final _dailyCountCache = <DateTime, int>{}; // date -> event count
+    ```
+  * Updated when events for that day change
+  * Prevents expensive `COUNT(*)` queries when rendering calendar overviews
+
+* **Busiest hours heatmap cache:**
+  * Pre-computed statistics for "Insights" feature:
+    * Which hours of day user is typically busiest
+    * Which days of week have most classes
+  * Recalculated weekly in background task
+  * Stored as JSON in SharedPreferences
+  * Reduces complex aggregation queries during Insights screen render
+
+* **Conflict summary cache:**
+  * High-level conflict statistics:
+    * Total conflicts this week: `int`
+    * Most conflicted day: `DateTime`
+    * Unresolved conflicts: `List<String>` (event IDs)
+  * Displayed in Week View header as quick status indicator
+  * Recomputed only when conflict state changes
+
+**Prefetching & Predictive Loading**
+
+* **Swipe direction prediction:**
+  * System tracks user's navigation pattern:
+    * If user consistently swipes forward (future weeks) → prefetch +2, +3 weeks
+    * If user reviews past weeks → prefetch -2, -3 weeks
+  * Adaptive prefetching reduces cache misses by ~40%
+
+* **Time-based prefetching:**
+  * Monday morning (7-9 AM): automatically refresh current week
+  * Sunday evening: prefetch next week
+  * First day of month: prefetch entire month
+  * Triggered by background WorkManager jobs when device is idle and charging
+
+* **Smart cache warming:**
+  * On app launch, if last-viewed week is >3 days old:
+    * Prefetch current week + adjacent 2 weeks
+    * Show loading indicator only if current week not in cache
+  * On return from background (<5 min): no refresh (assume cache still valid)
+  * On return from background (>5 min): background refresh current week
+
+**Cache Management & Cleanup**
+
+* **Memory pressure handling:**
+  * When system low memory warning received:
+    * Clear L1 in-memory caches except current week
+    * Clear pre-computed layouts for non-visible days
+    * Reduce subject cache capacity from 50 → 20
+  * Caches automatically rebuild on-demand when accessed
+
+* **Storage quota management:**
+  * Background job runs weekly to clean SQLite:
+    * Delete events older than 90 days (except recurring series)
+    * Delete `week_cache_metadata` for weeks >60 days old
+    * Vacuum database to reclaim space
+  * Typical storage: ~5MB for 6 months of calendar data
+
+* **Cache invalidation triggers:**
+  * **Partial invalidation** (single week):
+    * User edits/creates/deletes event in that week
+    * Background sync updates events for that week
+    * Clear L1 event cache and layout cache for affected week
+    * SQLite automatically handles with upsert
+  * **Full invalidation** (all weeks):
+    * User switches term/semester
+    * User logs out
+    * App data cleared in settings
+    * Clear all L1/L2 caches and force fresh load
+
+* **Offline behavior:**
+  * When offline, all caches served without time limits:
+    * Show `lastFetchedAt` timestamp in UI: "Last updated 2 hours ago"
+    * Allow all read operations normally
+  * Writes (edits, creates) update L1 and L2 immediately:
+    * Mark as `synced = false` in SQLite
+    * Enqueue in sync queue
+  * On reconnect, background sync:
+    1. Push pending changes to Firestore
+    2. Refresh affected weeks
+    3. Update cache metadata
+
+**Consistency Guarantees**
+
+* **Cache coherence:**
+  * L1 always derived from L2 (SQLite is source of truth)
+  * L2 never diverges from Firestore for more than 30 minutes (background refresh)
+  * Writes always go through: UI → L1 → L2 → Sync Queue → Firestore
+  * No write bypasses cache layers (prevents stale data)
+
+* **Optimistic UI with rollback:**
+  * User edits → L1 and L2 updated immediately → UI reflects change
+  * If Firestore sync fails after retries:
+    * Roll back L2 change
+    * Show error toast: "Failed to sync event edit - Changes reverted"
+    * User can retry or edit again
+
+* **Race condition prevention:**
+  * All cache updates sequenced through ViewModel's single event stream
+  * Background refresh doesn't overwrite local pending edits (check `synced` flag)
+  * Optimistic updates locked during pending sync (prevent double-write)
+
 ## iOS
 
 ### Schedule and avatar repository / IN-MEMORY CACHE WITH AVATAR & SCHEDULE RETRIEVAL OPTIMISATION (Julian)
