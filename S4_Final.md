@@ -891,6 +891,9 @@ For Schedules we reuse the multi-layer caching approach and tailor it to timetab
 
 ## iOS
 
+### Schedule and avatar repository / IN-MEMORY CACHE WITH AVATAR & SCHEDULE RETRIEVAL OPTIMISATION (Julian)
+* Strategies: AceUp implements an in-memory caching layer to deliver fast access to user session data, schedule entries, and profile assets—most notably the user’s avatar. When the app requires profile information or class data, it first queries the local cache for immediate retrieval; if the resource is present, the UI updates instantly without issuing network calls. If the cached item is missing or outdated, the system fetches the latest version from Firestore or remote storage and then refreshes the in-memory cache.
+
 
 ### Teacher Repository / IN-MEMORY CACHE WITH FIRESTORE FALLBACK (Ángel)
 
