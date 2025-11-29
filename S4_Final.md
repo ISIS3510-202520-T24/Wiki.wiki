@@ -532,6 +532,15 @@ For Schedules we reuse the multi-layer caching approach and tailor it to timetab
 
 ## iOS
 
+
+### Teacher Repository / IN-MEMORY CACHE WITH FIRESTORE FALLBACK (Ángel)
+
+* Strategies: The TeacherRepository uses an in-memory cache for fast access to teacher profiles and associations, with Firestore as the persistent fallback. When teacher data is requested, the system first checks the local cache for immediate retrieval; if not found or outdated, it fetches from Firestore and updates the cache. All changes (add, edit, link/unlink) are instantly reflected in the cache and asynchronously synced to Firestore. The cache is refreshed on app launch and after sync events, ensuring up-to-date data, minimal network usage, and robust offline support.
+
+### Week View / RELATIONAL DATABASE WITH INDEXED TIME QUERIES (Ángel)
+
+* Strategies: The WeekView relies on a local relational database (such as SwiftData) to store events, assignments, and classes, with indexed date/time fields for efficient weekly queries. When displaying the week, the system performs a single indexed query to retrieve all relevant events within the selected date range, enabling fast UI rendering and smooth navigation. The schema supports joins for contextual displays (e.g., linking events to teachers or courses). Background sync keeps the local database consistent with remote sources, and all changes are committed transactionally for data integrity and offline access.
+
 </details>
 
 <details>
