@@ -18,7 +18,7 @@
 
 ### HybridDataProviders Consolidation (Ángel)
 
-The micro-optimisation integrates all hybrid data providers into a single HybridDataProviders class, enabling unified initialisation, batched asynchronous data fetching, and shared in-memory caching. This approach eliminates redundant provider initialisation and reduces the number of network/database calls by fetching assignments, courses, and holidays in parallel and storing results in a central cache. Profiling before and after the optimisation shows a significant reduction in latency and memory usage, with full sync operations nearly twice as fast and instant access to cached data. This strategy streamlines data access throughout the app, improving responsiveness and resource efficiency.
+* The micro-optimisation integrates all hybrid data providers into a single HybridDataProviders class, enabling unified initialisation, batched asynchronous data fetching, and shared in-memory caching. This approach eliminates redundant provider initialisation and reduces the number of network/database calls by fetching assignments, courses, and holidays in parallel and storing results in a central cache. Profiling before and after the optimisation shows a significant reduction in latency and memory usage, with full sync operations nearly twice as fast and instant access to cached data. This strategy streamlines data access throughout the app, improving responsiveness and resource efficiency.
 
 Micro-Optimisation Results
 Profiling Table (Before)
@@ -441,7 +441,7 @@ Assigned: Ángel Farfán Arcila
 
 ### Teacher Repository (Ángel)
 
-The TeacherRepository implements an eventual connectivity strategy by queuing all changes (add, update, delete) to teacher data when the device is offline. These operations are stored locally in a persistent queue (e.g., using UserDefaults or Core Data). When network connectivity is restored, the repository automatically synchronises all pending changes with the remote Firestore database, ensuring data consistency across devices. The system provides immediate feedback in the UI, reflecting local changes instantly, and transparently resolves conflicts during sync. This approach guarantees robust offline support and seamless data recovery, allowing users to manage teacher information without interruption regardless of connectivity.
+* The TeacherRepository implements an eventual connectivity strategy by queuing all changes (add, update, delete) to teacher data when the device is offline. These operations are stored locally in a persistent queue (e.g., using UserDefaults or Core Data). When network connectivity is restored, the repository automatically synchronises all pending changes with the remote Firestore database, ensuring data consistency across devices. The system provides immediate feedback in the UI, reflecting local changes instantly, and transparently resolves conflicts during sync. This approach guarantees robust offline support and seamless data recovery, allowing users to manage teacher information without interruption regardless of connectivity.
 
 
 </details>
@@ -565,11 +565,11 @@ The Schedules feature uses Flutter’s isolate-based concurrency model to keep t
 
 ### Teacher (Ángel)
 
-The TeacherRepository uses multi-threading by performing all network and database operations on background threads using Swift’s concurrency model (async/await and Task). Fetching, saving, or updating teacher data is dispatched to a background queue, ensuring the main UI thread remains responsive. Results are returned to the main thread for UI updates via @MainActor. This prevents UI freezes during long-running operations, enables parallel data fetching (e.g., loading multiple teacher profiles simultaneously), and improves overall app performance.
+* The TeacherRepository uses multi-threading by performing all network and database operations on background threads using Swift’s concurrency model (async/await and Task). Fetching, saving, or updating teacher data is dispatched to a background queue, ensuring the main UI thread remains responsive. Results are returned to the main thread for UI updates via @MainActor. This prevents UI freezes during long-running operations, enables parallel data fetching (e.g., loading multiple teacher profiles simultaneously), and improves overall app performance.
 
 ### Week View (Ángel)
 
-The WeekView leverages multi-threading by executing all event, assignment, and schedule queries on background threads. When loading weekly data, the system uses concurrent tasks to fetch events, assignments, and external calendar entries in parallel. Data aggregation and conflict detection are performed off the main thread, with results delivered to the UI using @MainActor. This approach ensures smooth scrolling, fast week navigation, and instant updates, even when handling large datasets or syncing with remote sources.
+* The WeekView leverages multi-threading by executing all event, assignment, and schedule queries on background threads. When loading weekly data, the system uses concurrent tasks to fetch events, assignments, and external calendar entries in parallel. Data aggregation and conflict detection are performed off the main thread, with results delivered to the UI using @MainActor. This approach ensures smooth scrolling, fast week navigation, and instant updates, even when handling large datasets or syncing with remote sources.
 
 </details>
 
