@@ -44,7 +44,7 @@ Assigned: Ángel Farfán Arcila
 ## Type 4
 ### BQ 4.2
 
-*Author: Sebastián Contreras Salazar*
+*Assigned and author: Sebastián Contreras Salazar*
 
 **Question:** During which periods of the semester do students experience the highest workload peaks across courses?
 
