@@ -2050,6 +2050,5 @@ For caching we treat the locally stored events as a time-bounded cache with a si
 <summary><h1>Ethics Video</h1></summary>
 <be>
 
-> Link al video
-
+[YouTube Video](https://youtu.be/D4A9FB-wxTs)
 </details>
