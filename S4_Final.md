@@ -291,7 +291,7 @@ Assigned: Ángel Farfán Arcila
 <be>
 
 ## Android
-### Schedules with AI Import
+### Schedules with AI Import (Sebastián Contreras Salazar)
 
 **Chosen Patterns**
 
@@ -361,7 +361,7 @@ Assigned: Ángel Farfán Arcila
 <be>
 
 ## Android
-### Schedules with AI Import / LOCAL-ONLY + DRIFT PERSISTENCE
+### Schedules with AI Import / LOCAL-ONLY + DRIFT PERSISTENCE (Sebastián Contreras Salazar)
 
 For the Schedules feature on Android/Flutter we extend the local storage tree by treating schedule data and AI imports as first-class domain entities in **Drift (SQLite)**:
 
@@ -415,7 +415,7 @@ For the Schedules feature on Android/Flutter we extend the local storage tree by
 <be>
 
 ## Android
-### Schedules with AI Import / ISOLATE-SAFE OCR PIPELINE
+### Schedules with AI Import / ISOLATE-SAFE OCR PIPELINE (Sebastián Contreras Salazar)
 
 The Schedules feature uses Flutter’s isolate-based concurrency model to keep the UI smooth while processing potentially large timetable images and running OCR with `google_mlkit_text_recognition`.
 
@@ -476,7 +476,7 @@ The Schedules feature uses Flutter’s isolate-based concurrency model to keep t
 <be>
 
 ## Android
-### Schedules with AI Import / MULTI-LAYER SCHEDULE CACHING
+### Schedules with AI Import / MULTI-LAYER SCHEDULE CACHING (Sebastián Contreras Salazar)
 
 For Schedules we reuse the multi-layer caching approach and tailor it to timetable data and AI imports:
 
@@ -514,7 +514,7 @@ For Schedules we reuse the multi-layer caching approach and tailor it to timetab
     * Analyze later how many proposals were accepted vs. discarded (feature quality).
   * The cached proposals are short-lived and can be trimmed on app restart or when a new import starts.
 
-**Cache Management & Cleanup**
+**Cache Management & Cleanup** (Sebastián Contreras Salazar)
 
 * **Size control:** Old AI import metadata and unused schedule events (soft-deleted and successfully synced) are periodically cleaned up in a background task to prevent unbounded growth.
 * **Offline behavior:** When offline, the user always sees the SQLite-backed calendar, enriched with any in-memory state already loaded for the current session. AI imports and manual changes update both caches; remote sync happens later.
