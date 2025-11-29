@@ -1555,6 +1555,149 @@ Each event card shows the event title, a formatted date and time, the location, 
   * Warning icon on both event blocks
   * Tap to see: "Schedule conflict: Gym session overlaps with [Class Name]"
 
+### University Events (Laura)
+
+**Chosen Patterns**
+
+* **Reads (Event Browsing):** #5 Cache-then-Network
+  * University Events screen loads from `CachedEvents` SQLite table first
+  * Displays immediately from local cache
+  * Fetches fresh events from API in background
+  * Updates cache and UI when response arrives
+  * User sees instant list even offline
+
+* **Writes (Add to Calendar):** Write-behind + Optimistic UI
+  * When user adds event to calendar:
+    * Immediately writes to `UserEvents` SQLite table with `synced = false`
+    * Enqueues sync operation in `sync_queue`
+    * Updates UI instantly (event marked as "In Calendar")
+  * Background sync pushes to Firestore `users/{uid}/calendar_events/`
+  * Uses stable event IDs for idempotent operations
+
+* **Event Data Storage:** Two-tier caching
+  * **Tier 1 (User Events):** Persistent storage in both SQLite and Firestore
+    * Full offline support
+    * Survives app restarts
+  * **Tier 2 (Cached Events):** Temporary SQLite cache only
+    * 24-hour expiration
+    * Automatic cleanup of expired entries
+    * No Firestore storage (reduces costs)
+
+* **API Response Parsing:** #1 Local-only compute
+  * Flexible JSON parsing handles multiple response formats
+  * No network dependency for data transformation
+  * Graceful fallback for unexpected formats
+
+**EC-EVENTS1 — "Browse University Events While Offline"**
+
+**Context change:** User opens University Events screen with no internet connection.
+
+**System reaction:**
+* Screen loads cached events from `CachedEvents` SQLite table within <150ms
+* UI renders event cards with all information from cache
+* `OfflineBanner` displays: "Offline mode - Showing cached events"
+* Shows last-updated timestamp: "Last refreshed [time] ago"
+* All features work normally:
+  * Category filtering operates on cached data
+  * Event detail views open from cache
+  * Add to Calendar queues for sync
+* When connectivity returns:
+  * Banner updates to "Refreshing events..."
+  * API fetch happens in background
+  * New events merged into cache
+  * UI auto-updates
+  * Toast: "Events updated - [N] new events"
+
+**EC-EVENTS2 — "Add Event to Calendar While Offline"**
+
+**Context change:** User taps "Add to Calendar" on an event with no connection.
+
+**System reaction:**
+* Edit Event screen opens normally (populated from cached event data)
+* User customizes notes and location
+* Taps "Save"
+* App immediately:
+  * Creates entry in `UserEvents` SQLite table with `synced = false`
+  * Copies event data plus user customizations
+  * Enqueues sync operation: `{type: 'CREATE', collection: 'calendar_events', docId: '[eventId]', payload: {...}}`
+  * Closes edit screen
+* Events list updates instantly:
+  * Event now shows "Added to Calendar" badge
+  * Add button changes to "Edit" or "Remove"
+* `ConnectivityIndicator`: "Offline - 1 event pending sync"
+* When online:
+  * `SyncService` creates document in Firestore: `users/{uid}/calendar_events/{eventId}`
+  * On success: marks `synced = true`
+  * On failure: exponential backoff retry
+  * Toast on completion: "Event added to your calendar"
+
+**EC-EVENTS3 — "Edit Calendar Event with Flaky Connection"**
+
+**Context change:** User opens edit screen for calendar event, connection drops during save.
+
+**System reaction:**
+* Edit screen loads from `UserEvents` SQLite cache (instant)
+* Shows current customizations (notes, location)
+* User makes changes and taps "Save"
+* Even if network fails during save:
+  * Changes written to SQLite immediately
+  * Existing record updated with `synced = false`
+  * Sync operation enqueued: `{type: 'UPDATE', ...}`
+* UI updates optimistically:
+  * Edit screen closes
+  * Event list reflects new data
+* `ConnectivityIndicator`: "Connection issues - Changes will sync automatically"
+* Background retry mechanism:
+  * Attempts Firestore update with exponential backoff
+  * Continues until success or user manually retries
+  * No user intervention required
+
+**EC-EVENTS4 — "Cache Expiration and Refresh"**
+
+**Context change:** User opens Events screen after 36 hours (cache expired).
+
+**System reaction:**
+* **If online:**
+  * Shows brief loading spinner
+  * Fetches fresh events from API
+  * Deletes expired entries from `CachedEvents` table (automatic cleanup)
+  * Writes new events with fresh `expiresAt` timestamp (24 hours from now)
+  * Renders updated list
+
+* **If offline:**
+  * Shows expired cached events with warning banner: "Cache expired - Events may be outdated"
+  * Allows browsing and adding to calendar normally
+  * User events (added to calendar) remain fully accessible regardless of cache state
+  * When connectivity returns:
+    * Automatic background refresh
+    * Cache rebuilt with fresh data
+    * Warning banner disappears
+
+**EC-EVENTS5 — "API Response Format Flexibility"**
+
+**Context change:** API response format changes (e.g., from direct array to nested object).
+
+**System reaction:**
+* Service layer handles multiple response structures:
+  ```dart
+  if (decodedBody is List) {
+    // Direct array
+    jsonData = decodedBody;
+  } else if (decodedBody is Map<String, dynamic>) {
+    // Nested object - try common keys
+    if (decodedBody.containsKey('events')) {
+      jsonData = decodedBody['events'];
+    } else if (decodedBody.containsKey('data')) {
+      jsonData = decodedBody['data'];
+    }
+  }
+  ```
+* Prevents breaking changes from API updates
+* Graceful fallback if no recognized format found
+* Error logged but app continues functioning
+* User sees cached data until API issue resolved
+
+
 
 ## iOS
 
