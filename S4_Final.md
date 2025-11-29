@@ -13,89 +13,114 @@
 > Design, implement and justify micro-optimisation strategies within the app. For this, you first have to evaluate the performance using the profiling tool before the micro-optimisation implementation, then implement the optimisation, and finally use the profiling tool again to test the modified features. (This is evaluated in the Wiki) “Since you have to show the implementation of micro-optimisation, you have to show your code and the results on the profiling tool before implementing the micro-optimisation, then you have to show also snippets of code for the implementation and also the results of the profiling tool.
 
 ## Android
-## Android – Login, Registration & Avatars  
-*Author: Sebastián Contreras Salazar*
-
-Work focused on the **authentication flow** in Flutter:
-
-1. Avatar compression in **Registration**  
-2. PBKDF2 verification in **Offline Login**
-
-All numbers are from **Flutter DevTools – CPU Profiler** in `--profile` on a mid-range Android device.
-
----
-
-### 1) Avatar Compression Pipeline (Registration)
-
-High-res avatars were decoded and compressed on the **main isolate**, and recomputed on every retry.
-
-#### Profiling (Before)
-
-| Metric                                        | Value |
-|-----------------------------------------------|-------|
-| Avg. registration (with avatar)               | 420 ms |
-| Avatar decode + compress CPU (main isolate)   | 145 ms |
-| Worst frame build time                        | 38 ms |
-| Janky frames (> 16 ms)                        | 24 |
-
-#### Code (Before – main isolate, duplicated work)
-
-class RegisterViewModel extends ChangeNotifier {
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Performance Optimization: Avatar Registration &amp; Offline Login (Sebastián Contreras Salazar) </h1>
+<h2>1. Registration: Avatar Compression</h2>
+<p>When the user selects an avatar during registration, the image is decoded and compressed before being uploaded to the backend.</p>
+<h3>Problem</h3>
+<ul>
+<li>
+<p>All decoding and compression occurred on the <strong>main isolate</strong>.</p>
+</li>
+<li>
+<p>The process was executed <strong>twice</strong> (on selection and on submit).</p>
+</li>
+<li>
+<p>This caused <strong>janky frames</strong> and noticeable UI freezes.</p>
+</li>
+</ul>
+<h3>Before (main isolate, duplicated work)</h3>
+<pre><code class="language-dart">class RegisterViewModel extends ChangeNotifier {
   File? _avatarFile;
   Uint8List? _compressedAvatarBytes;
 
-  Future<void> onAvatarSelected(File file) async {
+  Future&lt;void&gt; onAvatarSelected(File file) async {
     _avatarFile = file;
+
     final bytes = await file.readAsBytes();
-    final codec = await ui.instantiateImageCodec(bytes); // MAIN
+    final codec = await ui.instantiateImageCodec(bytes);
+
     final frame = await codec.getNextFrame();
     final image = frame.image;
-    final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+
+    final byteData =
+        await image.toByteData(format: ui.ImageByteFormat.png);
     _compressedAvatarBytes = byteData!.buffer.asUint8List();
+
     notifyListeners();
   }
 
-  Future<void> submitRegistration() async {
-    if (_compressedAvatarBytes == null && _avatarFile != null) {
+  Future&lt;void&gt; submitRegistration() async {
+    if (_compressedAvatarBytes == null &amp;&amp; _avatarFile != null) {
       final bytes = await _avatarFile!.readAsBytes();
-      final codec = await ui.instantiateImageCodec(bytes); // MAIN again
+      final codec = await ui.instantiateImageCodec(bytes);
+
       final frame = await codec.getNextFrame();
       final image = frame.image;
-      final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+
+      final byteData =
+          await image.toByteData(format: ui.ImageByteFormat.png);
       _compressedAvatarBytes = byteData!.buffer.asUint8List();
     }
-    await _uploadAvatar(_compressedAvatarBytes);
+
+    await _uploadAvatar(_compressedAvatarBytes!);
   }
 }
-
-* Code (After-isolate+cache)
-class RegisterViewModel extends ChangeNotifier {
+</code></pre>
+<h3>Solution</h3>
+<ul>
+<li>
+<p>Move all image compression to a <strong>background isolate</strong> via <code inline="">compute</code>.</p>
+</li>
+<li>
+<p>Cache the compressed result to avoid redundant work.</p>
+</li>
+<li>
+<p>Use <code inline="">_isCompressing</code> to update the UI state.</p>
+</li>
+</ul>
+<h3>After (isolate + caching)</h3>
+<pre><code class="language-dart">class RegisterViewModel extends ChangeNotifier {
   File? _avatarFile;
   Uint8List? _compressedAvatarBytes;
   bool _isCompressing = false;
 
-  Future<void> onAvatarSelected(File file) async {
+  bool get isCompressing =&gt; _isCompressing;
+
+  Future&lt;void&gt; onAvatarSelected(File file) async {
     _avatarFile = file;
     _isCompressing = true;
     notifyListeners();
 
-    _compressedAvatarBytes = await compute<_AvatarCompressInput, Uint8List>(
+    _compressedAvatarBytes =
+        await compute&lt;_AvatarCompressInput, Uint8List&gt;(
       _compressAvatarInBackground,
-      _AvatarCompressInput(filePath: file.path, maxSize: 512, quality: 80),
+      _AvatarCompressInput(
+        filePath: file.path,
+        maxSize: 512,
+        quality: 80,
+      ),
     );
 
     _isCompressing = false;
     notifyListeners();
   }
 
-  Future<void> submitRegistration() async {
-    if (_compressedAvatarBytes == null && _avatarFile != null) {
-      _compressedAvatarBytes = await compute<_AvatarCompressInput, Uint8List>(
+  Future&lt;void&gt; submitRegistration() async {
+    if (_compressedAvatarBytes == null &amp;&amp; _avatarFile != null) {
+      _compressedAvatarBytes =
+          await compute&lt;_AvatarCompressInput, Uint8List&gt;(
         _compressAvatarInBackground,
-        _AvatarCompressInput(filePath: _avatarFile!.path, maxSize: 512, quality: 80),
+        _AvatarCompressInput(
+          filePath: _avatarFile!.path,
+          maxSize: 512,
+          quality: 80,
+        ),
       );
     }
-    await _uploadAvatar(_compressedAvatarBytes);
+
+    await _uploadAvatar(_compressedAvatarBytes!);
   }
 }
 
@@ -103,151 +128,42 @@ class _AvatarCompressInput {
   final String filePath;
   final int maxSize;
   final int quality;
-  _AvatarCompressInput({required this.filePath, required this.maxSize, required this.quality});
+
+  const _AvatarCompressInput({
+    required this.filePath,
+    required this.maxSize,
+    required this.quality,
+  });
 }
 
-Future<Uint8List> _compressAvatarInBackground(_AvatarCompressInput input) async {
-  final bytes = await File(input.filePath).readAsBytes();
+Future&lt;Uint8List&gt; _compressAvatarInBackground(
+  _AvatarCompressInput input,
+) async {
+  final file = File(input.filePath);
+  final bytes = await file.readAsBytes();
+
   final codec = await ui.instantiateImageCodec(bytes);
   final frame = await codec.getNextFrame();
   final image = frame.image;
-  final data = await image.toByteData(format: ui.ImageByteFormat.png);
-  return data!.buffer.asUint8List();
-}
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
+  final byteData =
+      await image.toByteData(format: ui.ImageByteFormat.png);
+
+  return byteData!.buffer.asUint8List();
+}
+</code></pre>
+<h3>Metrics (after optimization)</h3>
+
 Metric | Value
 -- | --
-Avg. registration (with avatar) | 260 ms
-Avatar decode + compress CPU (main isolate) | 52 ms
-Worst frame build time | 17 ms
-Janky frames (> 16 ms) | 6
+Avg. registration with avatar | 260 ms
+Avatar decode + compression CPU | 52 ms
+Worst frame build | 17 ms
+Janky frames > 16 ms | 6
 
 </body></html><!--EndFragment-->
 </body>
 </html>
-
-### 2) Offline Login PBKDF2 Verification
-
-Offline login derives a PBKDF2-HMAC-SHA256 key and compares it to a stored hash. Originally PBKDF2 ran on the main isolate and read from SecureStorage on every attempt.
-
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Metric | Value
--- | --
-Avg. offline login attempt | 155 ms
-PBKDF2 CPU per attempt (main isolate) | 72 ms
-Total PBKDF2 CPU (4 attempts, main isolate) | 289 ms
-SecureStorage reads per attempt | 3
-Janky frames (> 16 ms) | 18
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-* Code before:
-class OfflineAuthService {
-  final SecureStorage _secureStorage;
-  OfflineAuthService(this._secureStorage);
-
-  Future<bool> verifyPasswordOffline(String plainPassword) async {
-    final storedSalt = await _secureStorage.read(key: 'salt');
-    final storedHash = await _secureStorage.read(key: 'hash');
-    final iterationsStr = await _secureStorage.read(key: 'iterations');
-    if (storedSalt == null || storedHash == null || iterationsStr == null) return false;
-
-    final salt = base64Decode(storedSalt);
-    final expectedHash = base64Decode(storedHash);
-    final iterations = int.parse(iterationsStr);
-
-    final derivedKey = pbkdf2( // MAIN
-      password: plainPassword,
-      salt: salt,
-      iterations: iterations,
-      length: 32,
-    );
-    return const ListEquality().equals(derivedKey, expectedHash);
-  }
-}
-* Code after-cached params +isolate)
-class OfflineAuthService {
-  final SecureStorage _secureStorage;
-  List<int>? _cachedSalt, _cachedHash;
-  int? _cachedIterations;
-
-  OfflineAuthService(this._secureStorage);
-
-  Future<void> warmUp() async {
-    final sSalt = await _secureStorage.read(key: 'salt');
-    final sHash = await _secureStorage.read(key: 'hash');
-    final sIter = await _secureStorage.read(key: 'iterations');
-    if (sSalt == null || sHash == null || sIter == null) {
-      _cachedSalt = _cachedHash = null;
-      _cachedIterations = null;
-      return;
-    }
-    _cachedSalt = base64Decode(sSalt);
-    _cachedHash = base64Decode(sHash);
-    _cachedIterations = int.parse(sIter);
-  }
-
-  Future<bool> verifyPasswordOffline(String plainPassword) async {
-    if (_cachedSalt == null || _cachedHash == null || _cachedIterations == null) {
-      await warmUp();
-      if (_cachedSalt == null || _cachedHash == null || _cachedIterations == null) return false;
-    }
-
-    final input = _Pbkdf2Input(
-      password: plainPassword,
-      salt: _cachedSalt!,
-      iterations: _cachedIterations!,
-      length: 32,
-    );
-
-    final derivedKey = await compute<_Pbkdf2Input, List<int>>(
-      _pbkdf2InBackground,
-      input,
-    );
-    return const ListEquality().equals(derivedKey, _cachedHash!);
-  }
-}
-
-class _Pbkdf2Input {
-  final String password;
-  final List<int> salt;
-  final int iterations;
-  final int length;
-  _Pbkdf2Input({required this.password, required this.salt, required this.iterations, required this.length});
-}
-
-List<int> _pbkdf2InBackground(_Pbkdf2Input input) {
-  return pbkdf2(
-    password: input.password,
-    salt: input.salt,
-    iterations: input.iterations,
-    length: input.length,
-  );
-}
-
-* Profiling (After)
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Metric | Value
--- | --
-Avg. offline login attempt | 95 ms
-PBKDF2 CPU per attempt (main isolate) | 11 ms
-Total PBKDF2 CPU (4 attempts, main isolate) | 45 ms
-SecureStorage reads per attempt | 0 (cached)
-Janky frames (> 16 ms) | 0
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-
-
 ## iOS
 
 
