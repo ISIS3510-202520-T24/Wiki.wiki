@@ -572,7 +572,7 @@ Future<List<CalendarEvent>> getCalendarEventsForUser(User user, Color color) asy
     // Flatten term event lists
     allEvents.addAll(termEventLists.expand((events) => events));
     
-    // ⏱️ Stop measurement and log result
+    // Stop measurement and log result
     stopwatch.stop();
     print('[METRIC] getCalendarEventsForUser completed in ${stopwatch.elapsedMilliseconds}ms');
     print('[METRIC] Total events loaded: ${allEvents.length}');
