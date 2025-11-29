@@ -242,6 +242,16 @@ Assigned: Ángel Farfán Arcila
 
 * Data Synchronisation and Connectivity Management Features - The settings include sophisticated data management capabilities with real-time sync status monitoring, manual and automatic synchronisation options, and configurable sync frequency settings (manual, hourly, daily, automatic). Users can access offline settings for managing cached data, view sync diagnostics with detailed connection information and pending sync counts, and control data management, including cache size monitoring and selective data clearing with comprehensive offline functionality controls.
 
+
+### Teachers (Ángel)
+
+* Teacher Management Features – The Teachers screen provides a centralised directory of all instructors linked to the user’s courses and assignments. Users can view teacher profiles with contact information, office hours, and course associations, and quickly access communication options such as email or messaging. The interface supports adding new teachers manually or importing from syllabus data, editing teacher details, and linking/unlinking teachers to specific classes or assignments. Users can filter teachers by department or course, and see a summary of upcoming sessions or deadlines associated with each instructor, streamlining academic coordination and support.
+
+### Week View (Ángel)
+
+* Weekly Schedule Visualisation Features – The Week View screen offers a comprehensive, interactive calendar displaying all classes, assignments, exams, and personal events for the current week. Users can navigate between weeks, view daily breakdowns, and see colour-coded time blocks for different event types. The interface highlights overlapping events, free time slots, and urgent deadlines, enabling quick identification of busy periods and optimal study times. Users can tap on any event for details, drag to reschedule, and filter the view by course, assignment status, or event type. Integration with external calendars ensures a unified, up-to-date weekly overview, supporting efficient planning and time management.
+
+
 ### Holidays (Ana)
 
 * Change country: tap the world icon to switch country; the list updates immediately.
