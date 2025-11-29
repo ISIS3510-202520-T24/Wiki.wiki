@@ -343,12 +343,12 @@ final class HybridDataProviders {
 
 **Rationale:** [JUSTIFICACIÓN]
 
-## Type [NÚMERO]
-### BQ [NÚMERO]
+## Type 3
+### BQ 3.3
 
-**Question:** [PREGUNTA]
+**Question:** Which scheduling feature is being used less than twice a week by most students?
 
-**Rationale:** [JUSTIFICACIÓN]
+**Rationale:** With the information gathered by this question, the business can evaluate whether certain features are not being actively used by students. This helps decide if the feature should be improved, redesigned for better visibility, or removed altogether. It improves user experience by ensuring that the app only offers functionalities that provide real value to students, while eliminating unused or confusing options.
 
 ## Type 3
 ### BQ 3.4
