@@ -962,17 +962,17 @@ Assigned: Ángel Farfán Arcila
 
 * **[S3] Real-Time Connectivity Indicators** - The interface provides visual feedback about connectivity status through dedicated UI components: ConnectivityIndicator shows online/offline status with pending operation counts, OfflineBanner displays persistent warnings when working offline, and sync progress indicators show real-time synchronisation status. The system tracks pending operations and displays clear messages like "Sin conexión - X cambio(s) pendiente(s)" or "Todo sincronizado" based on the current state.
 
-* **[S?] Offline Group Creation and Management** - Users can create and manage groups while offline with immediate UI feedback through optimistic updates. Changes are queued in a local sync table with operation type, target document, and payload data, then automatically synchronised when connectivity returns. The system uses exponential backoff for retries and provides detailed sync diagnostics, including pending operation counts and last sync timestamps.
+* **[S3] Offline Group Creation and Management** - Users can create and manage groups while offline with immediate UI feedback through optimistic updates. Changes are queued in a local sync table with operation type, target document, and payload data, then automatically synchronised when connectivity returns. The system uses exponential backoff for retries and provides detailed sync diagnostics, including pending operation counts and last sync timestamps.
 
 **Group Detail Screen**
 
 * **[S2] Member Schedule Visualisation** - Each group has a dedicated view showing member availability with a weekly calendar grid displaying time slots from configurable hours (default 6 AM - 9 PM). The interface uses colour-coded cells to indicate member availability status, supports horizontal scrolling for viewing different days of the week, and provides member profile information with role indicators. The calendar grid is responsive and adapts to different screen sizes while maintaining readability.
 
-* **[S?] Free Block Calculation and Scheduling** - The system implements intelligent free block detection using the `calculateGroupFreeBlocks()` static method that analyses all group members' schedules to identify common available time slots. Users can configure analysis parameters, including time intervals (default 30 minutes), weekday ranges (Monday-Friday), and hour ranges (6 AM - 9 PM). The algorithm performs overlap detection using time range comparison and returns blocks with detailed information, including weekday, start/end times, and free member lists. Calculated blocks are cached locally for instant retrieval and recalculated when member schedules change.
+* **[S3] Free Block Calculation and Scheduling** - The system implements intelligent free block detection using the `calculateGroupFreeBlocks()` static method that analyses all group members' schedules to identify common available time slots. Users can configure analysis parameters, including time intervals (default 30 minutes), weekday ranges (Monday-Friday), and hour ranges (6 AM - 9 PM). The algorithm performs overlap detection using time range comparison and returns blocks with detailed information, including weekday, start/end times, and free member lists. Calculated blocks are cached locally for instant retrieval and recalculated when member schedules change.
 
 * **[S2] Automatic Notification System** - The feature enables automatic notifications to all members of a shared calendar group when a participant's schedule changes from "busy" to "free" status. The system monitors calendar events and triggers notifications when classes end, allowing team members to coordinate meetings in real-time. Notifications are queued locally when offline and delivered when connectivity is restored, ensuring no coordination opportunities are missed.
 
-* **[S?] User Lookup and Member Management** - The group detail screen includes comprehensive member management through the `getAllUsers()` repository method that fetches all available users from Firestore for member selection. The system implements email-to-UID conversion using the `_emailsToUids()` helper function that resolves email addresses to user IDs before creating or updating groups. Members can be added or removed with immediate local updates and background synchronisation, and the interface provides visual feedback about member status and availability patterns.
+* **[S2] User Lookup and Member Management** - The group detail screen includes comprehensive member management through the `getAllUsers()` repository method that fetches all available users from Firestore for member selection. The system implements email-to-UID conversion using the `_emailsToUids()` helper function that resolves email addresses to user IDs before creating or updating groups. Members can be added or removed with immediate local updates and background synchronisation, and the interface provides visual feedback about member status and availability patterns.
 
 ### Holidays, Today, Assignments, Widgets (Laura)
 **Holidays Screen**
@@ -1014,6 +1014,39 @@ Assigned: Ángel Farfán Arcila
 
 * **[S2-S3] UI/UX Features and Error Handling** - The interface includes a TopBar with Cancel and Save controls (left/right respectively), uses AppFormField and AppDropdownField custom widgets for consistent styling across the app, implements proper TextField controllers with lifecycle management (initialization and disposal), provides visual feedback during save operations with loading states, displays error messages in SnackBars when save operations fail, and maintains MVVM architecture with clear separation between View (UI) and ViewModel (business logic).
 
+### Week View & Class Detail (Fabrizio Corzo)
+
+**Week View Screen**
+
+* **Global weekly calendar:** The Week View module displays a comprehensive weekly schedule showing all classes, assignments, and personal events in a grid layout. Time slots are rendered from 7am to 7pm with clear hour labels on the left, day columns spanning Monday through Sunday at the top, and colour-coded event blocks indicating different subjects. The interface supports both vertical scrolling (through time) and horizontal swipe gestures for week navigation while maintaining a consistent header with date information.
+
+* **Multi-source event aggregation:** The calendar merges academic data from multiple Firestore collections including class sessions from `terms/{termId}/subjects/{subjectId}/classes`, assignments from `assignments` subcollection, exams from `exams` subcollection, and personal events from `users/{userId}/events`. Each event type is rendered with distinct visual styling—classes use subject-specific colours, assignments appear with priority indicators (high/medium/low), and exams show with special emphasis for easy identification.
+
+* **Interactive event blocks:** Each event block in the weekly grid is fully interactive, displaying concise information including subject name or event title, time range (start-end), and location code (for classes). Tapping any event opens a detailed bottom sheet or full screen with comprehensive information. The system implements smart text truncation with ellipsis for long titles and uses appropriate padding to prevent visual clutter while maintaining readability across different screen densities.
+
+* **Conflict detection and visualization:** Overlapping events (e.g., a class and an assignment due at the same time) are detected automatically using time range comparison logic. Conflicting blocks are rendered with partial transparency, stacked with slight offsets, or marked with warning icons. A long-press gesture on conflicting events reveals a disambiguation sheet listing all overlapping items, allowing users to navigate to any specific event detail view without ambiguity.
+
+**Class Detail View**
+
+* **Comprehensive class information display:** When a user taps a class event block, the app opens a dedicated detail screen showing all relevant information including subject name and code, class type (lecture, lab, tutorial), scheduled day and time range with formatted display (e.g., "Monday 8:00 AM - 10:00 AM"), location (building and room number), and associated teacher information with optional profile link. The interface uses the subject's colour theme consistently for visual coherence with the calendar.
+
+* **Navigation and context awareness:** The detail view maintains full navigation context, providing a back button to return to the same week position in the calendar, breadcrumb indicators showing "Week View > Subject Name > Class Detail", and quick action buttons for related operations (view full subject details, see all classes for this subject, navigate to teacher profile). The system preserves scroll position and selected week when returning from detail view, ensuring smooth user flow without disorientation.
+
+* **Assignment and exam integration:** The class detail screen displays contextual information about related academic work including upcoming assignments for this subject with due dates and completion status, scheduled exams with date, time, and weight percentage, and a quick overview of overall subject progress (current grade, completed vs pending assignments). Users can tap these items to navigate directly to assignment or exam detail screens, creating seamless cross-feature navigation.
+
+* **Recurrence information and series management:** For recurring classes (weekly pattern), the detail view shows recurrence information including pattern description (e.g., "Repeats weekly on Monday at 8:00 AM"), series metadata (total occurrences, current instance number), and navigation controls to jump to previous/next occurrence or view all instances in a list. The interface clearly distinguishes between editing the current instance only versus editing the entire recurring series, preventing accidental bulk modifications.
+
+**Week Navigation and Date Selection**
+
+* **Flexible week switching:** Users can navigate between weeks using multiple methods including swipe left/right gestures on the calendar grid, arrow buttons in the header for precise control, and a date picker modal that opens when tapping the current week display (e.g., "Nov 19 - 25"). The system highlights the current week and marks today's date with distinct styling, providing clear temporal orientation at all times.
+
+* **Smart scrolling and viewport management:** The calendar implements intelligent viewport management that auto-scrolls to the current time on first load (showing a few hours before now), smoothly animates between weeks when navigating, and maintains a consistent time range view when switching weeks. A "Jump to Today" floating action button appears when the user scrolls far from the current date, enabling quick return to the present without manual navigation.
+
+**Performance Optimizations**
+
+* **Efficient event rendering with caching:** The Week View implements multiple optimization layers including in-memory caching of the current and adjacent weeks' events, pre-computed layout positions for event blocks to avoid recalculation on every frame, and lazy loading of event details (only full data when detail view is opened). The calendar grid uses `RepaintBoundary` widgets around each day column to minimize rebuild scope and employs `const` constructors for static UI elements like hour labels and grid lines.
+
+* **Background data loading and sync:** Calendar data is loaded from local SQLite cache first for instant display, then refreshed from Firestore in the background with automatic UI updates when new data arrives. The system implements debounced refresh logic (prevents excessive queries during rapid week navigation) and uses `Future.wait()` to parallelize queries for different event types (classes, assignments, exams), reducing total loading time from ~3-4 seconds sequential to ~800ms parallel.
 
 ## Swift (iOS)
 
@@ -1202,6 +1235,104 @@ Assigned: Ángel Farfán Arcila
 * **First ever with no cache:** #6 Generic Fallback
   * Show friendly empty state (no spinner) with clear actions to create or import a schedule.
   * When network comes back, we fetch and populate the cache automatically.
+
+### Week View & Class Detail (Fabrizio Corzo)
+
+**Chosen Patterns**
+
+* **Reads (Week Calendar):** #5 Cache-then-Network — the Week View screen loads all events for the selected week from SQLite first (local source of truth) and renders the calendar immediately. The system then queries Firestore in the background for the same week range, merging any updates into SQLite which automatically refreshes the UI. This guarantees instant calendar display even when offline, with eventual consistency when online.
+
+* **Writes (Class Edits & Event Creation):** Write-behind + Optimistic UI — when users edit class details (time, location, recurrence) or create new personal events, the app:
+  * Immediately updates the event in SQLite with `synced = false` flag
+  * Enqueues a sync operation in the local `sync_queue` table with operation type (`UPDATE`, `CREATE`, `DELETE`)
+  * Refreshes the calendar UI instantly to reflect changes (optimistic update)
+  * Background `SyncService` drains the queue when connectivity is available, pushing changes to Firestore with exponential backoff and idempotent operations using stable document IDs
+
+* **Event Conflict Detection:** #1 Local-only compute — conflict detection (overlapping events in same time slot) runs entirely on cached SQLite data using in-memory time range comparison. No network request is needed to identify scheduling conflicts, ensuring this critical feature works offline and responds instantly during calendar interaction.
+
+* **Class Detail Navigation:** #3 Network-falling-back-to-Cache — when opening class detail view, the app first attempts to fetch fresh subject and teacher data from Firestore (for up-to-date grades, teacher office hours). If the network call fails or times out, the system falls back to cached subject/teacher information from SQLite, displaying a subtle banner "Showing cached details - Last updated [timestamp]" to inform the user about data freshness.
+
+**EC-WEEK1 — "View Week Calendar While Offline"**
+
+**Context change:** User opens Week View screen with no internet connection.
+
+**System reaction:**
+* Calendar loads all events for the selected week from SQLite within <100ms
+* UI renders complete weekly grid with all classes, assignments, and personal events from local cache
+* `OfflineBanner` appears at top: "Offline mode - Showing last saved schedule"
+* `ConnectivityIndicator` displays: "No connection - [X] pending changes" if there are unsynced modifications
+* All calendar interactions work normally:
+  * Tapping events opens cached detail views
+  * Week navigation loads adjacent weeks from SQLite
+  * Conflict detection operates on local data
+* When connectivity returns:
+  * Banner updates to "Reconnecting..."
+  * Background sync fetches updates for visible week + adjacent weeks
+  * UI automatically reflects merged changes
+  * Toast notification: "Calendar synced - [N] events updated"
+
+**EC-WEEK2 — "Edit Class Time While Offline"**
+
+**Context change:** User opens class detail and modifies start time from 8:00 AM to 9:00 AM with no connection.
+
+**System reaction:**
+* Detail screen shows edit form populated from SQLite cache
+* User changes time and taps "Save"
+* App immediately:
+  * Updates `classes` table in SQLite: `startTime = '09:00'`, `synced = false`, `updatedAt = [now]`
+  * Inserts sync operation: `{type: 'UPDATE', collection: 'classes', docId: '[classId]', payload: {...}}`
+  * Closes detail view and returns to Week View
+* Calendar grid updates instantly showing class block at new 9:00 AM position
+* `ConnectivityIndicator` increments: "No connection - 1 pending change"
+* When online:
+  * `SyncService` processes queue and updates Firestore document
+  * On success: marks SQLite record as `synced = true`
+  * On failure: retries with exponential backoff (1s, 2s, 4s, 8s, max 30s)
+  * Toast on completion: "Class schedule synced"
+
+**EC-WEEK3 — "Navigate Weeks with Intermittent Connection"**
+
+**Context change:** User swipes between weeks while connection drops and restores.
+
+**System reaction:**
+* **Week 1 (currently loaded):** Served from SQLite cache instantly
+* **Swipe to Week 2:** 
+  * Loads from SQLite (<100ms) if previously viewed and cached
+  * If not cached and offline: Shows spinner briefly, then displays `#6 Generic Fallback` empty state: "This week's schedule hasn't loaded yet - Check connection and pull to refresh"
+  * If not cached and online: Fetches from Firestore, saves to SQLite, renders calendar
+* **Swipe back to Week 1:** Served from in-memory cache (if still active) or SQLite (instant)
+* **Connection drops mid-Week 2 load:**
+  * Any partial Firestore query completes or times out
+  * Cached events (if any) display immediately
+  * Banner: "Connection lost - Showing partial schedule"
+* **Connection restores:**
+  * Background refresh completes for Week 2
+  * UI updates with merged data
+  * Pre-caches Week 3 and Week 0 (adjacent weeks) for smooth navigation
+
+**EC-WEEK4 — "Create Personal Event with Sync Queue"**
+
+**Context change:** User creates a personal event (e.g., "Gym session" on Wednesday 6-7 PM) while offline.
+
+**System reaction:**
+* Event creation form opens normally (no network required)
+* User fills title, date/time, saves
+* App immediately:
+  * Generates UUID for event: `eventId = [uuid-v4]`
+  * Writes to SQLite: `events` table with `synced = false`
+  * Enqueues sync: `{type: 'CREATE', collection: 'events', docId: '[eventId]', payload: {...}}`
+* Week View refreshes showing new purple "Gym session" block at Wednesday 6-7 PM
+* `ConnectivityIndicator`: "Offline - 1 event pending sync"
+* When online:
+  * `SyncService` creates Firestore document at `users/{uid}/events/{eventId}`
+  * Firestore write succeeds → SQLite record marked `synced = true`
+  * Queue operation deleted
+  * UI shows: "Personal events synced"
+* If event overlaps existing class:
+  * Local conflict detection triggers immediately (no network needed)
+  * Warning icon on both event blocks
+  * Tap to see: "Schedule conflict: Gym session overlaps with [Class Name]"
+
 
 ## iOS
 
