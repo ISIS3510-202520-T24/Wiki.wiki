@@ -563,6 +563,13 @@ The Schedules feature uses Flutter’s isolate-based concurrency model to keep t
 
 ## iOS
 
+### Teacher (Ángel)
+
+The TeacherRepository uses multi-threading by performing all network and database operations on background threads using Swift’s concurrency model (async/await and Task). Fetching, saving, or updating teacher data is dispatched to a background queue, ensuring the main UI thread remains responsive. Results are returned to the main thread for UI updates via @MainActor. This prevents UI freezes during long-running operations, enables parallel data fetching (e.g., loading multiple teacher profiles simultaneously), and improves overall app performance.
+
+### Week View (Ángel)
+
+The WeekView leverages multi-threading by executing all event, assignment, and schedule queries on background threads. When loading weekly data, the system uses concurrent tasks to fetch events, assignments, and external calendar entries in parallel. Data aggregation and conflict detection are performed off the main thread, with results delivered to the UI using @MainActor. This approach ensures smooth scrolling, fast week navigation, and instant updates, even when handling large datasets or syncing with remote sources.
 
 </details>
 
