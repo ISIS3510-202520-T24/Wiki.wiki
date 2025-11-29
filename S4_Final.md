@@ -418,6 +418,10 @@ For the Schedules feature on Android/Flutter we extend the local storage tree by
 
 ## iOS
 
+### Week View / RELATIONAL DATABASE WITH INDEXED TIME QUERIES (Ángel)
+
+* Strategies: The WeekView relies on a local relational database (such as SwiftData) to store events, assignments, and classes, with indexed date/time fields for efficient weekly queries. When displaying the week, the system performs a single indexed query to retrieve all relevant events within the selected date range, enabling fast UI rendering and smooth navigation. The schema supports joins for contextual displays (e.g., linking events to teachers or courses). Background sync keeps the local database consistent with remote sources, and all changes are committed transactionally for data integrity and offline access.
+
 </details>
 
 <details>
@@ -479,9 +483,6 @@ The Schedules feature uses Flutter’s isolate-based concurrency model to keep t
 
 ## iOS
 
-### Week View / RELATIONAL DATABASE WITH INDEXED TIME QUERIES (Ángel)
-
-* Strategies: The WeekView relies on a local relational database (such as SwiftData) to store events, assignments, and classes, with indexed date/time fields for efficient weekly queries. When displaying the week, the system performs a single indexed query to retrieve all relevant events within the selected date range, enabling fast UI rendering and smooth navigation. The schema supports joins for contextual displays (e.g., linking events to teachers or courses). Background sync keeps the local database consistent with remote sources, and all changes are committed transactionally for data integrity and offline access.
 
 </details>
 
