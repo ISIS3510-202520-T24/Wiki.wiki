@@ -10,8 +10,6 @@
 <summary><h1>Micro-Optimisation Strategies</h1></summary>
 <be>
 
-> Design, implement and justify micro-optimisation strategies within the app. For this, you first have to evaluate the performance using the profiling tool before the micro-optimisation implementation, then implement the optimisation, and finally use the profiling tool again to test the modified features. (This is evaluated in the Wiki) “Since you have to show the implementation of micro-optimisation, you have to show your code and the results on the profiling tool before implementing the micro-optimisation, then you have to show also snippets of code for the implementation and also the results of the profiling tool.
-
 ## Android
 
 <html>
@@ -976,43 +974,174 @@ Assigned: Ángel Farfán Arcila
 
 ### Holidays, Today, Assignments, Widgets (Laura)
 **Holidays Screen**
-* **[S2] Country-Based Holiday Management** - The Holidays screen fetches public holidays from the Nager.Date API for the current and next year, supporting country-specific holidays via ISO country codes (default: Colombia 'CO'). Users can view all holidays in a scrollable list with comprehensive holiday information, including name, local name, date, and holiday type classification (public, national, regional).
 
-* **[S3] Offline-First Architecture with Error Handling** - The holidays feature implements robust error handling with user-friendly messages for network failures, invalid country codes, and API errors. The view states (idle, loading, success, error) provide clear visual feedback during data fetching, and users can manually refresh holidays with pull-to-refresh functionality or retry buttons on failure states.}
+* **Country-Based Holiday Management**
+  * The Holidays screen fetches public holidays from the Nager.Date API for the current and next year
+  * Supports country-specific holidays via ISO country codes (default: Colombia 'CO')
+  * Users can view all holidays in a scrollable list with comprehensive holiday information:
+    * Name
+    * Date
+
+* **Offline-First Architecture with Error Handling**
+  * Implements robust error handling with user-friendly messages for:
+    * Network failures
+    * Invalid country codes
+    * API errors
+  * View states (idle, loading, success, error) provide clear visual feedback during data fetching
+  * Users can manually refresh holidays with:
+    * Pull-to-refresh functionality
+    * Retry buttons on failure states
 
 **Today Screen**
 
-* **[S2] Tab-Based Organisation and Daily Overview** - The Today screen implements a dual-tab interface allowing users to switch between the Timetable view and the Assignments view. The screen provides an at-a-glance overview of the current day's schedule and tasks, with tab persistence across sessions and smooth transitions between views using TabController with KeepAlive wrappers for optimal performance.
+* **Tab-Based Organisation and Daily Overview**
+  * Implements a dual-tab interface allowing users to switch between:
+    * Timetable view
+    * Assignments view
+  * Provides an at-a-glance overview of the current day's schedule and tasks
+  * Tab persistence across sessions
+  * Smooth transitions between views using TabController with KeepAlive wrappers for optimal performance
 
-* **[S2] Assignments Due Today with Progress Tracking** - Users can view all assignments due on the current date with real-time status indicators (pending/completed), displayed in priority-sorted order with high-priority items highlighted. The system tracks completion statistics showing pending count versus completed count, provides visual progress feedback with colour-coded priority indicators (red for high, yellow for medium, green for low), and supports quick completion toggling directly from the list view with optimistic UI updates.
+* **Assignments Due Today with Progress Tracking**
+  * View all assignments due on the current date with:
+    * Real-time status indicators (pending/completed)
+    * Displayed in priority-sorted order
+    * High-priority items highlighted
+  * Tracks completion statistics showing pending count versus completed count
+  * Visual progress feedback with colour-coded priority indicators:
+    * Red for high priority
+    * Yellow for medium priority
+    * Green for low priority
+  * Supports quick completion toggling directly from the list view with optimistic UI updates
 
-* **[S2] Interactive Assignment Management** - Each assignment card displays comprehensive information, including title, subject/course name, due date/time with smart relative formatting ("Due Today", "Due Tomorrow", "Overdue by X days"), weight percentage, priority level with colour-coded icons, and current completion status. Users can toggle assignment completion with checkboxes that automatically update Firebase and reorder the list, tap assignments to navigate to the edit screen for detailed management, and benefit from automatic refresh functionality that keeps data synchronised with the backend.
+* **Interactive Assignment Management**
+  * Each assignment card displays comprehensive information:
+    * Title
+    * Subject/course name
+    * Due date/time with smart relative formatting:
+      * "Due Today"
+      * "Due Tomorrow"
+      * "Overdue by X days"
+    * Weight percentage
+    * Priority level with colour-coded icons
+    * Current completion status
+  * Users can:
+    * Toggle assignment completion with checkboxes that automatically update Firebase
+    * Tap assignments to navigate to the edit screen for detailed management
+  * Automatic refresh functionality keeps data synchronised with the backend
 
-* **[S2] Empty State Handling and User Feedback** - The system provides contextual empty states with friendly messages and icons when no assignments are due (e.g., "No assignments due today - Great job staying ahead!"), different empty state messages for each tab (timetable vs assignments), and clear loading states during data fetching with appropriate error handling and retry options.
+* **Empty State Handling and User Feedback**
+  * Provides contextual empty states with friendly messages and icons when no assignments are due
+  * Example messages: "No assignments due today - Great job staying ahead!"
+  * Different empty state messages for each tab (timetable vs assignments)
+  * Clear loading states during data fetching
+  * Appropriate error handling and retry options
 
 **Assignments Screen**
 
-* **[S2] Comprehensive Assignment Listing and Organisation** - The Assignments screen displays all user assignments across all terms and subjects in a unified view, organised into two main tabs: Pending assignments (sorted by due date, closest first) and Completed assignments (sorted by due date, most recent first). Each assignment card shows detailed information, including title, subject/course name, formatted due date with smart relative time display, weight percentage, priority level with colour-coded icons (High/Medium/Low), and completion checkbox for quick status updates.
+* **Comprehensive Assignment Listing and Organisation**
+  * Displays all user assignments across all terms and subjects in a unified view
+  * Organised into two main tabs:
+    * **Pending assignments:** Sorted by due date, closest first
+    * **Completed assignments:** Sorted by due date, most recent first
+  * Each assignment card shows:
+    * Title
+    * Subject/course name
+    * Formatted due date with smart relative time display
+    * Weight percentage
+    * Priority level with colour-coded icons (High/Medium/Low)
+    * Completion checkbox for quick status updates
 
-* **[S2] Smart Due Date Formatting and Status Indicators** - The system implements intelligent due date presentation with contextual messages including "Due Today" for same-day assignments, "Due Tomorrow" for next-day items, "Due in X days" for upcoming assignments within the next week, "Overdue by X days" for pending assignments past their due date (with warning styling), and absolute dates (e.g., "Jan 15, 2025") for assignments further in the future or already completed. Priority indicators use colour coding with red for high-priority, yellow for medium-priority, and green for low-priority assignments.
+* **Smart Due Date Formatting and Status Indicators**
+  * Implements intelligent due date presentation with contextual messages:
+    * "Due Today" for same-day assignments
+    * "Due Tomorrow" for next-day items
+    * "Due in X days" for upcoming assignments within the next week
+    * "Overdue by X days" for pending assignments past their due date (with warning styling)
+    * Absolute dates (e.g., "Jan 15, 2025") for assignments further in the future or already completed
+  * Priority indicators use colour coding:
+    * Red for high-priority
+    * Yellow for medium-priority
+    * Green for low-priority assignments
 
-* **[S2] Interactive Assignment Management** - Users can toggle assignment completion status directly from the list view with checkboxes that trigger immediate Firebase updates, tap any assignment card to navigate to the detailed Edit Assignment screen, use pull-to-refresh to manually synchronize data with Firebase, and benefit from automatic navigation refresh when returning from the edit screen to reflect any changes made to assignments.
+* **Interactive Assignment Management**
+  * Users can:
+    * Toggle assignment completion status directly from the list view
+    * Checkboxes trigger immediate Firebase updates
+    * Tap any assignment card to navigate to the detailed Edit Assignment screen
+    * Use pull-to-refresh to manually synchronize data with Firebase
+  * Automatic navigation refresh when returning from the edit screen to reflect any changes
 
-* **[S2] Tab-Based Content Switching with State Preservation** - The interface implements a ContentSwitcher component with TabController for smooth transitions between Pending and Completed views, maintains tab selection state across navigation using initialIndex and selectedTabIndex, uses KeepAliveWrapper for both tabs to preserve scroll positions and prevent unnecessary rebuilds, and provides visual feedback during loading and error states with appropriate empty state messages.
+* **Tab-Based Content Switching with State Preservation**
+  * Implements a ContentSwitcher component with TabController for smooth transitions
+  * Maintains tab selection state across navigation using initialIndex and selectedTabIndex
+  * Uses KeepAliveWrapper for both tabs to:
+    * Preserve scroll positions
+    * Prevent unnecessary rebuilds
+  * Provides visual feedback during loading and error states
+  * Appropriate empty state messages based on current tab
 
 **Edit Assignment Screen**
 
-* **[S3] Dual-Mode Operation with Smart Form Handling** - The Edit Assignment screen operates in two modes: Create mode for new assignments (all fields editable, subject selection required) and Edit mode for existing assignments (pre-populated fields, completion toggle visible). The system dynamically loads all available subjects across all user terms from Firebase, presents subjects in a searchable dropdown with clear subject names, and automatically associates assignments with the correct term and subject IDs for proper database organisation.
+* **Dual-Mode Operation with Smart Form Handling**
+  * Operates in two modes:
+    * **Create mode:** All fields editable, subject selection required
+    * **Edit mode:** Pre-populated fields, completion toggle visible
+  * Dynamically loads all available subjects across all user terms from Firebase
+  * Presents subjects in a searchable dropdown with clear subject names
+  * Automatically associates assignments with the correct term and subject IDs for proper database organisation
 
-* **[S3] Comprehensive Assignment Details Management** - Users can configure multiple assignment properties including title (required text field with real-time validation), subject/course selection (dropdown populated from user's active terms and subjects), description (multi-line text field for detailed notes), due date (date picker with calendar interface showing formatted date like "Jan 15, 2025"), due time (time picker with 12/24-hour format support based on system settings), reminder date and time (optional notification scheduling, only shown for pending assignments), weight percentage (dropdown with increments of 5 from 5% to 100%), and priority level (dropdown with High/Medium/Low options with color-coded visual feedback).
+* **Comprehensive Assignment Details Management**
+  * Users can configure multiple assignment properties:
+    * **Title:** Required text field with real-time validation
+    * **Subject/course selection:** Dropdown populated from user's active terms and subjects
+    * **Description:** Multi-line text field for detailed notes
+    * **Due date:** Date picker with calendar interface showing formatted date (e.g., "Jan 15, 2025")
+    * **Due time:** Time picker with 12/24-hour format support based on system settings
+    * **Reminder date and time:** Optional notification scheduling (only shown for pending assignments)
+    * **Weight percentage:** Dropdown with increments of 5 from 5% to 100%
+    * **Priority level:** Dropdown with High/Medium/Low options with color-coded visual feedback
 
-* **[S3] Grade Tracking and Completion Features** - The screen supports optional grade entry with a toggle to mark assignments as graded, numeric grade input field (0-100) that appears when graded is enabled, automatic completion status management that toggles between Pending and Completed, and visual indicators (checkbox) showing completion state in edit mode that update both locally and in Firebase when toggled.
+* **Grade Tracking and Completion Features**
+  * Supports optional grade entry:
+    * Toggle to mark assignments as graded
+    * Numeric grade input field (0-100) that appears when graded is enabled
+  * Automatic completion status management:
+    * Toggles between Pending and Completed
+    * Visual indicators (checkbox) showing completion state in edit mode
+    * Updates both locally and in Firebase when toggled
 
-* **[S3] Smart Date and Time Pickers** - The system implements custom date and time picker components with Material Design styling, displays selected dates in readable format (e.g., "Jan 15, 2025") with calendar icons, shows selected times in localized format (12-hour with AM/PM or 24-hour based on device settings) with clock icons, provides labeled placeholders ("Select Date", "Select Time") when no value is set, and combines separate date and time selections into a single DateTime object for Firebase storage.
+* **Smart Date and Time Pickers**
+  * Implements custom date and time picker components:
+    * Material Design styling
+    * Displays selected dates in readable format (e.g., "Jan 15, 2025") with calendar icons
+    * Shows selected times in localized format:
+      * 12-hour with AM/PM or 24-hour based on device settings
+      * Clock icons for visual clarity
+    * Labeled placeholders ("Select Date", "Select Time") when no value is set
+    * Combines separate date and time selections into a single DateTime object for Firebase storage
 
-* **[S3] Form Validation and Save Logic** - The edit screen enforces validation requirements where the title must not be empty, the subject must be selected (required for create mode), and provides a real-time Save button enabling/disabling based on validation state. The save operation creates new assignment documents in the appropriate Firebase path (users/{uid}/terms/{termId}/subjects/{subjectId}/assignments/{assignmentId}), updates existing assignments while preserving all unchanged fields, handles Firebase exceptions with user-friendly error messages, and automatically navigates back to the previous screen with a success indicator (returns true to trigger refresh).
+* **Form Validation and Save Logic**
+  * Enforces validation requirements:
+    * Title must not be empty
+    * Subject must be selected (required for create mode)
+  * Provides real-time Save button enabling/disabling based on validation state
+  * Save operation:
+    * Creates new assignment documents in the appropriate Firebase path:
+      `users/{uid}/terms/{termId}/subjects/{subjectId}/assignments/{assignmentId}`
+    * Updates existing assignments while preserving all unchanged fields
+    * Handles Firebase exceptions with user-friendly error messages
+    * Automatically navigates back to the previous screen with a success indicator (returns true to trigger refresh)
 
-* **[S2-S3] UI/UX Features and Error Handling** - The interface includes a TopBar with Cancel and Save controls (left/right respectively), uses AppFormField and AppDropdownField custom widgets for consistent styling across the app, implements proper TextField controllers with lifecycle management (initialization and disposal), provides visual feedback during save operations with loading states, displays error messages in SnackBars when save operations fail, and maintains MVVM architecture with clear separation between View (UI) and ViewModel (business logic).
+* **UI/UX Features and Error Handling**
+  * Interface includes:
+    * TopBar with Cancel and Save controls (left/right, respectively)
+    * AppFormField and AppDropdownField custom widgets for consistent styling
+    * Proper TextField controllers with lifecycle management (initialisation and disposal)
+    * Visual feedback during save operations with loading states
+    * Error messages in SnackBars when save operations fail
+  * Maintains MVVM architecture with clear separation between View (UI) and ViewModel (business logic)
+
 
 ### Week View & Class Detail (Fabrizio Corzo)
 
@@ -1047,6 +1176,93 @@ Assigned: Ángel Farfán Arcila
 * **Efficient event rendering with caching:** The Week View implements multiple optimization layers including in-memory caching of the current and adjacent weeks' events, pre-computed layout positions for event blocks to avoid recalculation on every frame, and lazy loading of event details (only full data when detail view is opened). The calendar grid uses `RepaintBoundary` widgets around each day column to minimize rebuild scope and employs `const` constructors for static UI elements like hour labels and grid lines.
 
 * **Background data loading and sync:** Calendar data is loaded from local SQLite cache first for instant display, then refreshed from Firestore in the background with automatic UI updates when new data arrives. The system implements debounced refresh logic (prevents excessive queries during rapid week navigation) and uses `Future.wait()` to parallelize queries for different event types (classes, assignments, exams), reducing total loading time from ~3-4 seconds sequential to ~800ms parallel.
+
+### University Events (Laura)
+
+**University Events Screen**
+
+* **Event Discovery and Listing**
+  * Displays official university events from external API (eventos.uniandes.edu.co)
+  * Clean, card-based layout with event information:
+    * Event title
+    * Formatted date and time
+    * Location
+    * Short description
+    * Category label (academic, cultural, sports, institutional)
+  * Supports vertical scrolling for browsing all upcoming activities
+
+* **Category Filtering**
+  * Filter events by category using dropdown selector
+  * Categories include:
+    * All (default)
+    * Academic
+    * Cultural
+    * Sports
+    * Institutional
+    * Conference
+    * Workshop
+  * Real-time list filtering based on selected category
+
+* **Add to Calendar Functionality**
+  * Users can add events to their personal calendar:
+    * Tap "Add to Calendar" button on any event
+    * Opens full-screen edit form (not a dialog)
+    * Customize event details:
+      * Add personal notes
+      * Override location
+    * Saves to both local SQLite database and Firestore
+
+* **Offline-First Architecture**
+  * Two-tier storage system:
+    * **User events (added to calendar):** Stored locally in `UserEvents` table and synced to Firestore
+    * **Cached events (browsing):** Stored locally in `CachedEvents` table as temporary cache
+  * Events display from cache when offline
+  * Background refresh when connectivity is available
+
+* **Smart Event Parsing**
+  * Handles flexible API response formats:
+    * Direct array of events
+    * Nested object with events key
+    * Data or results key
+    * Single event object
+  * Graceful error handling for malformed responses
+
+**Edit Event Screen**
+
+* **Full-Screen Design**
+  * Uses `Scaffold` with `TopBar` (following app design patterns)
+  * Save button in top bar (right control)
+  * Back button for cancellation (left control)
+
+* **Event Information Display**
+  * Shows read-only event details:
+    * Title with category badge
+    * Date and time range
+    * Original location
+  * Clear visual separation between event info and user customisations
+
+* **User Customizations**
+  * **Custom Location Field:**
+    * Text input for personal location override
+    * Shows original location for reference
+    * Indicates when the custom location differs from the original
+
+  * **Personal Notes Field:**
+    * Multi-line text input (4 lines)
+    * Character limit (500 characters)
+    * Counter showing remaining characters
+
+* **Reset to Defaults**
+  * Button to restore original event data
+  * Clears custom location and notes
+  * Only shown when editing existing calendar events
+
+* **Save and Cancel Actions**
+  * Returns customisation data to the calling screen:
+    * `userLocation` (null if empty or matches original)
+    * `userNotes` (null if empty)
+  * Optimistic UI updates
+  * Background sync to Firestore
 
 ## Swift (iOS)
 
