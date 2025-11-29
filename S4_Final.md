@@ -1890,6 +1890,134 @@ For the Week View feature on Android/Flutter, we extend the local storage archit
 * SQLite database encrypted at rest using `sqlcipher_flutter` plugin
 * Sensitive fields (location, description) never logged or sent to analytics
 
+### University Events / DUAL-TIER SQLITE STORAGE (Laura)
+
+For University Events, we implement a two-tier local storage strategy that distinguishes between events the user adds to their calendar versus events they're just browsing:
+
+**Storage Architecture**
+
+* **Tier 1: User Events (Local › Private › DB › `UserEvents` table)**
+  * Events user has explicitly added to their personal calendar
+  * Full persistence with Firestore sync
+  * Fields:
+    * `id` (String, primary key) — event ID from API
+    * `userId` (String, indexed)
+    * `title`, `description` (String)
+    * `startDateTime`, `endDateTime` (DateTime)
+    * `location` (String, nullable) — original location
+    * `imageUrl`, `eventUrl`, `category` (String, nullable)
+    * `userNotes` (String, nullable) — personal notes
+    * `userLocation` (String, nullable) — custom location override
+    * `addedAt` (DateTime) — when added to calendar
+    * `createdAt`, `updatedAt` (DateTime)
+    * `synced` (Boolean) — sync status flag
+    * `syncStatus` (String) — 'synced', 'pending', 'failed'
+    * `lastSyncedAt` (DateTime, nullable)
+  * Composite index: `(id, userId)` primary key
+  * Survives app restarts and cache clears
+  * Synced to Firestore `users/{uid}/calendar_events/`
+
+* **Tier 2: Cached Events (Local › Private › DB › `CachedEvents` table)**
+  * Events fetched from API for browsing only
+  * Temporary cache with expiration
+  * Not synced to Firestore (reduces costs)
+  * Fields:
+    * `id` (String, primary key) — event ID from API
+    * `title`, `description` (String)
+    * `startDateTime`, `endDateTime` (DateTime, nullable)
+    * `location`, `imageUrl`, `eventUrl`, `category` (String, nullable)
+    * `cachedAt` (DateTime) — when cached
+    * `expiresAt` (DateTime) — 24 hours after cachedAt
+  * Automatically cleaned up when expired
+  * Rebuilt on API refresh
+
+* **Preferences (Local › Private › Preferences):**
+  * Lightweight settings in SharedPreferences:
+    * `lastEventRefreshTime` (DateTime ISO string)
+    * `selectedEventCategory` (String) — persists filter selection
+    * `eventCacheExpiratio nHours` (int) — default 24
+
+**Data Access Patterns**
+
+* **DAO + Repository pattern:**
+  * `UserEventDao` (Drift DAO):
+    * `getUserEvents(userId): Stream<List<UserEventEntity>>`
+    * `getUserEventById(eventId, userId): Future<UserEventEntity?>`
+    * `isEventInCalendar(eventId, userId): Future<bool>`
+    * `upsertUserEvent(event): Future<void>`
+    * `deleteUserEvent(eventId, userId): Future<void>`
+    * `getPendingSync(): Future<List<UserEventEntity>>`
+
+  * `CachedEventDao` (Drift DAO):
+    * `getValidCachedEvents(): Future<List<CachedEventEntity>>`
+    * `getCachedEventById(eventId): Future<CachedEventEntity?>`
+    * `cacheEvents(events): Future<void>` — batch insert
+    * `deleteExpiredEvents(): Future<void>`
+    * `clearCache(): Future<void>`
+
+  * `EventRepository` coordinates both DAOs:
+    * Implements dual-tier logic
+    * Manages Firestore sync for user events
+    * Handles API refresh for cached events
+
+* **Read pattern:**
+  * Events screen queries both tables:
+    ```dart
+    final cachedEvents = await _cachedEventDao.getValidCachedEvents();
+    final userEventIds = await _userEventDao.getUserEvents(userId)
+        .map((events) => events.map((e) => e.id).toSet());
+
+    // Merge and mark which events are in calendar
+    final displayEvents = cachedEvents.map((cached) =>
+      UniversityEvent.fromCached(cached).copyWith(
+        isAddedToCalendar: userEventIds.contains(cached.id)
+      )
+    ).toList();
+    ```
+
+**Lifecycle & Cleanup**
+
+* **Cache expiration:**
+  * Background job runs on app startup and hourly:
+    ```dart
+    await _cachedEventDao.deleteExpiredEvents(); // WHERE expiresAt < NOW()
+    ```
+  * Typical retention: 24 hours
+  * User can manually refresh to rebuild cache
+
+* **User event persistence:**
+  * User events never auto-deleted
+  * Soft-delete pattern: marked `deleted = true` until Firestore sync confirms
+  * Full purge only when user explicitly removes from calendar
+
+* **Cache size management:**
+  * Limits cached events to most recent 100
+  * Older events automatically pruned during refresh
+  * Prevents unbounded storage growth
+
+**Security & Privacy**
+
+* All data confined to app's private SQLite database
+* No events written to SharedPreferences or external storage
+* User customizations (notes, location) encrypted at rest with `sqlcipher_flutter`
+* Cached events contain no user-specific data (safe for temporary storage)
+
+**Sync Strategy**
+
+* **User Events (Tier 1):**
+  * Write-behind with sync queue
+  * Optimistic UI updates
+  * Background sync to Firestore with exponential backoff
+  * Conflict resolution uses `updatedAt` timestamp
+
+* **Cached Events (Tier 2):**
+  * Never synced to Firestore
+  * Refreshed from API when:
+    * User opens Events screen (if cache >15 min old)
+    * User manually pulls to refresh
+    * Cache expired (>24 hours)
+  * No conflict resolution needed (API is source of truth)
+
 
 ## iOS
 
