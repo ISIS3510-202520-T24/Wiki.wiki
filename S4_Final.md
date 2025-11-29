@@ -336,6 +336,12 @@ final class HybridDataProviders {
 <summary><h1> Business Questions (BQs) </h1></summary>
 <be>
 
+### Micro-optimisation of the Authentication and Avatar Loading Pipeline 
+
+* The micro-optimisation refactors the authentication flow by moving all login and sign-up logic from the view layer into a dedicated AuthViewModel annotated with @MainActor, where asynchronous operations are coordinated through Task and async/await. This design decouples UI events from network and database work, allowing authentication, profile loading, and avatar retrieval to execute in parallel without blocking the main thread. As a result, the login button now triggers a lightweight state update while the heavy work runs off the UI thread, improving perceived responsiveness and reducing UI jank.
+
+* In parallel, avatar handling is optimised through an AvatarService backed by an NSCache-based in-memory store keyed by user identifiers. Once an avatar is downloaded, subsequent screens reuse the cached image instead of issuing new network requests, eliminating redundant downloads during a session. Profiling with Xcode Instruments before and after the optimisation shows a clear reduction in time spent on the main thread and fewer image download calls, with the end-to-end login flow completing significantly faster and avatar display becoming effectively instantaneous when served from cache. Together, these changes streamline the authentication path, lower latency, and make the overall entry into the app noticeably smoother for the user.
+
 ## Type [NÚMERO]
 ### BQ [NÚMERO]
 
