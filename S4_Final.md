@@ -694,6 +694,10 @@ Assigned: Ángel Farfán Arcila
 
 * The TeacherRepository implements an eventual connectivity strategy by queuing all changes (add, update, delete) to teacher data when the device is offline. These operations are stored locally in a persistent queue (e.g., using UserDefaults or Core Data). When network connectivity is restored, the repository automatically synchronises all pending changes with the remote Firestore database, ensuring data consistency across devices. The system provides immediate feedback in the UI, reflecting local changes instantly, and transparently resolves conflicts during sync. This approach guarantees robust offline support and seamless data recovery, allowing users to manage teacher information without interruption regardless of connectivity.
 
+### Schedule Repository (Julian Parra)
+
+* The ScheduleRepository implements an eventual connectivity strategy by prioritising local persistence for all timetable-related operations (creating, updating, and deleting classes or study blocks) and deferring remote synchronisation when the device is offline. Changes are first applied to a local store (e.g., a lightweight relational database or on-device cache), allowing the UI to update immediately and reflect the latest state of the user’s schedule without waiting for the network. When connectivity becomes available again, the repository automatically replays all pending operations against the remote backend (e.g., Firestore), reconciling differences and ensuring that the server-side calendar remains consistent with the local state. This approach guarantees that students can manage and adjust their schedule seamlessly regardless of network conditions, while still maintaining eventual consistency between local and remote data.
+
 
 </details>
 
