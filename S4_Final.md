@@ -67,6 +67,44 @@ Assigned: Ángel Farfán Arcila
 
 ## Dart (Android)
 
+### Schedules with AI (Sebastián Contreras Salazar)
+
+**Schedules Overview Screen**
+
+* **Global class calendar:** The Schedules module exposes a unified calendar where students can see all their classes and events in a weekly/daily view. Time slots are rendered with clear start/end times, course names, room codes, and optional tags (e.g., “Lecture”, “Lab”). The calendar supports horizontal (days) and vertical (hours) scrolling and adapts to different screen sizes while keeping time labels readable.
+* **Multi-source data:** The calendar merges events created manually, events imported via AI (from photos), and events synced from remote sources (Firebase). Conflicts (overlapping classes) are highlighted with subtle visual cues and a detail sheet that shows the overlapping entries.
+
+**AI Schedule Import (google_mlkit_text_recognition: ^0.14.0)**
+
+* **Photo-based import:** Users can either pick an image from the gallery or capture a new photo of their printed/handwritten timetable (university schedule, PDF print, whiteboard, etc.). The flow guides the user to align the timetable inside a bounding frame and offers a quick “retake / use photo” step.
+* **On-device OCR pipeline:** The feature uses `google_mlkit_text_recognition: ^0.14.0` to run text recognition fully on-device. Before sending the image to the MLKit recognizer, we downscale and compress the bitmap to a reasonable size to keep latency low and memory usage safe. The extracted text blocks are then passed to a parser that identifies:
+  * Course names / codes (e.g., “Math 101”, “FIS-203”)
+  * Weekday labels (Mon–Sun)
+  * Time ranges (e.g., “08:00–10:00” / “2–4 pm”)
+  * Room or building names (optional)
+* **Smart parsing & mapping:** The parser transforms recognized text into structured schedule events (day, start/end time, title, location). It attempts to detect recurring patterns (e.g., same subject every Monday/Wednesday at the same hour) and groups them before saving. Ambiguous entries are marked and surfaced to the user for review.
+* **Review & confirmation screen:** Before writing anything to the user’s calendar, the app shows a preview list/grid of “Proposed events” derived from the image. Users can:
+  * Toggle each event on/off (include or discard).
+  * Edit fields (title, day, time, location).
+  * Resolve conflicts where two events overlap in the same time slot.
+* **One-tap save to calendar:** After confirmation, all selected events are written to the local schedule database (Drift/SQLite) and synced to Firebase when connectivity is available. The UI shows a small summary (“12 events added from photo”) and navigates back to the main calendar.
+
+**Manual Schedule Editing & Detail View**
+
+* **Manual event creation:** In addition to AI import, users can create and edit events manually through a dedicated “Add to schedule” screen. This form lets them specify:
+  * Title / subject
+  * Day of week
+  * Start & end time
+  * Repetition pattern (once, weekly, custom)
+  * Location and optional notes
+* **Inline editing from the calendar:** Tapping any event opens a detail bottom sheet or full screen where users can:
+  * Edit times, title, or location
+  * Change recurrence
+  * Mark the event as “class”, “work”, or “other”
+  * Delete the event
+* **Consistency across sources:** Whether an event was created by AI, manually, or synced from the backend, the calendar uses the same domain model and UI components. Events imported via AI are tagged internally (e.g., `source = ai_import`) so we can track adoption and quality, but users see a unified schedule.
+* **Connectivity-safe UX:** Users can complete the AI import and manual edits offline; changes are persisted locally and queued for synchronization when the device goes back online, with clear banners and subtle status indicators in the calendar header.
+
 ###  Authentication (Sebastián Contreras Salazar)
 **Login Screen**
 * **[S2] Email + password sign-in** via Firebase Authentication.
@@ -253,6 +291,66 @@ Assigned: Ángel Farfán Arcila
 <be>
 
 ## Android
+### Schedules with AI Import
+
+**Chosen Patterns**
+
+* **Reads (Schedule Calendar):** #5 Cache-then-Network — the Schedules screen reads the user’s classes from Drift/SQLite first (local source of truth) and then refreshes from Firebase in the background. The user always sees an instant calendar, and we converge to fresh data when the network response arrives.
+* **Writes (Events from AI or Manual Edits):** Write-behind + Optimistic UI — when the user accepts an AI-imported schedule or creates/edits an event manually, the app:
+  * Immediately upserts the event in SQLite with `synced = false`.
+  * Enqueues a sync operation in the local `sync_queue` table.
+  * Updates the UI instantly (optimistic calendar update).
+  A background SyncService later pushes these changes to Firebase with exponential backoff and idempotent document IDs (UUIDs).
+* **OCR Execution:** #1 Local-only compute — the entire OCR pipeline using `google_mlkit_text_recognition` runs on-device and does not require an active internet connection. This ensures users can import their timetable from a photo even when offline; only the remote sync of the resulting events is deferred.
+* **First Launch without Cache:** #6 Generic Fallback — if the user opens the Schedules screen for the first time with no cached events and no connectivity, we show a clear empty state (“No classes yet”) with actions:
+  * “Add class manually”
+  * “Import from photo (AI)”
+  instead of a blocked or blank screen.
+
+**EC-SCH1 — “Import Schedule Photo while Offline”**
+
+**Context change:** The user takes or selects a timetable photo with no internet connection.
+
+**System reaction:**
+* The image is processed and recognized locally via MLKit (no network required).
+* Parsed events are shown in the “Proposed events” review screen as usual.
+* On confirmation, all selected events are:
+  * Written to SQLite (`schedule_events` table) with `synced = false`.
+  * Added to the `sync_queue` table as `CREATE` operations.
+* The calendar updates immediately to show the new classes.
+* An OfflineBanner explains: “Offline mode – schedule will sync when you’re back online”.
+* When connectivity returns, SyncService drains the queue and writes events to Firebase; success is reflected with a small toast/snackbar (“Schedule synced”).
+
+**EC-SCH2 — “Review and Save AI Schedule with Flaky Network”**
+
+**Context change:** The user is online but the connection is unstable during the save step.
+
+**System reaction:**
+* The review screen and confirmation flow never block on the network.
+* Even if the network drops mid-save, the events are already stored in SQLite and marked as pending.
+* The sync operation retries with exponential backoff (1s, 2s, 4s… up to a sane max).
+* UI shows:
+  * Immediate calendar update.
+  * ConnectivityIndicator with “No connection – X schedule changes pending”.
+* Once the network works again, the same queued operations are retried until they succeed or hit a retry limit; failures are surfaced in a non-blocking way.
+
+**EC-SCH3 — “Open Schedules Calendar with or without Connection”**
+
+**Context change:** The user navigates to the Schedules screen.
+
+**System reaction:**
+* **Online:** #5 Cache-then-Network
+  * Load all events for the current term/week from SQLite and render instantly.
+  * Fetch latest events from Firebase in the background.
+  * Merge into SQLite (upsert), which automatically updates the UI via reactive listeners.
+  * ConnectivityIndicator shows “All synced” when pending operations reach zero.
+* **Offline:** #3 Network-falling-back-to-Cache
+  * Serve the last cached events from SQLite.
+  * Show OfflineBanner: “Offline – Showing last saved schedule”.
+  * Queue any new edits/imports; schedule a background sync for the next connectivity change.
+* **First ever with no cache:** #6 Generic Fallback
+  * Show friendly empty state (no spinner) with clear actions to create or import a schedule.
+  * When network comes back, we fetch and populate the cache automatically.
 
 ## iOS
 
@@ -263,6 +361,50 @@ Assigned: Ángel Farfán Arcila
 <be>
 
 ## Android
+### Schedules with AI Import / LOCAL-ONLY + DRIFT PERSISTENCE
+
+For the Schedules feature on Android/Flutter we extend the local storage tree by treating schedule data and AI imports as first-class domain entities in **Drift (SQLite)**:
+
+**Storage Architecture**
+
+* **Domain data in SQLite (Local › Private › DB):**
+  * `schedule_events` table — stores all calendar entries (classes, exams, custom events) with fields such as:
+    * `id` (UUID, primary key)
+    * `userId`
+    * `title`, `location`
+    * `weekday`, `startTime`, `endTime`
+    * `recurrence` (none/weekly/custom)
+    * `source` (`manual`, `ai_import`, `remote_sync`)
+    * `synced` flag, `updatedAt` timestamp
+  * `schedule_imports` table — keeps a minimal audit trail of AI imports:
+    * `importId` (UUID)
+    * `imageHash` / `imageMetadata` (no raw bitmap)
+    * `createdEventsCount`
+    * `createdAt`
+    This helps us debug and analyze AI adoption without storing sensitive images long-term.
+* **Ephemeral image cache (Local › Private › Cache):**
+  * The actual timetable photos (bitmaps) live only in the app’s cache directory while the AI import flow is active.
+  * After the user confirms or cancels, the temporary images are either:
+    * Deleted, or
+    * Kept as a short-lived cache entry (e.g., for “Re-open last import”) with a TTL-based cleanup job.
+  * No timetable photo is written to SharedPreferences or external storage.
+* **Preferences (Local › Private › Preferences):**
+  * Lightweight settings for the Schedules feature (e.g., default view: week/day, last selected term, “auto-open AI review after import”) are stored in SharedPreferences.
+  * This keeps the DB focused on structured domain data, while preferences remain fast and private.
+
+**Data Access Patterns**
+
+* **DAO + Repository pattern:** Drift DAOs (`ScheduleEventDao`, `ScheduleImportDao`) expose type-safe queries; a `ScheduleRepository` coordinates SQLite and Firebase:
+  * `getEventsForWeek(userId, weekRange)`
+  * `createEventsFromAiImport(importId, events)`
+  * `updateEvent(...)`, `deleteEvent(...)`
+* **Local source of truth:** The calendar UI always observes SQLite; Firestore is treated as a sync peer. This guarantees the schedule is available offline and avoids special UI branches for “remote vs. local” data.
+
+**Lifecycle & Cleanup**
+
+* **Soft-delete vs. purge:** Events deleted by the user are initially marked as `deleted = true` and `synced = false` to be propagated to Firebase. Once the remote delete is confirmed, a background job purges them from SQLite.
+* **Import history retention:** `schedule_imports` entries can be trimmed by age (e.g., older than 30 days) to limit storage usage while still offering meaningful analytics on recent AI imports.
+* **Security & privacy:** All content stays in the app’s private sandbox. No timetable images or event data are written to external/shared storage; only anonymized metadata is used for analytics if needed.
 
 ## iOS
 
@@ -273,6 +415,57 @@ Assigned: Ángel Farfán Arcila
 <be>
 
 ## Android
+### Schedules with AI Import / ISOLATE-SAFE OCR PIPELINE
+
+The Schedules feature uses Flutter’s isolate-based concurrency model to keep the UI smooth while processing potentially large timetable images and running OCR with `google_mlkit_text_recognition`.
+
+**Threading Strategy**
+
+* **Main isolate (UI only):**
+  * Handles navigation (open Schedules, open AI Import flow, open manual editor).
+  * Manages ViewModel state (`isImporting`, `proposedEvents`, error banners).
+  * Renders the calendar, review screens, and forms.
+  * Runs only lightweight logic (<16 ms per frame) to maintain 60 FPS.
+
+* **Image pre-processing in background isolates:**
+  * When the user selects or captures a photo, the app immediately offloads heavy work (decode, rotate, downscale, compress) to a background isolate using `compute()`:
+    ```dart
+    final processed = await compute(_preprocessScheduleImage, rawImageBytes);
+    ```
+  * The pre-processing function:
+    * Normalizes orientation.
+    * Downscales the bitmap to a target resolution.
+    * Adjusts contrast if needed for better OCR.
+  * The main isolate only receives the final processed bytes / path, ready for MLKit.
+
+* **MLKit text recognition (async off the UI thread):**
+  * The `google_mlkit_text_recognition` plugin runs its native recognition pipeline off the main UI thread.
+  * The Dart API is fully async:
+    ```dart
+    final recognisedText = await textRecognizer.processImage(inputImage);
+    ```
+  * This call suspends without blocking the UI; the calendar and other screens remain responsive while OCR is running.
+
+* **Parsing and event generation in background:**
+  * Once `RecognisedText` is available, we pass the blocks and lines to a pure-Dart parser function.
+  * For large timetables (many blocks/lines), the parser runs in a separate isolate via `compute()`:
+    ```dart
+    final proposedEvents = await compute(
+      _parseScheduleFromText,
+      recognisedTextData,
+    );
+    ```
+  * This prevents CPU-heavy parsing from causing jank when dealing with dozens of rows and multiple days.
+
+* **Batch DB writes and sync queue processing:**
+  * Creating many events at once (e.g., 20–40 classes) is handled as a single batched operation in Drift, which itself uses background isolates for queries and transactions.
+  * The sync queue processing (writing events to Firebase) runs in a background service/isolated task with timeouts and exponential backoff, just like other write-behind features.
+
+**Safety & Monitoring**
+
+* No `notifyListeners()` calls happen from background isolates; only the main isolate updates reactive UI state.
+* Long-running work (image manipulation, parsing, batch writes) is logged with timings so we can ensure the pipeline stays within acceptable latencies.
+* If the OCR or parsing isolate fails, the UI receives a clear error state (“We couldn’t read this timetable, please retake the photo”) without freezing or crashing.
 
 ## iOS
 
@@ -283,6 +476,49 @@ Assigned: Ángel Farfán Arcila
 <be>
 
 ## Android
+### Schedules with AI Import / MULTI-LAYER SCHEDULE CACHING
+
+For Schedules we reuse the multi-layer caching approach and tailor it to timetable data and AI imports:
+
+**L1 — In-Memory Cache (Session-level)**
+
+* The Schedules ViewModel maintains an in-memory list of:
+  * Current week’s events.
+  * Recently generated “proposed events” from the latest AI import.
+* When the user navigates between days or returns from the review screen, the calendar reuses this in-memory state instead of re-querying SQLite, making day/week switching effectively instant.
+* The in-memory cache is invalidated whenever:
+  * Events are created/updated/deleted.
+  * A new AI import is confirmed.
+  * The user switches term/semester.
+
+**L2 — SQLite Cache (Persistent Source of Truth)**
+
+* All schedule events live in Drift/SQLite as the persistent cache:
+  * Reads: the Schedules screen is always rendered from SQLite first, so the calendar works offline.
+  * Writes: successful remote operations (Firebase) always write back to SQLite (`#4 Cached-on-network-response`) to keep local data fresh.
+* Background refresh:
+  * When the user opens the Schedules screen and is online, we refresh events in the background and merge any server-side changes.
+  * A small `lastSyncAt` timestamp helps us decide when to silently refresh (e.g., if the data is older than 15–30 minutes).
+
+**L3 — Computed Layout & AI Import Cache**
+
+* **Computed layout cache:**
+  * The weekly grid layout (per-day buckets, pre-computed positions for each event block) is cached in memory for the active week so scrolling and re-entering the screen doesn’t recompute layout on every frame.
+  * When events change, the layout cache for the affected days is invalidated and rebuilt lazily.
+* **AI proposal cache:**
+  * For a successful AI import, we keep:
+    * The list of parsed “proposed events”.
+    * Lightweight metadata about the source image (hash, dimensions).
+  * This allows us to:
+    * Re-open the last import quickly if the user navigates away before confirming.
+    * Analyze later how many proposals were accepted vs. discarded (feature quality).
+  * The cached proposals are short-lived and can be trimmed on app restart or when a new import starts.
+
+**Cache Management & Cleanup**
+
+* **Size control:** Old AI import metadata and unused schedule events (soft-deleted and successfully synced) are periodically cleaned up in a background task to prevent unbounded growth.
+* **Offline behavior:** When offline, the user always sees the SQLite-backed calendar, enriched with any in-memory state already loaded for the current session. AI imports and manual changes update both caches; remote sync happens later.
+* **Consistency:** The caching layers never diverge from the Drift database as the source of truth. In-memory caches are derived from SQLite and are always invalidated on write operations, ensuring cache coherence across all schedule-related screens.
 
 ## iOS
 
