@@ -710,7 +710,7 @@ final class HybridDataProviders {
 
 * In parallel, avatar handling is optimised through an AvatarService backed by an NSCache-based in-memory store keyed by user identifiers. Once an avatar is downloaded, subsequent screens reuse the cached image instead of issuing new network requests, eliminating redundant downloads during a session. Profiling with Xcode Instruments before and after the optimisation shows a clear reduction in time spent on the main thread and fewer image download calls, with the end-to-end login flow completing significantly faster and avatar display becoming effectively instantaneous when served from cache. Together, these changes streamline the authentication path, lower latency, and make the overall entry into the app noticeably smoother for the user.
 
-# Micro-Optimisation Strategy – Holidays Screen
+## Micro-Optimisation Strategy – Holidays Screen (Ana)
 
 ## 1. Context: Holidays Feature
 
@@ -761,10 +761,6 @@ Using **Xcode Instruments → Time Profiler**, we:
   - `DateFormatter.init`
   - `DateFormatter.date(from:)`
   - `DateFormatter.string(from:)`
-
-This is expected because `DateFormatter` is relatively expensive to create and is being instantiated for every row render instead of being reused.
-
-> 🔍 In your Wiki, add a screenshot of the Time Profiler "before", filtering by `formatDate` and `DateFormatter`.
 
 ## 3. Optimisation: Reuse shared DateFormatters
 
