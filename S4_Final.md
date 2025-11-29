@@ -256,7 +256,7 @@ Janky frames > 16 ms | 6
 </body>
 </html>
 
-# 2. Shared: Parallel Firestore Queries (GroupService)
+# 2. Shared: Parallel Firestore Queries (GroupService) - Fabrizio Corzo
 
 When loading calendar events for group members, the app must fetch academic data from multiple nested Firestore collections (terms → subjects → exams/assignments/classes). These operations are **I/O-bound** (network requests), and if executed **sequentially**, they create massive latency amplification. This results in 6+ second loading times and poor user experience.
 
