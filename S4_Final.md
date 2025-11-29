@@ -2253,6 +2253,110 @@ The Week View feature leverages Flutter's isolate-based concurrency model to mai
   * DevTools Timeline shows exact duration of background work
   * Helps identify bottlenecks (e.g., "layout computation taking >500ms")
 
+### University Events / ASYNC NETWORK AND PARSING (Laura)
+
+The University Events feature uses Flutter's async/await pattern and isolate-based concurrency to maintain UI responsiveness during network requests and data parsing.
+
+**Threading Strategy**
+
+* **Main isolate (UI only):**
+  * Handles user interactions (scrolling, filtering, tapping events)
+  * Manages ViewModel state (`isLoading`, `events`, `selectedCategory`)
+  * Renders event cards and category filters
+  * Executes only lightweight UI logic to maintain 60 FPS
+
+* **Network requests (async off UI thread):**
+  * HTTP requests to university events API run asynchronously:
+    ```dart
+    final response = await http.get(uri, headers: {...}).timeout(Duration(seconds: 15));
+    ```
+  * Native platform HTTP client handles network I/O on background threads
+  * Main isolate suspends (doesn't block) while waiting for response
+  * UI remains fully interactive during network request
+
+* **JSON parsing and transformation:**
+  * Response decoding happens synchronously but quickly:
+    ```dart
+    final dynamic decodedBody = json.decode(response.body);
+    ```
+  * For typical responses (<100 events, ~50KB JSON), parsing completes in <20ms
+  * Stays within frame budget, no isolate needed
+  * If responses grow larger (>500 events, >500KB), consider moving to compute isolate
+
+* **Event model creation:**
+  * Transforming JSON into `UniversityEvent` objects uses map/where chain:
+    ```dart
+    return jsonData
+        .map((json) => _parseEventFromApi(json as Map<String, dynamic>))
+        .where((event) => event != null)
+        .cast<UniversityEvent>()
+        .toList();
+    ```
+  * Lazy evaluation ensures minimal work
+  * Only valid events materialized into list
+  * Typical processing time: 10-30ms for 50 events
+
+* **Database operations (Drift background isolates):**
+  * All SQLite writes and reads handled by Drift's isolate pool:
+    ```dart
+    await _cachedEventDao.cacheEvents(events); // Runs in background
+    final userEvents = await _userEventDao.getUserEvents(userId); // Background
+    ```
+  * Main isolate receives completion signals without blocking
+  * UI updates reactively when database streams emit new data
+
+**Performance Optimizations**
+
+* **Debounced category filtering:**
+  * When user changes category filter, debounce with 150ms delay
+  * Prevents excessive rebuilds during rapid filter switching
+  * Filtered list computation happens in main isolate (fast enough for <100 items)
+
+* **Lazy image loading:**
+  * Event card images loaded asynchronously with `CachedNetworkImage`
+  * Placeholder shown while loading
+  * Images cached in memory and disk by package
+  * Main thread never blocks on image decoding
+
+* **Incremental list rendering:**
+  * ListView.builder ensures only visible event cards built
+  * Off-screen cards not instantiated until scrolled into view
+  * Typical visible items: 3-5 cards at a time
+  * Smooth scrolling even with 100+ events in list
+
+**Safety & Monitoring**
+
+* **Timeout protection:**
+  * Network requests timeout after 15 seconds:
+    ```dart
+    await http.get(uri).timeout(Duration(seconds: 15));
+    ```
+  * On timeout, throw exception caught by try-catch
+  * UI shows error state with retry button
+  * User never sees indefinite spinner
+
+* **Error handling:**
+  * All async operations wrapped in try-catch:
+    ```dart
+    try {
+      final events = await fetchEvents();
+    } catch (e) {
+      print('Error fetching events: $e');
+      rethrow; // Or handle gracefully
+    }
+    ```
+  * Network errors, parsing errors, database errors all handled
+  * User sees appropriate error messages
+  * App continues functioning (shows cached data if available)
+
+* **State management safety:**
+  * ViewModel updates only on main isolate
+  * `notifyListeners()` never called from background work
+  * Async operations check if widget still mounted:
+    ```dart
+    if (!mounted) return; // Don't update disposed widget
+    ```
+
 
 ## iOS
 
