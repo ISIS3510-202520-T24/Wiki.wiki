@@ -1167,6 +1167,12 @@ Assigned: Ángel Farfán Arcila
 * Caching: small rendered summaries (labels/badges) kept in memory for snappy re-entry.
 * Clear context: show last sync time and course colour.
 
+### Events
+
+The Event View allows students to discover and keep track of official university events directly inside the app, without needing to visit external websites. It is accessible from the main navigation (either as a dedicated tab or as an option in the home menu) and presents a curated list of upcoming events in a clean, card-based layout.
+
+Each event card shows the event title, a formatted date and time, the location, a short description, and a category label (e.g. academic, cultural, sports). The information is organised to be quickly scannable: the title and date stand out at the top, the description is shown in a compact form, and a subtle tag highlights the type of event. This makes it easy for users to decide at a glance which events are relevant to them. When the list is long, the view supports vertical scrolling so students can browse all upcoming activities.
+
 </details>
 
 
