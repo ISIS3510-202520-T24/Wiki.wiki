@@ -1351,7 +1351,9 @@ Each event card shows the event title, a formatted date and time, the location, 
 
 * The ScheduleRepository implements an eventual connectivity strategy by prioritising local persistence for all timetable-related operations (creating, updating, and deleting classes or study blocks) and deferring remote synchronisation when the device is offline. Changes are first applied to a local store (e.g., a lightweight relational database or on-device cache), allowing the UI to update immediately and reflect the latest state of the user’s schedule without waiting for the network. When connectivity becomes available again, the repository automatically replays all pending operations against the remote backend (e.g., Firestore), reconciling differences and ensuring that the server-side calendar remains consistent with the local state. This approach guarantees that students can manage and adjust their schedule seamlessly regardless of network conditions, while still maintaining eventual consistency between local and remote data.
 
+### Events(Ana Sánchez)
 
+*In the Event View we designed for eventual connectivity:* the feature never ‘disappears’ when the network is down. When the user opens the screen, we first try to read the last saved list of events from local storage and render that immediately. In parallel we attempt a network request to the events endpoint. If the request succeeds, we update the UI and overwrite the local copy; if it fails, we keep showing the stored data and display a subtle message indicating that we are using offline information. This means the functionality still exists and is useful even with intermittent or no connectivity, and the system converges to fresh data whenever the network becomes available again.
 </details>
 
 <details>
@@ -1538,6 +1540,10 @@ For the Week View feature on Android/Flutter, we extend the local storage archit
 ### Week View / RELATIONAL DATABASE WITH INDEXED TIME QUERIES (Ángel)
 
 * Strategies: The WeekView relies on a local relational database (such as SwiftData) to store events, assignments, and classes, with indexed date/time fields for efficient weekly queries. When displaying the week, the system performs a single indexed query to retrieve all relevant events within the selected date range, enabling fast UI rendering and smooth navigation. The schema supports joins for contextual displays (e.g., linking events to teachers or courses). Background sync keeps the local database consistent with remote sources, and all changes are committed transactionally for data integrity and offline access.
+
+### Events (Ana Sánchez)
+
+For local storage we persist the events that come from the server as a JSON file/Core Data entity on the device. Every time the Event View successfully fetches fresh events, we encode them and store them locally. On the next launch, before hitting the network, the view model loads this local snapshot and exposes it to the UI, so the user always sees something, even in airplane mode. This also reduces unnecessary network calls because we don’t need to re-download the same information just to reopen the screen.
 
 </details>
 
@@ -1769,6 +1775,10 @@ The Week View feature leverages Flutter's isolate-based concurrency model to mai
 ### Teacher (Ángel)
 
 * The TeacherRepository uses multi-threading by performing all network and database operations on background threads using Swift’s concurrency model (async/await and Task). Fetching, saving, or updating teacher data is dispatched to a background queue, ensuring the main UI thread remains responsive. Results are returned to the main thread for UI updates via @MainActor. This prevents UI freezes during long-running operations, enables parallel data fetching (e.g., loading multiple teacher profiles simultaneously), and improves overall app performance.
+
+### Multithreading
+
+The Event View uses Swift concurrency to keep the UI responsive. The view model runs the network fetch and the disk read on background tasks using async/await, and only publishes the results back on the main actor once the data is ready. In practice this means that decoding JSON and reading or writing the cached file never block the main thread, so scrolling and interactions stay smooth while work is happening in the background. During profiling we can see that the heavy operations run off the main thread, which is exactly what we want for good perceived performance.
 
 ### Week View (Ángel)
 
@@ -2030,6 +2040,9 @@ For the Week View, we implement a sophisticated multi-layer caching strategy to 
 
 * Strategies: The TeacherRepository uses an in-memory cache for fast access to teacher profiles and associations, with Firestore as the persistent fallback. When teacher data is requested, the system first checks the local cache for immediate retrieval; if not found or outdated, it fetches from Firestore and updates the cache. All changes (add, edit, link/unlink) are instantly reflected in the cache and asynchronously synced to Firestore. The cache is refreshed on app launch and after sync events, ensuring up-to-date data, minimal network usage, and robust offline support.
 
+### Teacher Repository / IN-MEMORY CACHE WITH FIRESTORE
+
+For caching we treat the locally stored events as a time-bounded cache with a simple freshness policy. Along with the events we store the last-updated timestamp. When the user opens the Event View, we check that timestamp: if the data is still considered fresh (for example, updated within the last few hours), we serve it directly from the cache and optionally skip the network call; if it is stale, we still show it immediately but also trigger a refresh in the background. This cache avoids redundant API requests, improves load times, and, combined with the timestamp, gives us a clear and explainable caching strategy rather than just ‘saving things somewhere
 
 </details>
 
